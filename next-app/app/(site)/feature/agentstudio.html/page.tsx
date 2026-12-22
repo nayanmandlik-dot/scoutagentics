@@ -9,6 +9,7 @@ import ControlCheck from '../../../../components/agent-studio/ControlCheck';
 import FirstAgent from '../../../../components/agent-studio/FirstAgent';
 import Insights from '../../../../components/agent-studio/Insights';
 import Lifecycle from '../../../../components/agent-studio/Lifecycle';
+import Proof from '../../../../components/agent-studio/Proof';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import ContactModal from '../../../../components/modals/ContactModal';
 import SiteFooter from '../../../../components/site/SiteFooter';
@@ -370,6 +371,7 @@ export default function Page() {
         <ConnectedCanvas />
         <ControlCheck />
         <Insights />
+        <Proof />
         <FirstAgent />
       </div>
       </main>

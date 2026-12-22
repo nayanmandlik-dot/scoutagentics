@@ -24,7 +24,7 @@ export default function LandingFooter({ formId }: { formId: string }) {
       <div className="footer-copyright">
         <div className="container">
           <hr />
-          <p className="text-center mt-2" style={{ color: '#C6E0E0' }}>©2025, All Rights Reserved by Scout</p>
+          <p className="text-center mt-2" style={{ color: '#C6E0E0' }}>©2026, All Rights Reserved by Scout</p>
         </div>
       </div>
     </section>

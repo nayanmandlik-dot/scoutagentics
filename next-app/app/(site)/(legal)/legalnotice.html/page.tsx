@@ -53,7 +53,7 @@ export default function Page() {
                   {"All content associated with Scout— including software, algorithms, scoring systems, documentation, designs, workflows, brand assets, agent personas, naming conventions, training materials, and visual depictions — is the exclusive property of A&I Solutions, Inc. unless explicitly stated otherwise."}
                 </p>
                 <p>
-                  {"© 2024–2025 A&I Solutions, Inc. All rights reserved."}
+                  {"© 2025–2026 A&I Solutions, Inc. All rights reserved."}
                 </p>
                 <p>
                   Unauthorized reproduction, distribution, modification, or creation of derivative works is strictly prohibited.
@@ -233,7 +233,7 @@ export default function Page() {
               </ol>
             </div>
             <span style={{"fontSize":"18px","color":"rgb(61, 61, 61)"}}>
-              Last updated: January 2025
+              Last updated: November 2026
             </span>
           </div>
         </section>

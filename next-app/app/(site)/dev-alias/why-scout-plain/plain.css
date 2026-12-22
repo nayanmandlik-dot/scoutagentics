@@ -1,0 +1,22 @@
+/* Homepage "Why Scout" section, plainest version: only text. A soft light passes slowly down the list. */
+.wp { background: var(--sc-sweep); }
+.wp-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px clamp(48px, 8vw, 136px); align-items: center; }
+.wp-caps { order: -1; }
+.wp h2 span { display: block; }
+.wp .sc-lead { margin: 24px 0 12px; color: var(--sc-ink); }
+.wp-copy > p:not(.sc-kicker) { max-width: 620px; }
+.sc .wp .sc-link { min-height: 44px; margin-top: 16px; }
+.sc .wp h3 { margin-bottom: 14px; font-size: 16px; font-weight: 600; color: var(--sc-teal); }
+.wp-caps li { padding-block: 8px; font: 500 clamp(20px, 1.75vw, 25px)/1.35 var(--sc-display); letter-spacing: -0.015em; color: #dbe7ed; }
+.wp-caps li span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+	.wp-copy, .wp h3, .wp-caps li { animation: wp-in 1.1s var(--sc-ease) calc(var(--i, 0) * 0.09s) backwards; }
+	.wp-caps li span { animation: wp-light 11.2s ease-in-out calc(1.6s + var(--i) * 1.6s) infinite; }
+	.wp-grid:not([data-play]) * { animation-play-state: paused; }
+	@keyframes wp-in { from { opacity: 0; translate: 0 18px; } }
+	@keyframes wp-light { 0%, 26%, 100% { color: inherit; transform: none; } 9%, 15% { color: #38d5f5; transform: translateX(8px); } }
+}
+@media (max-width: 899px) {
+	.wp-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.wp-caps { order: 0; } .wp-caps li { padding-block: 6px; }
+}

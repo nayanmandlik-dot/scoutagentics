@@ -28,7 +28,7 @@ export function AssessmentHero() {
         <div className="as-copy">
           <p className="as-pill">Agentic Transformation Assessment</p>
           <h1>Agentic Transformation <span>Assessment</span></h1>
-          <p className="as-lead">Understand your AI readiness and unlock the next stage of transformation.</p>
+          <p className="as-lead">Transform your enterprise into an Agentic Operating Model on AWS</p>
           <ul className="as-points">
             {points.map((p) => <li key={p.icon}><i><Icon name={p.icon} /></i>{p.text}</li>)}
           </ul>
@@ -37,7 +37,7 @@ export function AssessmentHero() {
           </p>
         </div>
         <div className="as-form">
-          <h2>Welcome to Scout Assessment</h2>
+          <h2>Get Started Today</h2>
           <p>Evaluate your organization&apos;s readiness for agentic AI.</p>
           <div className="as-form-slot"><HubSpotForm region="na1" portalId="46858200" formId="23c80599-d1b5-4a88-86fd-0aa32215aed3" cssRequired={formCss} /></div>
         </div>

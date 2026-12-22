@@ -34,7 +34,7 @@ export default function TrialModal() {
               </div>
               <div className="cta-tag mt-3">
                 <p className="copyright">
-                  ©2025, All Rights Reserved by Scout
+                  ©2026, All Rights Reserved by Scout
                 </p>
               </div>
             </div>

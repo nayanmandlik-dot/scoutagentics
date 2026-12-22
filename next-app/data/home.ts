@@ -24,14 +24,11 @@ export const agents = [
   { id: 'marty', name: 'Marty', role: 'IT Development Manager' },
 ];
 
-export const capabilities: { label: string; icon: IconName }[] = [
-  { label: 'Explainable AI', icon: 'bulb' },
-  { label: 'Human-in-the-loop controls', icon: 'user' },
-  { label: 'Policy enforcement', icon: 'clipboard' },
-  { label: 'Agent traceability', icon: 'route' },
-  { label: 'Enterprise-grade security', icon: 'shield' },
-  { label: 'Swarm intelligence', icon: 'nodes' },
-  { label: 'Built on Promise Theory', icon: 'handshake' },
+export const capabilities = [
+  'Explainable AI', 'Human-in-the-loop controls',
+  'Policy enforcement', 'Agent traceability',
+  'Enterprise-grade security', 'Swarm intelligence',
+  'Built on Promise Theory',
 ];
 
 export const risks: { label: string; icon: IconName }[] = [
@@ -42,27 +39,10 @@ export const risks: { label: string; icon: IconName }[] = [
   { label: 'Limited visibility into AI behavior', icon: 'eyeOff' },
 ];
 
-/** Same figures as the Solutions menu. */
-export const stats = [
-  { value: 500, decimals: 0, suffix: '', label: 'Companies Worldwide' },
-  { value: 40, decimals: 0, suffix: '%', label: 'Avg. Downtime Reduction' },
-  { value: 99.9, decimals: 1, suffix: '%', label: 'Uptime SLA Achieved' },
-];
-
 export const caseStudies = [
   { title: 'Fortune 200 Reliability with Scout + Broadcom NetOps', text: 'Delivering executive-ready reliability at a Fortune 200 manufacturer with Scout and Broadcom NetOps.', image: '/Images/case-studies/Case-study-8-meta.jpg', href: '/Fortune200Reliability.html' },
   { title: 'Reducing Downtime for a Manufacturing Company', text: 'Scout and Amazon Bedrock reduced alert fatigue, improved uptime, and strengthened compliance across a demanding operational environment.', image: '/Images/case-studies/Case-study-4-meta.jpg', href: '/SecuringHealthcareCaseStudy.html' },
   { title: 'Improving Customer Experience for an E-Commerce Platform', text: 'Scout boosted e-commerce customer experience with AI-driven monitoring, real-time alerts, and reliability insights for retail teams.', image: '/Images/case-studies/Case-study-5-meta.jpg', href: '/Customer%20Experience-Case-study.html' },
-];
-
-/** Client quotes already published on the solution pages. */
-export const testimonials = [
-  { quote: 'Thanks to Scout, we have gained insights and visibility into our network that other free tools simply couldn’t offer. We can now catch network issues in real-time that we used to overlook, allowing us to take proactive steps and keep our network running smoothly.', name: 'John Preston', role: 'CIO', photo: '/Images/Ad-marketing/John-testo.png' },
-  { quote: 'The return on investment is the Scout’s precise root cause analysis. It eliminates the blind spots by showing the exact source of the problem.', name: 'Mark Miller', role: 'IT-OPs Manager', photo: '/Images/Ad-marketing/testo6.svg' },
-  { quote: 'Before Scout, we spent a lot of time looking through metrics, logs, and traces to understand user experience. Now, it only takes us minutes or even seconds. This has lowered our operational costs.', name: 'Ramesh Viswanathan', role: 'Senior Solution Architect', photo: '/Images/Ad-marketing/new-test-ai.png' },
-  { quote: 'The AI and Automation tools were a big differentiator. Our team was fascinated by the software’s ability to transform insights into action and streamline operations.', name: 'Luca Brown', role: 'Principal Architect', photo: '/Images/Ad-marketing/testo4.svg' },
-  { quote: 'With Scout’s automation and alerting capabilities, we have found it considerably easier to manage network problems by being alerted to warnings and errors in a timely manner. This helped us in maintaining a stable system.', name: 'Alex Muller', role: 'Senior Vice-president', photo: '/Images/Ad-marketing/testo2.svg' },
-  { quote: 'We’ve found this monitoring system to be the finest we’ve ever employed. It’s incredibly intuitive, easy to use and offers a complete perspective on network devices and traffic flow.', name: 'Christian Tomlinson', role: 'Director of DevOps', photo: '/Images/Ad-marketing/Christian-testo.png' },
 ];
 
 export const posts = [

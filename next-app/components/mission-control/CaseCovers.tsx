@@ -4,13 +4,14 @@ import './case-covers.css';
 import { useState, type ReactNode } from 'react';
 import Icon from '../ds/Icon';
 
-export type Story = { href: string; industry: string; date: string; image: string; title: string; highlight: string; challenge: string; solution: string; result: string };
+export type Story = { href: string; industry: string; date: string; image: string; title: string; summary: string; highlight: string; challenge: string; solution: string; result: string };
 
-/** Mission Control's stories. Every number and date comes from the case study page the story links to. */
+/** Mission Control's stories. `summary` is the live site's text. Every number and date comes from the case study page the story links to. */
 const STORIES: Story[] = [
   {
     href: '/Fortune200Reliability.html', industry: 'Manufacturing', date: 'Dec 19, 2025', image: '/Images/case-studies/cover-fortune-200-reliability.webp',
     title: 'Fortune 200 Reliability with Scout + Broadcom NetOps',
+    summary: 'Delivering executive-ready reliability at a Fortune 200 manufacturer with Scout and Broadcom NetOps — one command hub for the whole operation.',
     highlight: 'MTTR down 41%',
     challenge: 'Siloed tools sent conflicting signals, so incidents were slow to sort out.',
     solution: 'Scout works with Broadcom NetOps to give every service and plant one reliability score.',
@@ -19,6 +20,7 @@ const STORIES: Story[] = [
   {
     href: '/GlobalLogisticCaseStudy.html', industry: 'Logistics', date: 'Jan 15, 2026', image: '/Images/case-studies/cover-global-logistics.webp',
     title: 'Global Logistics Incident Response Automation',
+    summary: 'Scout and AppNeta gave a global logistics team real-time visibility, AI-driven monitoring, and faster MTTR to prevent delays and improve delivery reliability.',
     highlight: 'MTTR down 40–60%',
     challenge: 'Fragmented monitoring and slow manual triage delayed the response to incidents.',
     solution: 'Scout works on top of AppNeta and existing tools to find causes and send incidents to the right team.',
@@ -27,6 +29,7 @@ const STORIES: Story[] = [
   {
     href: '/MultiCloudVisibilityCaseStudy.html', industry: 'Retail', date: 'Feb 4, 2026', image: '/Images/case-studies/cover-multi-cloud-retailer.webp',
     title: 'Multi-Cloud Visibility for a Global Retailer',
+    summary: 'A global retailer uses Scout to unify multi-cloud observability into a single reliability score with predictive insights, reducing noise and speeding incident resolution.',
     highlight: 'One reliability score across clouds and tools',
     challenge: 'Separate tools for cloud, apps and networks told different stories during incidents.',
     solution: 'Scout connected the tools they already had and turned the signals into one score.',
@@ -62,6 +65,7 @@ export default function CaseCovers({
                 <h3><button type="button" aria-expanded={i === open} aria-controls={`story-${i}`} onClick={() => setOpen(i)}>{story.title}</button></h3>
                 <p className="pv-highlight">{story.highlight}</p>
                 <div className="pv-more" id={`story-${i}`}>
+                  <p className="pv-summary">{story.summary}</p>
                   <dl className="pv-steps">
                     <div><dt>Challenge</dt><dd>{story.challenge}</dd></div>
                     <div><dt>Solution</dt><dd>{story.solution}</dd></div>

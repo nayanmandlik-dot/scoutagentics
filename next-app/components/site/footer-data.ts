@@ -66,6 +66,7 @@ export const columns: { title: string; links: FooterLink[] }[] = [
       { label: 'Terms of Service', href: '/Term-condition.html' },
       { label: 'Sitemap', href: '/SiteMap.html' },
       { label: 'Legal Notice', href: '/legalnotice.html' },
+      { label: 'Subprocessors', href: '/legal/subprocessors.html' },
     ],
   },
 ];
@@ -80,8 +81,8 @@ const social = {
   youtube: { label: 'YouTube', href: 'https://www.youtube.com/@ScoutAgentics', icon: '/Images/social-media/Youtube.svg' },
 } satisfies Record<string, Social>;
 
-/** Round icons under the logo (as in the mockup: LinkedIn, X, YouTube, Instagram). */
-export const brandSocials: Social[] = [social.linkedin, social.x, social.youtube, social.instagram];
+/** Round icons under the logo: the five accounts linked on the live site. */
+export const brandSocials: Social[] = [social.facebook, social.linkedin, social.x, social.youtube, social.instagram];
 /** Small icons at the right of the bottom bar (all five). */
 export const bottomSocials: Social[] = [social.facebook, social.x, social.linkedin, social.youtube, social.instagram];
 

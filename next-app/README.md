@@ -37,6 +37,7 @@ next-app/
 │   │   ├── (case-studies)/        Case study pages, e.g. /eisroicasestudy.html
 │   │   ├── (company)/             /contact-us.html, /executiveleadership.html, ...
 │   │   ├── (legal)/               /Privacy-policy.html, /Term-condition.html, /legalnotice.html
+│   │   ├── legal/                 /legal/subprocessors.html
 │   │   ├── (resources)/           /Documentation.html, /Help-guide.html, /Case-Studies.html, 404 page
 │   │   ├── feature/               /feature/*.html
 │   │   ├── Solutions/             /Solutions/*.html
@@ -101,11 +102,13 @@ Every page uses the Scout design system.
 - Font: Manrope for headings (600/700) and text (400), set by `--sc-display` and `--sc-text` in `scout.css`. The Agent Builder screen keeps Red Hat Text to match its reference picture.
 - Buttons: one size everywhere (44px high, 10px 16px padding, 14 to 16px text, full width on phones), set by `--sc-btn-h`, `--sc-btn-pad` and `--sc-btn-font` in `scout.css`.
 - Case study summary (`.cs-shortdesc`): text and picture share one height. Add `cs-long` when the text is much longer than the picture, `cs-short` when it is much shorter.
+- FAQ design (Event Intelligence page and homepage): `components/eis/FaqSplit.tsx`. Homepage questions are in `data/home.ts`, their pictures in `components/home/HomeFaq.tsx`.
 - Agent Studio "The build problem" section: `components/agent-studio/BuildProblem.tsx` (text and numbers at the top of the file), drawings in `iso.tsx`.
 - Agent Studio "The fix" section: layout in `components/agent-studio/fix-story.css`. Its animated visuals are the live site's originals; do not change `.ags-fix-visual` or `.agsv-*`.
 - Agent Studio "The full lifecycle" section: `components/agent-studio/Lifecycle.tsx` (text at the top of the file).
 - Agent Studio "Design & Build" section: `components/agent-studio/ConnectedCanvas.tsx` (steps and features at the top of the file).
 - Agent Studio "Latest insights" section: choose the articles in the `SLUGS` list in `components/agent-studio/Insights.tsx`. Titles, dates, authors and pictures come from the blog data.
+- Agent Studio "Proof that governed agents work" section: `components/agent-studio/Proof.tsx`.
 - Agent Studio closing section ("Build your first agent today"): `components/agent-studio/FirstAgent.tsx`.
 - Footer newsletter: the three article covers are always the newest blog posts (`components/site/SiteFooter.tsx`).
 - Agent Studio "Governed by default" section: `components/agent-studio/ControlCheck.tsx` (controls and numbers at the top of the file).

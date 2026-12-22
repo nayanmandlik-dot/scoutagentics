@@ -1,0 +1,14 @@
+/* Homepage Promise Theory section. The panel itself is styled by components/agent-studio/first-agent.css. */
+.fx.fx.fx-promise { padding: 88px 0 !important; scroll-margin-top: 60px; }
+.fx-promise .fx-middle { padding-block: 84px; }
+.fx.fx.fx-promise .sc-kicker { margin-bottom: 16px; }
+.fx.fx.fx-promise h2 { font-size: clamp(30px, 3.2vw, 46px) !important; line-height: 1.2 !important; text-wrap: balance; }
+.fx-promise h2 span { white-space: nowrap; }
+.fx-promise .fx-lead { text-wrap: pretty; }
+@container (max-width: 1080px) { .fx-promise .fx-middle { padding-block: 318px; } }
+@container (max-width: 680px) { .fx-promise .fx-middle { padding-block: 262px; } }
+@media (max-width: 1180px) { .fx.fx.fx-promise { padding: 72px 0 !important; } }
+@media (max-width: 680px) { .fx.fx.fx-promise { padding: 56px 0 !important; } }
+/* The paragraph is longer than the reference's, so the lines fade out sooner beside it. */
+@container (min-width: 1080.1px) { .fx-promise .fx-art { --fade: 90deg, #000 61%, transparent 80%; } .fx-promise .fx-right { --fade: 270deg, #000 61%, transparent 80%; } }
+@container (min-width: 1080.1px) and (max-width: 1300px) { .fx-promise .fx-art { --fade: 90deg, #000 60%, transparent 73%; } .fx-promise .fx-right { --fade: 270deg, #000 60%, transparent 73%; } }

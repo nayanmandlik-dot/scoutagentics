@@ -60,8 +60,8 @@ export default function Page() {
           <Challenge />
           <PromiseTheory />
           <Pillars />
-          <Proof />
           <Insights />
+          <Proof />
           <Faq />
           <Closing />
         </main>

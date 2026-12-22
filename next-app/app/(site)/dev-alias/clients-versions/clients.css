@@ -1,0 +1,55 @@
+/* Review pages only: three simple candidate designs for the homepage client quotes. */
+.cv-bar { position: sticky; top: 0; z-index: 50; display: flex; gap: 4px; padding: 8px 16px; background: #04111a; border-bottom: 1px solid rgba(148, 163, 184, 0.26); }
+.sc .cv-bar a { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 13px; border-radius: 10px; font-size: 15px; font-weight: 500; color: #dbe9ef; }
+.sc .cv-bar a:hover { background: rgba(56, 213, 245, 0.14); }
+.sc .cv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .cv-label { padding: 16px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+.cv { background: var(--sc-sweep); overflow: hidden; }
+.sc .cv :is(ul, figure) { margin: 0; padding: 0; list-style: none; }
+.cv blockquote { color: var(--sc-ink); text-wrap: pretty; }
+.cv figcaption { font-size: 15.5px; line-height: 1.4; }
+.cv figcaption strong { display: block; font-size: 17px; }
+.cv img { border-radius: 50%; object-fit: cover; }
+.cv li figcaption { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.cv li img { width: 52px; height: 52px; }
+
+/* ---------- 1: one voice */
+.c1 { text-align: center; }
+.c1-stage { display: grid; max-width: 980px; margin: 44px auto 36px; }
+.c1-stage figure { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; transition: opacity 0.35s, visibility 0s 0.35s; }
+.c1-stage [data-on] { visibility: visible; opacity: 1; transition: opacity 0.35s; }
+.c1 blockquote { font: 500 clamp(20px, 2.15vw, 30px)/1.5 var(--sc-display); letter-spacing: -0.015em; text-wrap: balance; }
+.c1 figcaption { margin-top: 26px; }
+.c1-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.4vw, 18px); }
+.sc .c1-faces button { padding: 4px; border: 2px solid transparent; border-radius: 50%; opacity: 0.5; transition: opacity 0.4s, transform 0.5s var(--sc-ease), border-color 0.4s; }
+.sc .c1-faces button:hover { opacity: 0.85; }
+.sc .c1-faces [aria-pressed="true"] { opacity: 1; border-color: #38d5f5; transform: scale(1.14); }
+
+/* ---------- 2: gliding row */
+.c2-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+.c2-head > div { display: flex; gap: 6px; }
+.c2-back .sc-icon { transform: scaleX(-1); }
+.sc .c2-head [aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.sc .cv .c2 ul { --gap: clamp(36px, 5vw, 80px); display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.c2 li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; } /* whole quotes only: three, then two, then one */
+.c2 blockquote { font-size: 20px; line-height: 1.6; }
+
+/* ---------- 3: open grid */
+.sc .cv .c3 ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(36px, 5vw, 80px); margin-top: 48px; }
+.c3 li figure { transition: opacity 0.5s; }
+@media (hover: hover) { .c3 ul:hover li:not(:hover) figure { opacity: 0.42; } }
+
+@media (prefers-reduced-motion: no-preference) {
+	.c1 > *, .c2 > *, .c3 > h2, .c3 li { animation: cv-in 1s var(--sc-ease) calc(var(--i, 0) * 0.1s) backwards; }
+	.c1 [data-on] :is(blockquote span, figcaption) { animation: cv-word 0.7s ease-out calc(0.2s + var(--w, 34) * 0.022s) backwards; }
+	.cv .sc-wrap:not([data-play]) * { animation-play-state: paused !important; }
+	@keyframes cv-in { from { opacity: 0; translate: 0 18px; } }
+	@keyframes cv-word { from { opacity: 0; filter: blur(5px); } }
+}
+@media (max-width: 1099px) { .sc .cv .c3 ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c2 li { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 699px) {
+	.cv-bar a span { display: none; } .sc .cv-label { padding-inline: 16px; }
+	.sc .cv .c3 ul { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.c1-faces img { width: 40px; height: 40px; } .c1-faces { gap: 4px; }
+	.c2-head { margin-bottom: 30px; } .c2 li { flex-basis: 100%; } .c2 blockquote { font-size: 18px; }
+}

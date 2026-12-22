@@ -1,0 +1,9 @@
+/** Client quotes already published on the solution pages. */
+export const testimonials = [
+  { quote: 'Thanks to Scout, we have gained insights and visibility into our network that other free tools simply couldn’t offer. We can now catch network issues in real-time that we used to overlook, allowing us to take proactive steps and keep our network running smoothly.', name: 'John Preston', role: 'CIO', photo: '/Images/Ad-marketing/John-testo.png' },
+  { quote: 'The return on investment is the Scout’s precise root cause analysis. It eliminates the blind spots by showing the exact source of the problem.', name: 'Mark Miller', role: 'IT-OPs Manager', photo: '/Images/Ad-marketing/testo6.svg' },
+  { quote: 'Before Scout, we spent a lot of time looking through metrics, logs, and traces to understand user experience. Now, it only takes us minutes or even seconds. This has lowered our operational costs.', name: 'Ramesh Viswanathan', role: 'Senior Solution Architect', photo: '/Images/Ad-marketing/new-test-ai.png' },
+  { quote: 'The AI and Automation tools were a big differentiator. Our team was fascinated by the software’s ability to transform insights into action and streamline operations.', name: 'Luca Brown', role: 'Principal Architect', photo: '/Images/Ad-marketing/testo4.svg' },
+  { quote: 'With Scout’s automation and alerting capabilities, we have found it considerably easier to manage network problems by being alerted to warnings and errors in a timely manner. This helped us in maintaining a stable system.', name: 'Alex Muller', role: 'Senior Vice-president', photo: '/Images/Ad-marketing/testo2.svg' },
+  { quote: 'We’ve found this monitoring system to be the finest we’ve ever employed. It’s incredibly intuitive, easy to use and offers a complete perspective on network devices and traffic flow.', name: 'Christian Tomlinson', role: 'Director of DevOps', photo: '/Images/Ad-marketing/Christian-testo.png' },
+];

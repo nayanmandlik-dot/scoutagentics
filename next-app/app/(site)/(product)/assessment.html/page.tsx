@@ -46,7 +46,7 @@ export default function Page() {
               <div className="col-lg-8">
                 <div className="assessment-info-card">
                   <h2 className="info-card-title">
-                    Transform your enterprise into an Agentic Operating Model on AWS
+                    Welcome to Scout Assessment
                   </h2>
                   <p>
                     {"If you've started exploring AI but are unsure how to scale beyond chatbots into real operational transformation, Scout provides a structured path forward. Our "}
@@ -146,7 +146,7 @@ export default function Page() {
                 </div>
                 <div className="cta-tag mt-3">
                   <p className="copyright">
-                    ©2025, All Rights Reserved by Scout
+                    ©2026, All Rights Reserved by Scout
                   </p>
                 </div>
               </div>

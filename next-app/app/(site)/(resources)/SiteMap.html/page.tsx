@@ -379,6 +379,15 @@ export default function Page() {
                         Sitemap
                         </a>
                         </li>
+                        <li>
+                        <span className="num">
+                        5.5
+                        </span>
+                        {" "}
+                        <a href="/legal/subprocessors.html" title="Go to Subprocessors Page">
+                        Subprocessors
+                        </a>
+                        </li>
                       </ol>
                     </li>
                   </ol>
@@ -425,7 +434,7 @@ export default function Page() {
                 </div>
                 <div className="cta-tag mt-3">
                   <p className="copyright">
-                    © 2025, All Rights Reserved by Scout
+                    © 2026, All Rights Reserved by Scout
                   </p>
                 </div>
               </div>

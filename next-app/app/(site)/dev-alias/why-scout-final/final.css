@@ -1,0 +1,40 @@
+/* Homepage "Why Scout" (wf-). Uses the site's own card, chip, tag and reveal styles. */
+.wf { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.wf .sc-lead { margin: 24px 0 14px; color: var(--sc-ink); }
+.sc .wf .sc-link { margin-top: 24px; }
+.wf-caps { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--sc-line); }
+.sc .wf-caps h3 { font-size: 18px; }
+.wf-caps ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.wf-caps .sc-tag { font-size: 15px; transition: background-color 0.25s, color 0.25s; }
+.wf-caps .sc-tag:hover { background: var(--sc-fill); color: #fff; }
+
+.wf-card { padding: clamp(22px, 2.6vw, 36px); }
+.wf-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 14px; padding: 4px; border-radius: 99px; background: rgba(4, 17, 26, 0.45); }
+.wf-switch::before { /* the sliding thumb */
+	content: ""; position: absolute; inset: 4px 50% 4px 4px; border-radius: 99px; background: rgba(251, 191, 36, 0.1); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.6);
+	transition: transform 0.45s var(--sc-ease), background-color 0.45s, box-shadow 0.45s;
+}
+[data-governed="true"] .wf-switch::before { transform: translateX(100%); background: var(--sc-fill); box-shadow: none; }
+.sc .wf-switch button { position: relative; min-height: 44px; padding: 8px 10px; border-radius: 99px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--sc-body); transition: color 0.25s; }
+.sc .wf-switch button:hover, .sc .wf-switch button[aria-pressed="true"] { color: var(--sc-ink); }
+
+.sc .wf-card ol { margin: 0; padding: 0; list-style: none; }
+.wf-card li { --wait: calc(var(--n) * 130ms); position: relative; display: flex; gap: 16px; margin-inline: -12px; padding: 13px 12px; border-radius: 14px; transition: background-color 0.25s; }
+.wf-card li:hover { background: var(--sc-hover); }
+.wf-card li strong { font-size: 18px; line-height: 1.4; }
+.wf-card li:not(:last-child)::after { /* joins this step to the next */
+	content: ""; position: absolute; left: 32px; top: 61px; bottom: -7px; width: 2px; border-radius: 2px; background: rgba(251, 191, 36, 0.35); transition: background-color 0.5s var(--wait);
+}
+[data-governed="true"] li:not(:last-child)::after { background: rgba(56, 213, 245, 0.5); }
+.wf-card .sc-chip { background: rgba(251, 191, 36, 0.13); color: var(--sc-amber); transition: background-color 0.5s var(--wait), color 0.5s var(--wait), transform 0.35s var(--sc-ease); }
+[data-governed="true"] .sc-chip { background: var(--sc-tint); color: var(--sc-teal); }
+.wf-card li:hover .sc-chip { transform: rotate(-6deg) scale(1.06); }
+/* both lines share one cell, so the card never changes height */
+.wf-lines { display: grid; font-size: 16px; line-height: 1.5; }
+.wf-lines span { grid-area: 1 / 1; transition: opacity 0.4s var(--wait), transform 0.5s var(--sc-ease) var(--wait), visibility 0s var(--wait); }
+.wf-good, [data-governed="true"] .wf-bad { opacity: 0; visibility: hidden; transform: translateY(8px); }
+[data-governed="true"] .wf-good { opacity: 1; visibility: visible; transform: none; }
+
+@media (max-width: 899px) { .wf { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1199px) { .sc .wf-switch button { padding-inline: 4px; font-size: 15px; } }
+@media (max-width: 599px) { .sc .wf-switch button { padding-inline: 2px; font-size: 14px; } }
