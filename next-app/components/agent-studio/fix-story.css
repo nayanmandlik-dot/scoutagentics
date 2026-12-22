@@ -1,0 +1,33 @@
+/*
+ * Agent Studio "The fix": the headline stays in view while the three cards scroll past.
+ * Layout only. The animated visuals (.ags-fix-visual, .agsv-*) are the live site's own drawings and
+ * styles in /site/css/agentstudio.css; here they are only shown larger.
+ * Mission Control's "Three ways to see it" uses the same layout: it carries these classes beside its own.
+ */
+.ags-story.ags-fix { overflow: clip; padding: 96px 0 !important; }
+.ags-story .ags-fix-visual text { font-family: "DM Sans", sans-serif !important; }
+.ags-story.ags-story .ags-fix-heading { font: 600 clamp(30px, 3.7vw, 54px)/1.16 var(--sc-display) !important; letter-spacing: -0.035em !important; text-wrap: balance; }
+.ags-story.ags-story .ags-fix-accent { display: block; }
+.ags-story.ags-story .ags-fix-eyebrow { margin-bottom: 14px; }
+.ags-story.ags-story .ags-fix-intro { max-width: 52ch; margin-top: 18px; font-size: 18px; line-height: 1.7; }
+.ags-story .ags-fix-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 !important; }
+.ags-story .ags-fix-list > [class*="col-"] { width: auto; max-width: none; margin: 0; padding: 0; }
+.ags-story.ags-story .ags-fix-card { height: auto; padding: 36px; border-radius: 32px; }
+.ags-story.ags-story .ags-fix-visual { margin-bottom: 30px; padding: 28px 24px; border-radius: 18px; }
+.ags-story.ags-story .ags-fix-visual svg { height: auto; aspect-ratio: 280 / 112; }
+.ags-story.ags-story .ags-fix-title { margin-bottom: 8px; font-size: 28px; font-weight: 600; line-height: 1.3; letter-spacing: -0.022em; }
+.ags-story.ags-story .ags-fix-text { max-width: 56ch; color: #c3d6df; font-size: 17.5px; line-height: 1.7; }
+
+@media (min-width: 992px) {
+	.ags-story > .container { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); column-gap: clamp(40px, 5.5vw, 80px); align-items: start; }
+	.ags-story.ags-story .ags-fix-header { position: sticky; top: 150px; margin: 0; }
+}
+@media (max-width: 991px) { .ags-story.ags-fix { padding: 72px 0 !important; } }
+@media (max-width: 599px) {
+	.ags-story.ags-fix { padding: 64px 0 !important; }
+	.ags-story.ags-story .ags-fix-intro, .ags-story.ags-story .ags-fix-text { font-size: 16.8px; }
+	.ags-story .ags-fix-list { gap: 12px; }
+	.ags-story.ags-story .ags-fix-card { padding: 20px 20px 26px; border-radius: 26px; }
+	.ags-story.ags-story .ags-fix-visual { margin-bottom: 22px; padding: 14px 8px; }
+	.ags-story.ags-story .ags-fix-title { font-size: 23px; }
+}

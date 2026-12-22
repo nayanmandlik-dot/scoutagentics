@@ -1,0 +1,57 @@
+/*
+ * "Core Capabilities": six floating 3D objects, no cards. Only the objects move, and only while on screen (data-play).
+ * On computers the middle column sits lower than the outer two.
+ */
+.cc.cc { overflow: clip; padding: 0; }
+.cc-play { padding: 88px 0 96px; }
+.cc.cc :is(h2, h3, p) { margin: 0; padding: 0; font-family: var(--sc-text); }
+.cc-head { margin-bottom: 56px; text-align: center; }
+.cc.cc .cc-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; padding: 9px 17px; border: 1px solid rgba(139, 233, 251, 0.28); border-radius: 99px; background: rgba(56, 213, 245, 0.1); color: #8be9fb; font-size: 14px; font-weight: 500; line-height: 1.64; }
+.cc.cc h2 { color: #fff !important; font-size: clamp(30px, 3.1vw, 44px) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: -0.03em !important; }
+.cc.cc .cc-lead { margin-top: 16px; color: #c8d7df; font-size: 18px; line-height: 1.6; }
+
+.cc-objects { --cc-drop: 88px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 56px; padding-bottom: var(--cc-drop); }
+.cc-object:nth-child(3n + 2) { translate: 0 var(--cc-drop); }
+.cc-object > :is(h3, p) { max-width: 400px; margin-inline: auto !important; }
+.cc-art { position: relative; height: 310px; margin-bottom: 26px; }
+.cc-art::before { content: ""; position: absolute; inset: 4% -6% -4%; background: radial-gradient(50% 46% at 50% 58%, rgba(56, 213, 245, 0.34), transparent); }
+.cc-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cc-art text { fill: #dff1f6; font: 600 17px var(--sc-text); }
+.cc.cc h3 { color: #fff; font-size: 22px; font-weight: 600 !important; line-height: 1.28; letter-spacing: -0.02em; }
+.cc.cc .cc-object p { margin-top: 10px !important; color: #c8d7df; font-size: 16px; line-height: 1.64; text-wrap: pretty; }
+
+.cc-run { stroke-linecap: round; stroke-dasharray: 10 300; stroke-dashoffset: 11; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.cc-art svg { animation: cc-float 7s ease-in-out infinite; }
+	.cc-object:nth-child(odd) svg { animation-delay: -3s; }
+	.cc-run { animation: cc-run 3.6s linear infinite; }
+	.cc-gather { animation: cc-gather 8s var(--sc-ease) infinite; }
+	.cc-blink { animation: cc-blink 4.5s ease-in-out var(--d) infinite; }
+	.cc-glow { animation: cc-glow 3.6s ease-in-out infinite; }
+	.cc-play:not([data-play]) * { animation-play-state: paused !important; }
+}
+@keyframes cc-float { 50% { transform: translateY(-10px); } }
+@keyframes cc-run { to { stroke-dashoffset: -102; } }
+@keyframes cc-gather { 0%, 100% { transform: translate(var(--dx), var(--dy)); } 28%, 88% { transform: none; } }
+@keyframes cc-blink { 50% { opacity: 0.4; } }
+@keyframes cc-glow { 50% { opacity: 0.55; } }
+
+/* Tablets: two columns, the right one lower. Phones: one column. */
+@media (max-width: 1100px) {
+	.cc-play { padding: 72px 0; }
+	.cc-objects { --cc-drop: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+	.cc-object:nth-child(n) { translate: none; }
+	.cc-object:nth-child(even) { translate: 0 var(--cc-drop); }
+	.cc-art { height: 270px; }
+	.cc-art text { font-size: 22px; }
+}
+@media (max-width: 680px) {
+	.cc-play { padding: 56px 0; }
+	.cc-head { margin-bottom: 36px; }
+	.cc-objects { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-bottom: 0; }
+	.cc-object:nth-child(even) { translate: none; }
+	.cc-art { height: 240px; margin-bottom: 18px; }
+	.cc-art text { font-size: 25px; }
+	.cc.cc h3 { font-size: 20px; }
+}

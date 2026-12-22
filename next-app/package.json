@@ -1,0 +1,31 @@
+{
+  "name": "scoutagentics-next",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs",
+    "blog:import": "node scripts/import-blog.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "parse5": "^8.1.1",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.5.35",
+    "typescript": "~6.0.3"
+  }
+}

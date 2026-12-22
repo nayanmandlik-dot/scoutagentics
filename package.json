@@ -1,0 +1,12 @@
+{
+  "name": "scoutagentics",
+  "private": true,
+  "description": "Runs the Next.js app in next-app/ from the repository root.",
+  "scripts": {
+    "dev": "npm --prefix next-app run dev",
+    "build": "npm --prefix next-app run build",
+    "preview": "npm --prefix next-app run preview",
+    "typecheck": "npm --prefix next-app run typecheck",
+    "install:app": "npm --prefix next-app install"
+  }
+}

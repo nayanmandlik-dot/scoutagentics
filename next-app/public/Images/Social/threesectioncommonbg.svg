@@ -1,0 +1,46 @@
+<svg width="1400" height="2052" viewBox="0 0 1400 2052" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_399_2158)">
+<rect width="1400" height="2052" fill="url(#paint0_linear_399_2158)"/>
+<g filter="url(#filter0_f_399_2158)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M267.461 -189.826C403.004 -190.738 559.47 -317.265 657.191 -223.293C754.671 -129.553 653.169 32.1733 638.104 166.599C625.874 275.735 645.254 390.613 578.612 477.88C503.616 576.086 390.975 654.218 267.461 651.952C145.326 649.711 47.387 559.132 -32.4826 466.667C-105.619 381.998 -138.062 277.657 -151.78 166.599C-168.186 33.7674 -219.005 -131.408 -117.059 -218.08C-15.2517 -304.633 133.86 -188.926 267.461 -189.826Z" fill="#0C6983"/>
+</g>
+<g filter="url(#filter1_f_399_2158)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M403.438 402.73C550.486 377.562 722.389 356.306 830.231 459.321C938.948 563.172 903.624 735.613 909.143 885.802C915.014 1045.56 963.669 1220.74 862.771 1344.8C756.257 1475.76 571.737 1521.59 403.438 1507.58C246.847 1494.55 127.208 1383.87 14.7438 1274.21C-99.7416 1162.58 -254.177 1044.4 -234.25 885.802C-214.756 730.665 -23.2256 678.507 101.464 584.05C198.748 510.353 283.111 423.323 403.438 402.73Z" fill="#1D1D1D"/>
+</g>
+<g filter="url(#filter2_f_399_2158)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1339.89 127.914C1469.95 141.802 1538.77 -80.0245 1669.22 -70.4417C1790.5 -61.5333 1912.67 51.4454 1932.34 171.434C1952.82 296.348 1777.11 377.024 1763.23 502.843C1748.51 636.255 1903.59 762.422 1853.4 886.91C1805.03 1006.9 1656.02 1107.5 1528.64 1084.77C1387.78 1059.64 1377.92 820.228 1241.31 777.693C1108.69 736.405 956.627 952.925 844.022 871.62C743.888 799.32 856.924 632.36 869.929 509.545C879.488 419.273 897.664 335.696 910.293 245.803C928.997 112.667 832.36 -110.377 962.018 -145.958C1115.14 -187.976 1182.01 111.055 1339.89 127.914Z" fill="#02374A"/>
+</g>
+<g filter="url(#filter3_f_399_2158)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M849.403 -59.5958C922.24 -67.0327 987.739 -182.097 1048.5 -141.256C1109.92 -99.9697 1065.06 3.48333 1051.46 76.2209C1043.38 119.46 971.378 147.078 986.89 188.242C1029.64 301.689 1253.73 363.912 1201.02 473.09C1154.04 570.401 1009.31 329.498 905.014 357.831C804.413 385.16 819.079 640.51 721.698 603.305C620.535 564.654 783.728 368.602 714.743 285.136C648.528 205.022 410.643 334.932 414.036 231.061C417.697 118.994 651.486 198.014 720.477 109.613C766.02 51.2572 629.967 -44.2227 674.83 -103.103C711.922 -151.785 788.508 -53.3783 849.403 -59.5958Z" fill="#09055E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_399_2158" x="-679" y="-758" width="1878" height="1910" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_399_2158"/>
+</filter>
+<filter id="filter1_f_399_2158" x="-736" y="-118" width="2162" height="2128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_399_2158"/>
+</filter>
+<filter id="filter2_f_399_2158" x="303" y="-650" width="2131" height="2238" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_399_2158"/>
+</filter>
+<filter id="filter3_f_399_2158" x="-86" y="-650" width="1795" height="1757" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_399_2158"/>
+</filter>
+<linearGradient id="paint0_linear_399_2158" x1="700" y1="0" x2="700" y2="2052" gradientUnits="userSpaceOnUse">
+<stop offset="0.4"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_399_2158">
+<rect width="1400" height="2052" fill="white"/>
+</clipPath>
+</defs>
+</svg>

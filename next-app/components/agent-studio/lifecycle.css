@@ -1,0 +1,45 @@
+/*
+ * Agent Studio "The full lifecycle": the production line. Scoped to .lc; the doubled .lc.lc and the
+ * few !important rules are there to win over the older page stylesheets.
+ */
+.lc.lc { container-type: inline-size; isolation: isolate; padding: 96px 0 !important; }
+.lc.lc :is(h2, h3, p, ol, li) { margin: 0; padding: 0; }
+.lc .lc-head { max-width: 980px; margin: 0 auto 40px; text-align: center; }
+.lc.lc .lc-eyebrow { margin-bottom: 14px; color: var(--sc-teal); font-size: 15px; font-weight: 600; }
+.lc.lc h2 { color: var(--sc-ink) !important; font: 600 clamp(30px, 3.7vw, 54px)/1.16 var(--sc-display) !important; letter-spacing: -0.035em !important; text-wrap: balance; }
+.lc.lc h2 span { color: var(--sc-teal); }
+.lc.lc .lc-lead { max-width: 56ch; margin: 18px auto 0; color: var(--sc-body); font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+
+.lc.lc .lc-line { --gap: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); list-style: none; }
+.lc-art { position: relative; }
+.lc-art svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.35)); }
+/* From the right corner of one floor to the left corner of the next */
+.lc-wire { position: absolute; z-index: 2; top: 62.8%; left: 94.5%; width: calc(11% + var(--gap)); height: 3px; margin-top: -1.5px; background: linear-gradient(90deg, #1b7f99, #38d5f5); }
+.lc-wire::after { content: ""; position: absolute; top: -4.5px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #a6effc; box-shadow: 0 0 16px 4px rgba(56, 213, 245, 0.8); }
+.lc-copy { margin-top: -6px; padding: 0 10px; text-align: center; }
+.lc.lc .lc-num { margin-bottom: 4px; color: var(--sc-teal); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.lc.lc h3 { color: var(--sc-ink); font: 600 28px/1.25 var(--sc-display) !important; letter-spacing: -0.022em; }
+.lc.lc .lc-text { margin-top: 8px; color: var(--sc-body); font-size: 16.8px; line-height: 1.7; text-wrap: pretty; }
+
+/* Tablets and phones: the line runs downwards */
+@container (max-width: 1050px) {
+	.lc.lc .lc-line { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 720px; margin: 0 auto; }
+	.lc.lc .lc-line li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; }
+	.lc-copy { margin: 0; padding: 0; text-align: left; }
+	.lc-wire { z-index: -1; top: 78%; left: 50%; width: 3px; height: 42%; margin: 0 0 0 -1.5px; background: linear-gradient(180deg, #1b7f99, #38d5f5); }
+	.lc-wire::after { display: none; }
+}
+@container (max-width: 680px) {
+	.lc .lc-head { margin-bottom: 28px; text-align: left; }
+	.lc.lc .lc-lead { margin-top: 14px; font-size: 16.8px; }
+	.lc.lc .lc-line li { grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 8px 0; }
+	.lc-wire { top: 74%; height: 62%; }
+	.lc.lc h3 { font-size: 23px !important; }
+}
+@media (max-width: 767px) { .lc.lc { padding: 64px 0 !important; } }
+@media (prefers-reduced-motion: no-preference) {
+	.lc-drop { animation: lc-drop 3s ease-in-out infinite alternate; }
+	.lc-wire::after { animation: lc-travel 3.2s linear infinite; }
+	@keyframes lc-drop { to { transform: translateY(22px); } }
+	@keyframes lc-travel { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 12px); opacity: 0; } }
+}

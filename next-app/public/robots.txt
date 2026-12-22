@@ -1,0 +1,95 @@
+# ==========================
+# Default Rules
+# ==========================
+
+User-agent: *
+Allow: /
+
+# Admin / private pages
+Disallow: /admin/
+Disallow: /login/
+Disallow: /dashboard/
+
+# Pages not intended for search indexing
+Disallow: /lu/network-observability-platform.html
+Disallow: /lu/Application-Monitoring-Platform.html
+Disallow: /lu/ai-observability.html
+Disallow: /lu/network-monitoring.html
+Disallow: /lu/recodeit-cobol-modernization.html
+Disallow: /lu/mission-control-ai-workforce.html
+Disallow: /lu/network-observability-tool.html
+Disallow: /lu/cloud-monitoring-platform.html
+Disallow: /lu/thank-you.html
+Disallow: /lu/scheduled-call.html
+Disallow: /LockFox.html
+
+
+# ==========================
+# AI / Search Crawlers
+# ==========================
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+
+# ==========================
+# Training / Data Crawlers
+# ==========================
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: PanguBot
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+
+# ==========================
+# Sitemap
+# ==========================
+
+Sitemap: https://www.scoutagentics.com/sitemap.xml

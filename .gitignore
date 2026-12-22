@@ -8,3 +8,6 @@ migration/backups/
 migration/live-snapshot/
 migration/screenshots/
 *.tsbuildinfo
+migration/content-diff.json
+migration/visual-diff*.json
+migration/visual-run.log

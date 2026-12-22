@@ -1,0 +1,1529 @@
+body {
+	padding: 0;
+	margin: 0;
+	cursor: default;
+}
+/* header */
+.pad {
+    padding: 0px 8px;
+}
+.header-a {
+    font-family: 'Cabin';
+    color: #4D4D4D;
+}
+.header-a:hover {
+    font-family: 'Cabin';
+    background-color: rgb(12, 105, 131);
+    background: url(/Images/Mesh\ gradient\ photo\ \(Green\).jpg);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.start-your-free {
+	font-family: "DM Sans", sans-serif;
+    border: 1px solid #0C6983;
+    color: #0C6983;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.start-your-free-1 {
+	font-family: "DM Sans", sans-serif;
+    border: 1px solid #0C6983;
+    color: #0C6983;
+    border-radius: 8px;
+    background-color: white;
+    height: 51px;
+}
+
+.start-your-free:hover {
+    border: 1px solid #0C6983;
+    color: #0C6983 !important;
+    background-color: white !important;
+}
+
+.start-your-free-1:hover {
+    border: 1px solid #0C6983;
+    color: #0C6983 !important;
+    border-radius: 8px;
+    background-color: white !important;
+}
+
+.book-a-demo {
+	font-family: "DM Sans", sans-serif;
+    border: 1px solid #0C6983;
+    color: #ffffff;
+    background-color: #0C6983;
+}
+
+.book-a-demo-1 {
+	font-family: "DM Sans", sans-serif;
+    border: 1px solid #0C6983;
+    color: #ffffff;
+    background-color: #0C6983;
+    height: 51px;
+}
+
+.book-a-demo:hover {
+    border: 1px solid #0C6983;
+    color: #ffffff !important;
+    background-color: #0C6983 !important;
+}
+
+.book-a-demo-1:hover {
+    border: 1px solid #0C6983;
+    color: #ffffff !important;
+    background-color: #0C6983 !important;
+}
+
+.login-button {
+    padding: 10px 20px;
+    color: #0C6983;
+    text-decoration: none;
+}
+
+.logo {
+    width: auto;
+}
+
+span.navbar-toggler-icon {
+    background-image: url(/Images/menub.svg);
+}
+
+.button.navbar-toggler.collapsed {
+    border: 0px solid;
+    box-shadow: none;
+}
+
+.b-shadow {
+    box-shadow: 0px 1px 8px #0C6983;
+}
+
+.toggle-br {
+    border: 0px solid;
+    box-shadow: none !important;
+}
+
+.login-button-collapse {
+    padding: 10px 5px;
+    color: #0C6983;
+    text-decoration: none;
+}
+
+.nav-item:hover .dropdown-menu-d {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.3s;
+	 box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); 
+	 border-radius: 12px;
+}
+.px-4 {
+    padding-right: 0.5rem !important;
+    padding-left: 0.5rem !important;
+}
+.list-group-item:first-child {
+    border: 0;
+}
+
+.list-group-item {
+    background-color: transparent;
+    border: 0;
+    padding: 10px 0;
+    font-size: 16px; /* Increase font size for readability */
+    color: #0C6983; /* Text color */
+    display: flex;
+    align-items: center;
+}
+.list-group-item img {
+    margin-right: 10px; /* Spacing between icon and text */
+}
+
+.list-group-item:last-child {
+    border: 0;
+}
+.card {
+    overflow: hidden; /* Ensure rounded corners clip content */
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  */
+	margin-top: 5px;
+}
+.nev-card {
+	background-color: #dbecf1;
+	/* padding: 0px 20px; */
+}
+.hover-tag {
+  background-color: transparent;
+  padding: 5px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.hover-tag:hover {
+  background-color: #d6eaea;
+}
+
+.feature-icon-nav {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 127, 144, 1) 0%,
+    rgba(0, 168, 150, 1) 100%
+  );
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.feature-icon-nav i {
+  color: #fff;
+  font-size: 20px;
+}
+
+.nev-card p{
+ font-family: "DM Sans", sans-serif;
+}
+.nev-card h6{
+	font-family: "DM Sans", sans-serif;
+	font-weight: 500;
+	font-size: 20px;
+   }
+   .nev-card a{
+	font-family: "DM Sans", sans-serif;
+	font-weight: 500;
+	font-size: 18px;
+   }
+.feature-overview-button{
+	background-color: transparent !important;
+	color: #0C6983 !important;
+	padding: 8px 20px;
+	margin: 5px;
+	transition: all 0.3s ease;
+}
+.feature-overview-button:hover{
+	background-color: rgb(253, 253, 253)!important;
+	color: #0C6983 !important;
+	padding: 8px 20px;
+	margin: 5px;
+	border-radius: 8px;
+}
+/* Dropdown arrow rotation */
+.nav-item .nav-link .dropdown-arrow {
+    transition: transform 0.5s ease; /* Smooth transition for rotation */
+}
+
+.nav-item:hover .nav-link .dropdown-arrow {
+    transform: rotate(180deg); /* Rotate the arrow 180 degrees */
+}
+@media (max-width: 1200px) {
+    .list-group-item {
+        font-size: 14px;
+    }
+}
+/* Remove the default Bootstrap dropdown icon */
+
+/* Style for the custom dropdown arrow */
+.custom-dropdown-arrow {
+    transition: transform 0.3s ease-in-out;
+    margin-left: 8px;
+    vertical-align: middle; /* Align icon with text */
+}
+
+/* Rotate the icon when hovering over the nav-link */
+
+/* Ensure the icon starts in the original position */
+.custom-dropdown-arrow {
+    transform: rotate(0deg);
+}
+/* New Navigation Styles */
+.feature-icon-nav {
+    transition: transform 0.3s ease;
+}
+
+.solution-item-nav {
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.solution-item-nav:hover {
+    background-color: #f8fbfc !important;
+    border-color: #0C6983 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(12, 105, 131, 0.15);
+    text-decoration: none !important;
+}
+
+.solution-icon-nav {
+    transition: transform 0.3s ease;
+}
+
+.solution-item-nav:hover .solution-icon-nav {
+    transform: scale(1.1);
+}
+
+.resource-card-nav {
+    transition: all 0.3s ease;
+}
+
+.resource-card-nav:hover {
+    background-color: #e8f4f7 !important;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.resource-icon-nav {
+    transition: transform 0.3s ease;
+}
+
+.resource-card-nav:hover .resource-icon-nav {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Responsive adjustments for navigation */
+@media (max-width: 1200px) {
+    .feature-icon-nav,
+    .solution-icon-nav,
+    .resource-icon-nav {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .feature-icon-nav i,
+    .solution-icon-nav i {
+        font-size: 18px !important;
+    }
+    
+    .resource-icon-nav {
+        width: 56px !important;
+        height: 56px !important;
+    }
+    
+    .resource-icon-nav i {
+        font-size: 24px !important;
+    }
+}
+
+@media (max-width: 991px) {
+    
+    .nev-card {
+        padding: 20px !important;
+    }
+    
+    .feature-icon-nav,
+    .solution-icon-nav {
+        width: 36px !important;
+        height: 36px !important;
+    }
+    
+    .feature-icon-nav i,
+    .solution-icon-nav i {
+        font-size: 16px !important;
+    }
+    
+    .resource-icon-nav {
+        width: 48px !important;
+        height: 48px !important;
+    }
+    
+    .resource-icon-nav i {
+        font-size: 20px !important;
+    }
+}
+
+/* Menu toggles are <button> (they open a panel, they don't navigate) — strip the
+   native button chrome so they render exactly like the nav links beside them. */
+button.nav-link.header-a {
+    background: none;
+    border: 0;
+    text-align: left;
+}
+#offcanvasRight button.nav-link.header-a { width: 100%; }
+
+/* Dashboard Description section */
+
+     .Dashboard-overview-section
+     {
+      font-family: "DM Sans", sans-serif;;
+     } 
+     .Dashboard-overview-section .dashboard-title,
+     .Dashboard-overview-section .dashboard-title h1
+     {
+        font-weight: 500;
+        font-size: clamp(24px, 4vw, 30px);
+        line-height: 120%;
+        color: #0C6983;
+        margin: 0;
+     }
+     .dashboard-p p{
+        font-weight: 400;
+        font-size: 20px;
+        color: #575d5f;
+     }
+     .dashboard-list li{
+        font-weight: 400;
+        font-size: 18px;
+        color: #222525;
+     }
+    .dashboard-list-title h3{
+
+        font-weight: 500;
+        font-size: 25px;
+        line-height: 120%;
+        color: #0C6983;
+		padding-top: 10px;
+    }
+    .dashboard-list-title p{
+        font-weight: 400;
+        font-size: 20px;
+        color: #575d5f;
+    }
+    .dashboard-img img{
+        border-radius: 10px;
+        box-shadow: 1px 1px 5px black;
+		margin-top: 20px;
+    }
+	.external-portal-links{
+		text-decoration: none;
+		color: #178aaa;
+	}
+/* footer */
+#footer {
+    font-family: "DM Sans", sans-serif !important;
+	/* background-image: url(/Images/Mesh\ gradient\ photo\ \(Green\).jpg);
+	background-repeat: no-repeat;
+	background-size: cover; */
+	background-color: #0b1622;
+	padding: 60px 0;
+	color: white;
+}
+
+#footer .first-row {
+	background-color: white;
+	padding: 20px;
+	border-radius: 15px;
+	margin: auto;
+}
+
+.fa-facebook-square:hover {
+	color: #3b5998;
+	-o-transition: .5s;
+	-ms-transition: .5s;
+	-moz-transition: .5s;
+	-webkit-transition: .5s;
+	transition: .5s;
+}
+
+#footer h2 {
+	font-size: 24px;
+	margin-bottom: 20px;
+	color: black;
+}
+
+#footer .first-row p {
+	font-size: 16px;
+	color: black;
+}
+
+#footer .form-control {
+	max-width: 100%;
+}
+
+#footer .shadow-input {
+	box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#footer .btn {
+	min-width: 100px;
+}
+
+#footer .second-row span {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 10px;
+	line-height: 1.5;
+}
+
+#footer .list-unstyled li {
+	margin-bottom: 10px;
+	color: white;
+	line-height: 1.5;
+}
+
+#footer .list-unstyled a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+#footer .list-unstyled a:hover {
+	text-decoration: underline;
+}
+
+#footer .social-icons img {
+	width: 24px;
+	height: 24px;
+	margin-right: 20px;
+}
+
+#footer .social-icons {
+	/* padding-bottom: 20px; */
+	right: 2px;
+}
+
+#footer .row.align-items-center .col-md-8 p,
+#footer .row.align-items-center .col-md-8 div {
+	margin-bottom: 10px;
+	color: white;
+}
+
+#footer .row.align-items-center .col-md-8 div a {
+	color: #000;
+	text-decoration: none;
+	color: white;
+}
+
+#footer .row.align-items-center .col-md-8 div a:hover {
+	text-decoration: none;
+}
+
+#footer .row.mt-4 .col div {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+}
+
+#footer .row.mt-4 .col span {
+	font-size: 14px;
+	color: #ffffff;
+}
+
+#footer .first-row .d-flex {
+	align-items: center;
+}
+
+#footer svg {
+	vertical-align: middle;
+	margin-right: 5px;
+}
+
+.email-btn {
+	border: 2px solid #848484;
+}
+
+.start-btn {
+	border: 2px solid #0C6983;
+
+}
+
+.start {
+	color: #0C6983;
+}
+
+.newsletterbtn {
+	background-color: #0C6983;
+	border-radius: 8px;
+}
+
+.rights-scoutIT {
+	text-decoration: none;
+	color: white;
+}
+.podcast-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+/* Scroll top */
+#gotoTop.show {
+	opacity: 1;
+	visibility: visible;
+}
+
+#gotoTop {
+	display: inline-block;
+	background-color: #0C6983;
+	width: 40px;
+	height: 40px;
+	text-align: center;
+	border-radius: 4px;
+	position: fixed;
+	bottom: 85px;
+	right: 30px;
+	transition: background-color .3s, opacity .5s, visibility .5s;
+	opacity: 0;
+	visibility: hidden;
+	z-index: 998;
+	cursor: pointer;
+	border-radius: 20px;
+	color: white;
+	font-size: 20px;
+	line-height: 40px;
+}
+@media (max-width: 768px){
+	#gotoTop {
+		display: inline-block;
+		background-color: #0C6983;
+		width: 40px;
+		height: 40px;
+		text-align: center;
+		border-radius: 4px;
+		position: fixed;
+		bottom: 105px;
+		right: 30px;
+		transition: background-color .3s, opacity .5s, visibility .5s;
+		opacity: 0;
+		visibility: hidden;
+		z-index: 998;
+		cursor: pointer;
+		border-radius: 20px;
+		color: white;
+		font-size: 20px;
+		line-height: 40px;
+	}
+}
+/*********************************************
+        ABOVE FOOTER SOLUTIONS
+*********************************************/
+.mobile-align .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.mobile-align .col-md-3 {
+    flex: 0 0 25%; 
+    max-width: 25%;
+}
+
+@media (max-width: 768px) {
+    .mobile-align .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .mobile-align img {
+        display: block;
+        margin: 0 auto;
+    }
+}
+/* hubspot form css starts here*/
+.technology_form {
+	padding: 24px 32px 32px;
+	gap: 24px;
+	background: #FFFFFF;
+	box-shadow: -23px 0px 82px rgba(0, 0, 0, 0.07);
+	border-radius: 16px;
+	padding: 36px 50px;
+	 }
+	
+	
+	 @media (max-width: 1200px) {
+	   .technology_form {
+		 padding: 30px 20px;
+	   }
+	 }
+	  .technology_form .form_header .form_heading {
+	   font-family: 'DM Sans", sans-serif';
+	font-style: normal;
+	font-weight: 700;
+	/* font-size: 24px; */
+	line-height: 36px;
+	color: #0C6983;
+	margin-bottom: 16px;
+	font-size: calc(24px + (32 - 24) * ((100vw - 320px) / (1920 - 320))) !important;
+	 }
+	
+	
+	 .technology_form .form_header .form_para {
+	   font-family: 'DM Sans", sans-serif';
+	font-style: normal;
+	font-weight: 500;
+	font-size: calc(16px + (18 - 16) * ((100vw - 320px) / (1920 - 320))) !important;
+	line-height: 26px;
+	color: rgba(0, 0, 0, 0.6);
+	margin-bottom: 24px;
+	 }
+	
+	
+	 .technology_form .form_footer p {
+	   font-family: 'DM Sans", sans-serif';
+	font-style: normal;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 150%;
+	color: #B4B4B4;
+	 }
+	
+	 .copyright {
+		text-align: center;
+	 }
+/* Hubspot Pop CSS Ends Here */
+/* ===== Mobile offcanvas menu — dark theme with proper text visibility ===== */
+#offcanvasRight.offcanvas {
+    background: linear-gradient(180deg, #002e45 0%, #474747 100%) !important;
+    color: #e6edf3;
+    border-left: 1px solid rgba(12, 105, 131, 0.35);
+}
+
+/* Header: logo row + close button */
+#offcanvasRight .offcanvas-header {
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.08); */
+}
+/* Make the Bootstrap close button visible on dark */
+#offcanvasRight .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.85;
+}
+#offcanvasRight .btn-close:hover { opacity: 1; }
+/* Divider under header */
+#offcanvasRight > hr,
+#offcanvasRight .offcanvas-body hr {
+    border-color: rgba(255, 255, 255, 0.10);
+    opacity: 1;
+}
+
+/* Top-level nav links (Features / Solutions / Resources) */
+#offcanvasRight .nav-link.header-a {
+    color: #ffffff !important;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+#offcanvasRight .nav-link.header-a:hover,
+#offcanvasRight .nav-link.header-a[aria-expanded="true"] {
+    background: rgba(12, 105, 131, 0.18);
+}
+/* Chevron arrow tint */
+#offcanvasRight .custom-dropdown-arrow {
+    filter: invert(1) brightness(1.8);
+}
+
+/* Collapsible dropdown panels inside the offcanvas */
+#offcanvasRight .dropdown-menu.mega-menu {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+    margin: 6px 4px 10px;
+    padding: 6px !important;
+}
+
+/* Dropdown items */
+#offcanvasRight .dropdown-item {
+    color: #cdd9e1 !important;
+    border-radius: 8px;
+    padding: 9px 12px;
+    white-space: normal;
+}
+#offcanvasRight .dropdown-item i {
+    color: #38b6d3 !important;
+}
+/* Hover / focus state — override the light hover rule above */
+#offcanvasRight .dropdown-menu :hover,
+#offcanvasRight .dropdown-item:hover,
+#offcanvasRight .dropdown-item:focus {
+    background-color: rgba(12, 105, 131, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Section label chips (BY INDUSTRY / BY USE CASE) — inline styles overridden */
+#offcanvasRight .dropdown-menu .px-3.py-2 {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+#offcanvasRight .dropdown-menu .px-3.py-2 strong {
+    color: #8aa0ad !important;
+}
+
+/* Footer actions */
+#offcanvasRight .login-button-collapse {
+    color: #ffffff !important;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    padding: 10px 5px;
+    margin-bottom: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#offcanvasRight .login-button-collapse:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* =================================================================
+   Full nav theme (glassmorphism bar + dark mega dropdown) — ported so
+   legacy pages match index.html's header exactly. Scoped to nav/header/
+   offcanvas classes only (generic .px-4/.card/.list-group-item excluded).
+   Source: shared case-study-header nav theme.
+   ================================================================= */
+/* ===== Case-study/global header (glassmorphism nav) — extracted from home1.css ===== */
+ /* header - glassmorphism */
+.pad {
+    padding: 0px 8px;
+}
+/* Glassmorphism navbar wrapper */
+/* blur on a pseudo-element so the navbar doesn't become a backdrop-root
+   that blocks the dropdown's own backdrop-filter */
+.header-a {
+    font-family: 'Cabin';
+    color: #ffffff !important;
+    font-size: 15px;
+}
+.header-a:hover {
+    font-family: 'Cabin';
+    color: #ffffff !important;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
+    opacity: 1;
+}
+.book-a-demo {
+    font-family: "DM Sans", sans-serif;
+    border: 1.5px solid #0ea5c9;
+    color: #ffffff;
+    background-color: #0C6983;
+    border-radius: 50px;
+    padding: 8px 18px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.book-a-demo-1 {
+    font-family: "DM Sans", sans-serif;
+    border: 1px solid #0C6983;
+    color: #ffffff;
+    background-color: #0C6983;
+    height: 51px;
+}
+.book-a-demo:hover {
+    border: 1.5px solid #14c6ee;
+    color: #ffffff !important;
+    background-color: #0a7a96 !important;
+    box-shadow: 0 0 14px rgba(14, 165, 201, 0.45);
+}
+.book-a-demo-1:hover {
+    border: 1px solid #0C6983;
+    color: #ffffff !important;
+    background-color: #0C6983 !important;
+}
+.login-button {
+    padding: 8px 18px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    border-radius: 50px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    margin-right: 8px;
+}
+.login-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff !important;
+}
+.logo {
+    width: auto;
+    height: 36px;
+}
+span.navbar-toggler-icon {
+    background-image: url(/Images/menub.svg);
+}
+.button.navbar-toggler.collapsed {
+    border: 0px solid;
+    box-shadow: none;
+}
+.login-button-collapse {
+    padding: 10px 5px;
+    color: #0C6983;
+    text-decoration: none;
+}
+.nav-item:hover .dropdown-menu-d {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.3s;
+	 box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); 
+	 border-radius: 12px;
+}
+.nev-card {
+	background-color: #dbecf1;
+	/* padding: 0px 20px; */
+}
+.hover-tag {
+  background-color: transparent;
+  padding: 5px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+.hover-tag:hover {
+  background-color: #d6eaea;
+}
+.feature-icon-nav {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 127, 144, 1) 0%,
+    rgba(0, 168, 150, 1) 100%
+  );
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.feature-icon-nav i {
+  color: #fff;
+  font-size: 20px;
+}
+.nev-card p {
+ font-family: "DM Sans", sans-serif;
+}
+.nev-card h6 {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 500;
+	font-size: 20px;
+}
+.nev-card a {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 500;
+	font-size: 18px;
+}
+/* Dropdown arrow rotation */
+.nav-item .nav-link .dropdown-arrow {
+    transition: transform 0.5s ease;
+    opacity: 0.7;
+}
+.nav-item:hover .nav-link .dropdown-arrow {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+/* Remove the default Bootstrap dropdown icon */
+/* Style for the custom dropdown arrow */
+.custom-dropdown-arrow {
+    transition: transform 0.3s ease-in-out;
+    margin-left: 8px;
+    vertical-align: middle; /* Align icon with text */
+}
+/* Rotate the icon when hovering over the nav-link */
+/* Ensure the icon starts in the original position */
+.custom-dropdown-arrow {
+    transform: rotate(0deg);
+}
+/* New Navigation Styles */
+.feature-icon-nav {
+    transition: transform 0.3s ease;
+}
+.solution-item-nav {
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+.solution-item-nav:hover {
+    background-color: #f8fbfc !important;
+    border-color: #0C6983 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(12, 105, 131, 0.15);
+    text-decoration: none !important;
+}
+.solution-icon-nav {
+    transition: transform 0.3s ease;
+}
+.solution-item-nav:hover .solution-icon-nav {
+    transform: scale(1.1);
+}
+.resource-card-nav {
+    transition: all 0.3s ease;
+}
+.resource-card-nav:hover {
+    background-color: #e8f4f7 !important;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.resource-icon-nav {
+    transition: transform 0.3s ease;
+}
+.resource-card-nav:hover .resource-icon-nav {
+    transform: scale(1.1) rotate(5deg);
+}
+/* Responsive adjustments for navigation */
+@media (max-width: 1200px) {
+    .feature-icon-nav,
+    .solution-icon-nav,
+    .resource-icon-nav {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .feature-icon-nav i,
+    .solution-icon-nav i {
+        font-size: 18px !important;
+    }
+    .resource-icon-nav {
+        width: 56px !important;
+        height: 56px !important;
+    }
+    .resource-icon-nav i {
+        font-size: 24px !important;
+    }
+}
+@media (max-width: 991px) {
+    .nev-card {
+        padding: 20px !important;
+    }
+    .feature-icon-nav,
+    .solution-icon-nav {
+        width: 36px !important;
+        height: 36px !important;
+    }
+    .feature-icon-nav i,
+    .solution-icon-nav i {
+        font-size: 16px !important;
+    }
+    .resource-icon-nav {
+        width: 48px !important;
+        height: 48px !important;
+    }
+    .resource-icon-nav i {
+        font-size: 20px !important;
+    }
+}
+/* ===== Glassmorphism mega-menu dropdown (dark) ===== */
+.nav-item:hover .dropdown-menu-d {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(12, 105, 131, 0.15) !important;
+    border-radius: 18px;
+}
+/* Left "Platform Features" glass card */
+.nev-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    margin: 14px;
+}
+.nev-card h2 { color: #ffffff !important;
+}
+.nev-card p { color: rgba(255, 255, 255, 0.6) !important;
+}
+.nev-card a { color: #7DE0F0 !important;
+}
+/* Inner stat box */
+.nev-card .bg-white {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: none !important;
+}
+.nev-card .bg-white span { color: #E2E8F0 !important;
+}
+/* Core Features heading */
+/* Feature item titles + descriptions */
+/* Hover state */
+.hover-tag:hover { background-color: rgba(255, 255, 255, 0.08) !important;
+}
+/* Circular glass icons */
+.feature-icon-nav {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50% !important;
+}
+.feature-icon-nav i { color: #ffffff;
+}
+/* Solutions menu — industry cards as glass */
+/* Features menu — match new design: no divider, links side-by-side */
+/* ===================== Header / nav polish ===================== */
+/* Pill: balanced frosted glass, cleaner border, softer layered shadow */
+/* Nav links: spacing, weight, animated hover pill */
+.header-a {
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 8px 14px !important;
+    border-radius: 10px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+.header-a:hover,
+.nav-item:hover > .header-a {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+.dropdown-arrow {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    opacity: 0.75;
+}
+.nav-item:hover .nav-link .dropdown-arrow { transform: rotate(180deg); opacity: 1;
+}
+/* Login + Book a Demo buttons */
+.login-button { transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.login-button:hover { transform: translateY(-1px);
+}
+.book-a-demo { transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.book-a-demo:hover { transform: translateY(-1px);
+}
+/* Dropdown panel: refined glass, cleaner border, soft depth, smooth entrance */
+.nav-item:hover .dropdown-menu-d {
+    box-shadow: 0 30px 70px rgba(2, 10, 16, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    animation: navDropIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes navDropIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+/* Item micro-interactions */
+.hover-tag, .solution-item-nav {
+    transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease !important;
+}
+.hover-tag:hover, .solution-item-nav:hover { transform: translateY(-2px);
+}
+.feature-icon-nav, .solution-icon-nav, .usecase-icon-nav {
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.hover-tag:hover .feature-icon-nav,
+.solution-item-nav:hover .solution-icon-nav,
+.solution-item-nav:hover .usecase-icon-nav { transform: scale(1.06); border-color: rgba(255, 255, 255, 0.42);
+}
+/* ===================== Mega menu — enterprise premium refinement ===================== */
+/* Panel: balanced frosted depth (not washed out), cleaner border, layered shadow */
+/* ── Left overview panel ── */
+/* CTA links */
+/* ── Stats box: structured + scannable ── */
+/* Features stat-box variant (two flex rows) */
+/* ── Section labels ── */
+/* ── Cards / items: premium surface + hover ── */
+/* Titles + descriptions */
+/* ── Icons: consistent circular glass w/ cyan accent ── */
+/* ── Column separation + breathing room ── */
+/* ===================== Resources menu — match Features/Solutions ===================== */
+/* Icons: circular glass + cyan accent */
+/* Item titles + descriptions */
+/* Item card surface + hover */
+/* ===================== Mega menu responsiveness (≤1400px desktop nav) ===================== */
+@media (min-width: 1400px) {
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header-a { padding: 8px 10px !important; font-size: 14px;
+    }
+}
+/* ===== Mobile offcanvas menu — dark theme with proper text visibility ===== */
+#offcanvasRight.offcanvas {
+    background: linear-gradient(180deg, #002e45 0%, #474747 100%) !important;
+    color: #e6edf3;
+    border-left: 1px solid rgba(12, 105, 131, 0.35);
+}
+/* Header: logo row + close button */
+#offcanvasRight .offcanvas-header {
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.08); */
+}
+/* Make the Bootstrap close button visible on dark */
+#offcanvasRight .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.85;
+}
+#offcanvasRight .btn-close:hover { opacity: 1;
+}
+/* Divider under header */
+#offcanvasRight > hr,
+#offcanvasRight .offcanvas-body hr {
+    border-color: rgba(255, 255, 255, 0.10);
+    opacity: 1;
+}
+/* Top-level nav links (Features / Solutions / Resources) */
+#offcanvasRight .nav-link.header-a {
+    color: #ffffff !important;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+#offcanvasRight .nav-link.header-a:hover,
+#offcanvasRight .nav-link.header-a[aria-expanded="true"] {
+    background: rgba(12, 105, 131, 0.18);
+}
+/* Chevron arrow tint */
+#offcanvasRight .custom-dropdown-arrow {
+    filter: invert(1) brightness(1.8);
+}
+/* Collapsible dropdown panels inside the offcanvas */
+#offcanvasRight .dropdown-menu.mega-menu {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+    margin: 6px 4px 10px;
+    padding: 6px !important;
+}
+/* Dropdown items */
+#offcanvasRight .dropdown-item {
+    color: #cdd9e1 !important;
+    border-radius: 8px;
+    padding: 9px 12px;
+    white-space: normal;
+}
+#offcanvasRight .dropdown-item i {
+    color: #38b6d3 !important;
+}
+/* Hover / focus state — override the light hover rule above */
+#offcanvasRight .dropdown-menu :hover,
+#offcanvasRight .dropdown-item:hover,
+#offcanvasRight .dropdown-item:focus {
+    background-color: rgba(12, 105, 131, 0.25) !important;
+    color: #ffffff !important;
+}
+/* Section label chips (BY INDUSTRY / BY USE CASE) — inline styles overridden */
+#offcanvasRight .dropdown-menu .px-3.py-2 {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+#offcanvasRight .dropdown-menu .px-3.py-2 strong {
+    color: #8aa0ad !important;
+}
+/* Footer actions */
+#offcanvasRight .login-button-collapse {
+    color: #ffffff !important;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    padding: 10px 5px;
+    margin-bottom: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#offcanvasRight .login-button-collapse:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* =================================================================
+   Features mega-menu — "Platform Features" + "Core Features" (new design)
+   Scoped under .features-mega so the shared Solutions/Resources menus
+   are untouched. Reuses the existing dark/glass icon + description styles.
+   ================================================================= */
+/* ── Left overview panel ── */
+.features-mega .pf-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px 16px 16px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.features-mega .pf-panel-title {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.2px !important;
+    color: #ffffff !important;
+    margin: 0 0 4px !important;
+}
+.features-mega .pf-panel-sub {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    margin: 0 0 14px !important;
+}
+.features-mega .pf-patent-badge {
+    display: block;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #E6C892;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+	margin-top: 10px;
+}
+/* ── Left feature list ── */
+.features-mega .pf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 40px 0 4px;
+}
+.features-mega .pf-item {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px !important;
+    border-radius: 12px !important;
+    border: 1px solid transparent !important;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.features-mega .pf-item:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+    transform: translateY(-1px);
+}
+.features-mega .pf-item .feature-icon-nav {
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0;
+}
+.features-mega .pf-item .feature-icon-nav i { font-size: 15px !important; }
+.features-mega .pf-item-body { display: flex; flex-direction: column; min-width: 0; }
+.features-mega .pf-item strong,
+.features-mega .pf-item .pf-item-name {
+    color: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+.features-mega .pf-item .dropdown-menu-description {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.52) !important;
+    text-transform: none;
+}
+/* ── Bottom CTA links ── */
+.features-mega .pf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.features-mega .pf-links a {
+    color: #7DD9EC !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.features-mega .pf-links a:hover { color: #ffffff !important; transform: translateX(2px); }
+/* ── Right: Core Features ── */
+.features-mega .pf-core-heading {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #ffffff !important;
+    margin: 0 0 18px !important;
+}
+.features-mega .pf-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.features-mega .pf-card:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.features-mega .pf-card .feature-icon-nav {
+    width: 40px !important;
+    height: 40px !important;
+    margin-bottom: 14px;
+}
+.features-mega .pf-card .feature-icon-nav i { font-size: 15px !important; }
+.features-mega .pf-card:hover .feature-icon-nav { background: rgba(255, 255, 255, 0.12) !important; }
+/* Mega-menu cards: only the title is a link, and its ::after stretches across the
+   whole card. Keeps the full card clickable while keeping the card description
+   out of the anchor text. */
+.features-mega .pf-card,
+.solutions-mega .sol-card { position: relative; }
+.features-mega .pf-card .pf-card-name,
+.solutions-mega .sol-card .sol-card-name { text-decoration: none; }
+.features-mega .pf-card .pf-card-name::after,
+.solutions-mega .sol-card .sol-card-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.features-mega .pf-card strong,
+.features-mega .pf-card .pf-card-name {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+.features-mega .pf-card .dropdown-menu-description {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+}
+/* Keep the two-column card grid balanced on the ≤1199px nav */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .features-mega .pf-card { padding: 13px !important; }
+    .features-mega .pf-panel { padding: 14px !important; }
+}
+
+/* =================================================================
+   Solutions mega-menu — "Solutions Overview" + "Solutions" grid (new design)
+   Same visual system as the Features menu (.features-mega), scoped under
+   .solutions-mega so Features/Resources menus are untouched. Adds the
+   left stats block and the per-card eyebrow tag line.
+   ================================================================= */
+/* ── Left overview panel ── */
+.solutions-mega .sol-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px 16px 16px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.solutions-mega .sol-panel-title {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.2px !important;
+    color: #ffffff !important;
+    margin: 0 0 4px !important;
+}
+.solutions-mega .sol-panel-sub {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    margin: 0 0 14px !important;
+}
+/* ── Stats block (boxed) ── */
+.solutions-mega .sol-stats-box {
+    display: flex;
+    flex-direction: column;
+    margin: 6px 0 4px;
+    padding: 2px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+}
+.solutions-mega .sol-stat {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.solutions-mega .sol-stat:last-child { border-bottom: none; }
+.solutions-mega .sol-stat-num {
+    display: block;
+    color: #ffffff !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+}
+.solutions-mega .sol-stat-label {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 12.5px !important;
+}
+/* ── CTA links (stacked, directly under the stats box per design) ── */
+.solutions-mega .sol-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+.solutions-mega .sol-links a {
+    color: #7DD9EC !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.solutions-mega .sol-links a:hover { color: #ffffff !important; transform: translateX(2px); }
+/* ── Right: "Solutions" heading (matches Features "Core Features") ── */
+.solutions-mega .sol-core-heading {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #ffffff !important;
+    margin: 0 0 18px !important;
+}
+/* ── Right: cards ── */
+.solutions-mega .sol-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.solutions-mega .sol-card:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.solutions-mega .sol-card .feature-icon-nav {
+    width: 40px !important;
+    height: 40px !important;
+    margin-bottom: 14px;
+}
+.solutions-mega .sol-card .feature-icon-nav i { font-size: 15px !important; }
+.solutions-mega .sol-card:hover .feature-icon-nav { background: rgba(255, 255, 255, 0.12) !important; }
+.solutions-mega .sol-card strong,
+.solutions-mega .sol-card .sol-card-name {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+}
+.solutions-mega .sol-card .sol-eyebrow {
+    display: block;
+    margin: 5px 0 8px;
+    color: rgb(118 215 255 / 90%) !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+.solutions-mega .sol-card .dropdown-menu-description {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+}
+/* Tighten on the ≤1199px nav */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .solutions-mega .sol-card { padding: 13px !important; }
+    .solutions-mega .sol-panel { padding: 14px !important; }
+    .solutions-mega .sol-stat-num { font-size: 26px !important; }
+}
+
+/* ── Solutions menu: icon above text (like Features/Resources), trimmed spacing so 7 cards fit without scrolling ── */
+.solutions-mega.sol-compact .col-md-9 { margin-top: 10px !important; }
+.solutions-mega.sol-compact .sol-core-heading { margin-bottom: 10px !important; }
+.solutions-mega.sol-compact .row.g-3 { --bs-gutter-y: 0.6rem; }
+.solutions-mega.sol-compact .sol-card { padding: 12px 16px !important; }
+.solutions-mega.sol-compact .sol-card .feature-icon-nav { width: 34px !important; height: 34px !important; margin-bottom: 8px; }
+.solutions-mega.sol-compact .sol-card .sol-eyebrow { margin: 3px 0 5px; }
+.solutions-mega.sol-compact .sol-card .dropdown-menu-description { line-height: 1.4 !important; }
+/* Solutions menu — narrower desktop widths and short screens */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .solutions-mega.sol-compact .sol-card { padding: 10px 12px !important; }
+    .solutions-mega.sol-compact .sol-card .dropdown-menu-description { font-size: 12px !important; }
+    .solutions-mega.sol-compact .sol-card .sol-eyebrow { font-size: 10px !important; }
+}
+@media (min-width: 992px) and (max-height: 760px) {
+    .solutions-mega.sol-compact .sol-card { padding: 10px 14px !important; }
+    .solutions-mega.sol-compact .sol-card .feature-icon-nav { width: 30px !important; height: 30px !important; margin-bottom: 6px; }
+    .solutions-mega.sol-compact .sol-card .dropdown-menu-description { font-size: 12px !important; line-height: 1.35 !important; }
+    .solutions-mega.sol-compact .col-md-9 { margin-top: 6px !important; }
+}

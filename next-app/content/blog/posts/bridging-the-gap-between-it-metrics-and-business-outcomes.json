@@ -1,0 +1,265 @@
+{
+ "slug": "bridging-the-gap-between-it-metrics-and-business-outcomes",
+ "id": 1447,
+ "title": "Bridging the Gap Between IT Metrics and Business Outcomes",
+ "date": "2026-01-12T09:18:23",
+ "dateText": "January 12, 2026",
+ "modified": "2026-05-20T13:49:01",
+ "author": "tonydavis",
+ "categories": [
+  "reliability-intelligence-index"
+ ],
+ "tags": [],
+ "primaryCategory": "reliability-intelligence-index",
+ "views": "1,115",
+ "viewsClass": "meta-views meta-item warm",
+ "readingTime": "4 minutes read",
+ "bodyClass": "wp-singular post-template-default single single-post postid-1447 single-format-standard wp-theme-jannah wrapper-has-shadow block-head-9 magazine2 is-thumb-overlay-disabled is-desktop is-header-layout-1 sidebar-right has-sidebar post-layout-1 narrow-title-narrow-media is-standard-format has-mobile-share",
+ "seo": {
+  "title": "Bridging IT Metrics and Business Outcomes with AI",
+  "meta": [
+   {
+    "name": "description",
+    "content": "Learn how to align IT metrics with business outcomes using AI, event intelligence and unified reliability scoring powered by Scout-itAI."
+   },
+   {
+    "name": "robots",
+    "content": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+   },
+   {
+    "property": "og:locale",
+    "content": "en_US"
+   },
+   {
+    "property": "og:type",
+    "content": "article"
+   },
+   {
+    "property": "og:title",
+    "content": "Bridging IT Metrics and Business Outcomes with AI"
+   },
+   {
+    "property": "og:description",
+    "content": "Learn how to align IT metrics with business outcomes using AI, event intelligence and unified reliability scoring powered by Scout-itAI."
+   },
+   {
+    "property": "og:url",
+    "content": "https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/"
+   },
+   {
+    "property": "og:site_name",
+    "content": "Scout"
+   },
+   {
+    "property": "article:section",
+    "content": "Reliability Intelligence Index"
+   },
+   {
+    "property": "og:updated_time",
+    "content": "2026-05-20T13:49:01+00:00"
+   },
+   {
+    "property": "og:image",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg"
+   },
+   {
+    "property": "og:image:secure_url",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg"
+   },
+   {
+    "property": "og:image:width",
+    "content": "1200"
+   },
+   {
+    "property": "og:image:height",
+    "content": "630"
+   },
+   {
+    "property": "og:image:alt",
+    "content": "Business Outcomes"
+   },
+   {
+    "property": "og:image:type",
+    "content": "image/jpeg"
+   },
+   {
+    "property": "article:published_time",
+    "content": "2026-01-12T09:18:23+00:00"
+   },
+   {
+    "property": "article:modified_time",
+    "content": "2026-05-20T13:49:01+00:00"
+   },
+   {
+    "name": "twitter:card",
+    "content": "summary_large_image"
+   },
+   {
+    "name": "twitter:title",
+    "content": "Bridging IT Metrics and Business Outcomes with AI"
+   },
+   {
+    "name": "twitter:description",
+    "content": "Learn how to align IT metrics with business outcomes using AI, event intelligence and unified reliability scoring powered by Scout-itAI."
+   },
+   {
+    "name": "twitter:image",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg"
+   },
+   {
+    "name": "twitter:label1",
+    "content": "Written by"
+   },
+   {
+    "name": "twitter:data1",
+    "content": "Tony Davis"
+   },
+   {
+    "name": "twitter:label2",
+    "content": "Time to read"
+   },
+   {
+    "name": "twitter:data2",
+    "content": "5 minutes"
+   },
+   {
+    "http-equiv": "X-UA-Compatible",
+    "content": "IE=edge"
+   },
+   {
+    "name": "robots",
+    "content": "index , follow"
+   },
+   {
+    "name": "google-site-verification",
+    "content": "SphsvvvzO5IuzbmT2igPLwVRIfG4zPQZ-KtqrKEJJrM"
+   },
+   {
+    "name": "keywords",
+    "content": "Business Outcomes"
+   },
+   {
+    "name": "msapplication-TileImage",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2024/08/favicon-32x32-1.png"
+   }
+  ],
+  "link": [
+   {
+    "rel": "canonical",
+    "href": "https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Feed",
+    "href": "https://www.scoutagentics.com/blog/feed/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Comments Feed",
+    "href": "https://www.scoutagentics.com/blog/comments/feed/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Bridging the Gap Between IT Metrics and Business Outcomes Comments Feed",
+    "href": "https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/feed/"
+   },
+   {
+    "rel": "icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png",
+    "sizes": "192x192"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.scoutagentics.com/blog/#organization\",\"name\":\"Scout\",\"url\":\"https://blog.scoutagentics.com\",\"email\":\"marketing@scoutitmonitor.com\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://www.scoutagentics.com/blog/#logo\",\"url\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/07/Scout.svg\",\"contentUrl\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/07/Scout.svg\",\"caption\":\"Scout\",\"inLanguage\":\"en\",\"width\":\"\",\"height\":\"\"},\"contactPoint\":[{\"@type\":\"ContactPoint\",\"telephone\":\"603-852-6076\",\"contactType\":\"sales\"}],\"description\":\"Scout delivers AI observability for autonomous IT operations, helping teams reduce alert noise, accelerate root cause analysis, improve reliability, and automate incident response across hybrid cloud environments.\",\"legalName\":\"gangurde.jayesh@thinkitive.com\"},{\"@type\":\"WebSite\",\"@id\":\"https://www.scoutagentics.com/blog/#website\",\"url\":\"https://www.scoutagentics.com/blog\",\"name\":\"Scout\",\"publisher\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"},\"inLanguage\":\"en\"},{\"@type\":\"ImageObject\",\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg\",\"url\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg\",\"width\":\"1200\",\"height\":\"630\",\"inLanguage\":\"en\"},{\"@type\":\"WebPage\",\"@id\":\"https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/#webpage\",\"url\":\"https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/\",\"name\":\"Bridging IT Metrics and Business Outcomes with AI\",\"datePublished\":\"2026-01-12T09:18:23+00:00\",\"dateModified\":\"2026-05-20T13:49:01+00:00\",\"isPartOf\":{\"@id\":\"https://www.scoutagentics.com/blog/#website\"},\"primaryImageOfPage\":{\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg\"},\"inLanguage\":\"en\"},{\"@type\":\"Person\",\"@id\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"name\":\"Tony Davis\",\"url\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://blog.scoutagentics.com/wp-content/uploads/2025/09/cropped_circle_image-96x96.png\",\"url\":\"https://blog.scoutagentics.com/wp-content/uploads/2025/09/cropped_circle_image-96x96.png\",\"caption\":\"Tony Davis\",\"inLanguage\":\"en\"},\"worksFor\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"}},{\"@type\":\"BlogPosting\",\"headline\":\"Bridging IT Metrics and Business Outcomes with AI\",\"keywords\":\"Business Outcomes\",\"datePublished\":\"2026-01-12T09:18:23+00:00\",\"dateModified\":\"2026-05-20T13:49:01+00:00\",\"author\":{\"@id\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"name\":\"Tony Davis\"},\"publisher\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"},\"description\":\"Learn how to align IT metrics with business outcomes using AI, event intelligence and unified reliability scoring powered by Scout-itAI.\",\"name\":\"Bridging IT Metrics and Business Outcomes with AI\",\"@id\":\"https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/#richSnippet\",\"isPartOf\":{\"@id\":\"https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/#webpage\"},\"image\":{\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/01/image-10.jpg\"},\"inLanguage\":\"en\",\"mainEntityOfPage\":{\"@id\":\"https://www.scoutagentics.com/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/#webpage\"}}]}"
+  ]
+ },
+ "schema": "{\"@context\":\"http:\\/\\/schema.org\",\"@type\":\"Article\",\"dateCreated\":\"2026-01-12T09:18:23+00:00\",\"datePublished\":\"2026-01-12T09:18:23+00:00\",\"dateModified\":\"2026-05-20T13:49:01+00:00\",\"headline\":\"Bridging the Gap Between IT Metrics and Business Outcomes\",\"name\":\"Bridging the Gap Between IT Metrics and Business Outcomes\",\"keywords\":[],\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/bridging-the-gap-between-it-metrics-and-business-outcomes\\/\",\"description\":\"Introduction IT teams are drowning in technical data but can\\u2019t answer the executive question: \\u201cWhat is the business impact?\\u201d CIOs are under pressure to prove the direct link between IT metrics and bus\",\"copyrightYear\":\"2026\",\"articleSection\":\"Reliability Intelligence Index\",\"articleBody\":\"\\n\\n\\n\\n\\nIntroduction\\n\\n\\n\\n\\nIT teams are drowning in technical data but can\\u2019t answer the executive question: \\u201cWhat is the business impact?\\u201d\\n\\n\\nCIOs are under pressure to prove the direct link between IT metrics and business outcomes, how uptime drives revenue and how latency impacts customer experience. This is critical as research shows less than half of digital initiatives meet their business targets (Gartner).\\n\\n\\nHowever, the problem isn\\u2019t lack of data, but lack of IT-business alignment metrics that translate technical performance into business language. New solutions, including agentic AI, event intelligence and outcome-based IT metrics are designed to close this gap.\\n\\n\\nThis blog will outline strategies for aligning IT metrics with core business goals, explain traditional shortcomings and show how platforms like Scout deliver clear, actionable answers for both engineers and executives.\\n\\n\\n\\n\\n\\n\\n\\n\\nWhy Traditional IT Metrics Don\\u2019t Tell the Business Story\\n\\n\\n\\n\\nMost businesses track IT metrics (CPU, memory, errors, incidents) but struggle to link them to business outcomes like revenue or customer impact. This disconnect is due to several issues:\\n\\n\\n\\n\\n\\nMultiple Tools: Teams use multiple observability tools, resulting in fragmented visibility and conflicting, often unactionable, alerts (87% of teams use multiple tools; 29% of alerts are actionable).\\n\\n\\n\\nAlert Fatigue: Operations teams are overwhelmed by thousands of daily alerts, with most ignored (4,484 daily alerts, 67% ignored), making it hard to focus on what matters.\\n\\n\\n\\nDomain Silos: Separate teams (cloud, network, app) use different tools and SLAs, preventing a single, cohesive reliability story based on outcome-based metrics.\\n\\n\\n\\nLanguage Barrier: IT technical terms (CPU utilization, BGP flaps) don\\u2019t resonate with executives who care about customer-centric metrics (conversion rate, churn, revenue at risk).\\n\\n\\n\\n\\n\\nAs a result, Aligning metrics with business strategy is key, as leaders who do so drive higher innovation and competitive advantage, require a shift from raw data to tightly linked IT metrics and business outcomes.\\n\\n\\n\\n\\nHow Agentic AI and Event Intelligence Close the Gap\\n\\n\\n\\n\\nMore importantly, AI in observability isn\\u2019t just about anomaly detection. It\\u2019s about turning technical IT metrics into business outcomes through context, correlation and automation.Analysts predict that half of business decisions will be augmented or automated by AI agents in the coming years. Gartner This is already visible in monitoring: agentic AI can continuously analyze telemetry, forecast risk and surface insights in plain language.\\n\\n\\n\\n\\n\\nKey roles for AI in bridging IT metrics and business outcomes:\\n\\n\\n\\n\\n\\nEvent intelligence for IT operations: Instead of isolated alerts, AI clusters events into business-impacting incidents: \\u201cUsers in APAC can\\u2019t complete payment due to network congestion on path X.\\u201d\\n\\n\\n\\nAI-powered IT observability insights: AI can highlight patterns humans miss: recurring degradation before peak hours, correlations between CDN changes and login failures, or network jitter before video drop-offs.\\n\\n\\n\\nForecasting and simulation: Monte Carlo-style forecasting helps answer \\u201cHow will this change impact our IT metrics and business outcomes?\\u201d before you deploy.\\n\\n\\n\\nReducing MTTR with outcome-focused metrics: Agentic AI can automatically suggest remediation steps, escalate to the right teams and prioritize incidents based on revenue or customer risk not just severity codes.\\n\\n\\n\\n\\n\\nThis shift in thinking is exactly the philosophy behind  Scout's Event Intelligence Service (EIS).\\n\\n\\n\\n\\n\\n        CIO Reliability Scorecard Kit: Turning IT Metrics into Business Outcomes\\n        \\n            \\n                Book a 30 Min Call\\n            \\n        \\n    \\n\\n\\n\\n\\n\\n\\n\\nTurning Technical Signals into Business Language with Scout\\n\\n\\n\\n\\nScout is built to be a strategic partner for modern IT organizations especially those drowning in tools but starved for answers.\\nHere\\u2019s how it helps link IT KPIs to business value:\\n\\n\\n\\n\\n\\nUnified Reliability Score Across DomainsScout\\u2019s Reliability Path Index (RPI Score) condenses thousands of metrics into a unified reliability score for each service path. Instead of juggling mainframe, cloud and SD-WAN metrics separately, leaders see one reliability metric for IT services that both IT and business stakeholders can understand.This directly addresses questions like: \\u201cHow do I see standardized scores of reliability from my mainframe to my cloud apps to my SD-WAN network?\\u201d\\n\\n\\n\\nPredictor: Modeling the Business Impact of Change With up to 100,000 Monte Carlo simulations, Scout\\u2019s Predictor estimates how architectural changes, capacity upgrades or vendor shifts could impact the RPI Score. That allows CIOs and VPs to measure IT value to the business by testing \\u201cwhat-if\\u201d scenarios before committing budget.\\n\\n\\n\\nBlender &amp; Trender: From Noise to Trend-Backed Insighta) Blender applies Six Sigma-style analysis to alarms and metrics, surfaces performance-impacting patterns and eliminates redundant noise.b) Trender, built on KAMA (Kaufman\\u2019s Adaptive Moving Average), tracks long-term behaviour against a 100-day baseline to detect early degradation.\\n\\n\\n\\nAgentic Workforce: AI That Works Like a Tier-0 Ops TeamScout\\u2019s Agentic Workforce framework uses orchestrators and sub-agents to: 1. Analyze complex telemetry across clouds and networks 2. Automatically escalate issues with business context 3. Suggest or trigger remediation actions to reduce MTTR 4. Maintain governance controls to minimize drift and hallucination\\n\\n\\n\\n\\n\\nAll of this is surfaced as plain-language IT metrics like:\\u201cUsers in APAC can\\u2019t complete payment due to network congestion on path X.\\u201d\\n\\n\\n\\n\\n\\nTo see how this works in real-world hybrid environments, check out the Scout  platform and its event intelligence.\\n\\n\\n\\n\\nWhat to Do CIOs and IT Leaders\\n\\n\\n\\n\\n\\n\\n\\n\\nSo how do CIOs and IT leaders put this into practice? Here\\u2019s a practical roadmap:\\n\\n\\n\\n\\n\\nMap services to business outcomes Identify 5\\u201310 critical digital journeys (e.g., \\u201cquote to bind,\\u201d \\u201ccheckout,\\u201d \\u201cclaim submission\\u201d) and document how each generates revenue or impacts customer experience.\\n\\n\\n\\nDefine a small set of outcome-based IT metrics For each journey, select IT KPIs for CIOs and IT leaders that tie directly to outcomes: success rate, latency thresholds, error budgets, and revenue at risk.\\n\\n\\n\\nRationalize tools around a reliability-centric view You don\\u2019t need to rip and replace every tool but you do need a way to unify them into a reliability view, such as an RPI-style scorecard.\\n\\n\\n\\nIntroduce AI-powered event intelligenceUse platforms like Scout to add AI-powered IT observability insights, forecasting and automated correlation so teams can move from reactive firefighting to proactive risk management\\n\\n\\n\\nTalk to executives differently a) When presenting to the CEO or board, lead with: b) Here\\u2019s how our reliability trends impacted revenue and customer experience.\\u201d c) Here\\u2019s how our investments changed the reliability score and reduced risk.\\u201d\\n\\n\\n\\nThis is the right way to talk to the CEO about business impact, not infrastructure speak.\\n\\n\\n\\n\\n\\nConclusion\\nThe days of reporting uptime and CPU charts in isolation are over. To win, organizations must connect IT metrics to business goals, use outcome-based IT metrics and leverage AI as a decision-making partner.\\n\\n\\nScout makes this a reality with a reliability score, event intelligence for IT operations and agentic AI that links IT metrics to business outcomes for both engineers and executives to trust.\\n\\n\\nReady to cut through noise, reduce alert fatigue and tell a clear, business-ready reliability story? Book a demo with Scout today.\\n \\n\\n\\n\\n\\n\\n  \\n     Tags\\n  \\n  \\n    Scout\\n    ITMetrics\\n   BusinessOutcomes\\n   ITBusinessAlignment\\n   DigitalTransformation\\n   CIO\\n   ITLeadership\\n   ReliabilityPathIndex\\n UnifiedReliabilityScore\\n  \\n\\n\\n\\n\\n\\n\\n\\n\\n\\r\\n  \\r\\n  \\r\\n    Tony Davis\\r\\n     Director of Agentic Solutions & Compliance\\r\\n  \\r\\n\\n\",\"publisher\":{\"@id\":\"#Publisher\",\"@type\":\"Organization\",\"name\":\"ScoutITMarketing\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/wp-content\\/uploads\\/2026\\/07\\/Scout.svg\"}},\"sourceOrganization\":{\"@id\":\"#Publisher\"},\"copyrightHolder\":{\"@id\":\"#Publisher\"},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/bridging-the-gap-between-it-metrics-and-business-outcomes\\/\"},\"author\":{\"@type\":\"Person\",\"name\":\"Tony Davis\",\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/author\\/tonydavis\\/\"}}",
+ "subtitle": "",
+ "featuredHtml": "",
+ "share": {
+  "sticky": true,
+  "mobile": true
+ },
+ "contentHtml": "\n\n\t\t\t\n\t\t\t\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1024\" height=\"538\" src=\"/blog/wp-content/uploads/2026/01/image-10-1024x538.jpg\" alt=\"\" class=\"wp-image-1456\" srcset=\"/blog/wp-content/uploads/2026/01/image-10-1024x538.jpg 1024w, /blog/wp-content/uploads/2026/01/image-10-300x158.jpg 300w, /blog/wp-content/uploads/2026/01/image-10-768x403.jpg 768w, /blog/wp-content/uploads/2026/01/image-10.jpg 1200w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure>\n\n\n\n<div id=\"ez-toc-container\" class=\"ez-toc-v2_0_91 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction\">\n<div class=\"ez-toc-title-container\">\n<p class=\"ez-toc-title\" style=\"cursor:inherit\">Table of Contents</p>\n<span class=\"ez-toc-title-toggle\"><a href=\"#\" class=\"ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle\" aria-label=\"Toggle Table of Content\"><span class=\"ez-toc-js-icon-con\"><span class=\"\"><span class=\"eztoc-hide\" style=\"display:none;\">Toggle</span><span class=\"ez-toc-icon-toggle-span\"><svg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"></path></svg><svg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"><path d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"></path></svg></span></span></span></a></span></div>\n<nav><ul class=\"ez-toc-list ez-toc-list-level-1 \"><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-1\" href=\"#Introduction\">Introduction</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-2\" href=\"#Why_Traditional_IT_Metrics_Dont_Tell_the_Business_Story\">Why Traditional IT Metrics Don’t Tell the Business Story</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-3\" href=\"#How_Agentic_AI_and_Event_Intelligence_Close_the_Gap\">How Agentic AI and Event Intelligence Close the Gap</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-4\" href=\"#Turning_Technical_Signals_into_Business_Language_with_Scout\">Turning Technical Signals into Business Language with Scout</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-5\" href=\"#What_to_Do_CIOs_and_IT_Leaders\">What to Do CIOs and IT Leaders</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-6\" href=\"#Conclusion\">Conclusion</a></li></ul></nav></div>\n<h2><span class=\"ez-toc-section\" id=\"Introduction\"></span>Introduction<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nIT teams are drowning in technical data but can’t answer the executive question: “What is the business impact?”\n</p>\n<p class=\"block-detail-page-paragraph\">\nCIOs are under pressure to prove the direct link between IT metrics and business outcomes, how uptime drives revenue and how latency impacts customer experience. This is critical as research shows less than half of digital initiatives meet their business targets (Gartner).\n</p>\n<p class=\"block-detail-page-paragraph\">\nHowever, the problem isn’t lack of data, but lack of IT-business alignment metrics that translate technical performance into business language. New solutions, including agentic AI, event intelligence and outcome-based IT metrics are designed to close this gap.\n</p>\n<p class=\"block-detail-page-paragraph\">\nThis blog will outline strategies for aligning IT metrics with core business goals, explain traditional shortcomings and show how platforms like Scout deliver clear, actionable answers for both engineers and executives.\n</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"Why_Traditional_IT_Metrics_Dont_Tell_the_Business_Story\"></span>Why Traditional IT Metrics Don’t Tell the Business Story<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nMost businesses track IT metrics (CPU, memory, errors, incidents) but struggle to link them to business outcomes like revenue or customer impact. This disconnect is due to several issues:\n</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li><strong>Multiple Tools: </strong>Teams use multiple observability tools, resulting in fragmented visibility and conflicting, often unactionable, alerts (87% of teams use multiple tools; 29% of alerts are actionable).</li>\n\n\n\n<li><strong>Alert Fatigue: </strong>Operations teams are overwhelmed by thousands of daily alerts, with most ignored (4,484 daily alerts, 67% ignored), making it hard to focus on what matters.</li>\n\n\n\n<li><strong>Domain Silos: </strong>Separate teams (cloud, network, app) use different tools and SLAs, preventing a single, cohesive reliability story based on outcome-based metrics.</li>\n\n\n\n<li><strong>Language Barrier:</strong> IT technical terms (CPU utilization, BGP flaps) don’t resonate with executives who care about customer-centric metrics (conversion rate, churn, revenue at risk).<br></li>\n</ol>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nAs a result, Aligning metrics with business strategy is key, as leaders who do so drive higher innovation and competitive advantage, require a shift from raw data to tightly linked IT metrics and business outcomes.\n</p>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"How_Agentic_AI_and_Event_Intelligence_Close_the_Gap\"></span>How Agentic AI and Event Intelligence Close the Gap<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nMore importantly, AI in observability isn’t just about anomaly detection. It’s about turning technical IT metrics into business outcomes through context, correlation and automation.Analysts predict that half of business decisions will be augmented or automated by AI agents in the coming years. Gartner This is already visible in monitoring: agentic AI can continuously analyze telemetry, forecast risk and surface insights in plain language.\n</p>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nKey roles for AI in bridging IT metrics and business outcomes:\n</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li><strong>Event intelligence for IT operations</strong>: Instead of isolated alerts, AI clusters events into business-impacting incidents: “Users in APAC can’t complete payment due to network congestion on path X.”</li>\n\n\n\n<li><strong>AI-powered IT observability insights</strong>: AI can highlight patterns humans miss: recurring degradation before peak hours, correlations between CDN changes and login failures, or network jitter before video drop-offs.</li>\n\n\n\n<li><strong>Forecasting and simulation</strong>: Monte Carlo-style forecasting helps answer “How will this change impact our IT metrics and business outcomes?” before you deploy.</li>\n\n\n\n<li><strong>Reducing MTTR with outcome-focused metrics</strong>: Agentic AI can automatically suggest remediation steps, escalate to the right teams and prioritize incidents based on revenue or customer risk not just severity codes.<br></li>\n</ol>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nThis shift in thinking is exactly the philosophy behind <a href=\"https://www.scoutitai.com/\" target=\"_blank\" style=\"text-decoration: none; color: \n#0669ff;\" onmouseover=\"this.style.color='#0669ff'\" onmouseout=\"this.style.color='#0669ff'\" rel=\"noopener\"> Scout’s</a> Event Intelligence Service (EIS).\n</p>\n\n\n\n<div class=\"network-section\">\n        <h1 class=\"network-title\">CIO Reliability Scorecard Kit: Turning IT Metrics into Business Outcomes</h1>\n        <div class=\"network-buttons\">\n            <button type=\"button\" class=\"btn btn-primary btn-book-your-demos\" title=\"Schedule a Demo\">\n                <a href=\"https://calendly.com/scout-it-monitor-call/30min\" onclick=\"Calendly.initPopupWidget({url: 'https://calendly.com/scout-it-monitor-call/30min?hide_gdpr_banner=1&amp;background_color=ddeef1&amp;primary_color=0c6983'});return false;\" style=\"text-decoration: none; color:#175264;\" target=\"_blank\" rel=\"noopener\">Book a 30 Min Call</a>\n            </button>\n        </div>\n    </div>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"Turning_Technical_Signals_into_Business_Language_with_Scout\"></span>Turning Technical Signals into Business Language with Scout<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nScout is built to be a strategic partner for modern IT organizations especially those drowning in tools but starved for answers.<br>\nHere’s how it helps link IT KPIs to business value:\n</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li><strong>Unified Reliability Score Across Domains</strong><br>Scout’s Reliability Path Index (RPI Score) condenses thousands of metrics into a unified reliability score for each service path. Instead of juggling mainframe, cloud and SD-WAN metrics separately, leaders see one reliability metric for IT services that both IT and business stakeholders can understand.<br>This directly addresses questions like: “How do I see standardized scores of reliability from my mainframe to my cloud apps to my SD-WAN network?”<br></li>\n\n\n\n<li><strong>Predictor: Modeling the Business Impact of Change</strong> <br>With up to 100,000 Monte Carlo simulations, Scout’s Predictor estimates how architectural changes, capacity upgrades or vendor shifts could impact the RPI Score. That allows CIOs and VPs to measure IT value to the business by testing “what-if” scenarios before committing budget.<br></li>\n\n\n\n<li><strong>Blender &amp; Trender: From Noise to Trend-Backed Insight</strong><br>a) Blender applies Six Sigma-style analysis to alarms and metrics, surfaces performance-impacting patterns and eliminates redundant noise.<br>b) Trender, built on KAMA (Kaufman’s Adaptive Moving Average), tracks long-term behaviour against a 100-day baseline to detect early degradation.<br></li>\n\n\n\n<li><strong>Agentic Workforce: AI That Works Like a Tier-0 Ops Team</strong><br>Scout’s Agentic Workforce framework uses orchestrators and sub-agents to:<br> 1. Analyze complex telemetry across clouds and networks<br> 2. Automatically escalate issues with business context<br> 3. Suggest or trigger remediation actions to reduce MTTR<br> 4. Maintain governance controls to minimize drift and hallucination</li>\n</ol>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nAll of this is surfaced as plain-language IT metrics like:“Users in APAC can’t complete payment due to network congestion on path X.”\n</p>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nTo see how this works in real-world hybrid environments, check out the <a href=\"https://www.scoutitai.com/index.html\" target=\"_blank\" style=\"text-decoration: none; color: \n#0669ff;\" onmouseover=\"this.style.color='#0669ff'\" onmouseout=\"this.style.color='#0669ff'\" rel=\"noopener\">Scout</a>  platform and its event intelligence.\n</p>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"What_to_Do_CIOs_and_IT_Leaders\"></span>What to Do CIOs and IT Leaders<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"538\" src=\"/blog/wp-content/uploads/2026/01/image-11-1024x538.jpg\" alt=\"\" class=\"wp-image-1457\" srcset=\"/blog/wp-content/uploads/2026/01/image-11-1024x538.jpg 1024w, /blog/wp-content/uploads/2026/01/image-11-300x158.jpg 300w, /blog/wp-content/uploads/2026/01/image-11-768x403.jpg 768w, /blog/wp-content/uploads/2026/01/image-11-1536x806.jpg 1536w, /blog/wp-content/uploads/2026/01/image-11.jpg 1600w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nSo how do CIOs and IT leaders put this into practice? Here’s a practical roadmap:\n</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li><strong>Map services to business outcomes<br></strong> Identify 5–10 critical digital journeys (e.g., “quote to bind,” “checkout,” “claim submission”) and document how each generates revenue or impacts customer experience.</li>\n\n\n\n<li><strong>Define a small set of outcome-based IT metrics<br></strong> For each journey, select IT KPIs for CIOs and IT leaders that tie directly to outcomes: success rate, latency thresholds, error budgets, and revenue at risk.</li>\n\n\n\n<li><strong>Rationalize tools around a reliability-centric view<br></strong> You don’t need to rip and replace every tool but you do need a way to unify them into a reliability view, such as an RPI-style scorecard.</li>\n\n\n\n<li><strong>Introduce AI-powered event intelligence<br></strong>Use platforms like Scout to add AI-powered IT observability insights, forecasting and automated correlation so teams can move from reactive firefighting to proactive risk management</li>\n\n\n\n<li><strong>Talk to executives differently</strong><br> a) When presenting to the CEO or board, lead with:<br> b) Here’s how our reliability trends impacted revenue and customer experience.”<br> c) Here’s how our investments changed the reliability score and reduced risk.”</li>\n\n\n\n<li>This is the right way to talk to the CEO about business impact, not infrastructure speak.<br></li>\n</ol>\n\n\n\n<div class=\"dashboard-title\">\n<h2><span class=\"ez-toc-section\" id=\"Conclusion\"></span>Conclusion<span class=\"ez-toc-section-end\"></span></h2>\n<p>The days of reporting uptime and CPU charts in isolation are over. To win, organizations must connect IT metrics to business goals, use outcome-based IT metrics and leverage AI as a decision-making partner.\n</p>\n<p>\nScout makes this a reality with a reliability score, event intelligence for IT operations and agentic AI that links IT metrics to business outcomes for both engineers and executives to trust.\n</p>\n<p>\nReady to cut through noise, reduce alert fatigue and tell a clear, business-ready reliability story? Book a demo with <a href=\"https://www.scoutitai.com/index.html\" target=\"_blank\" style=\"text-decoration: none; color: \n#0669ff;\" onmouseover=\"this.style.color='#0669ff'\" onmouseout=\"this.style.color='#0669ff'\" rel=\"noopener\">Scout</a> today.\n </p>\n</div>\n\n\n\n<div class=\"post-bottom-meta post-bottom-tags post-tags-modern\">\n  <div class=\"post-bottom-meta-title\">\n    <span class=\"tie-icon-tags\" aria-hidden=\"true\"></span> Tags\n  </div>\n  <span class=\"tagcloud\">\n    <a href=\"#\" rel=\"tag\">Scout</a>\n    <a href=\"#\" rel=\"tag\">ITMetrics</a>\n   <a href=\"#\" rel=\"tag\">BusinessOutcomes</a>\n   <a href=\"#\" rel=\"tag\">ITBusinessAlignment</a>\n   <a href=\"#\" rel=\"tag\">DigitalTransformation</a>\n   <a href=\"#\" rel=\"tag\">CIO</a>\n   <a href=\"#\" rel=\"tag\">ITLeadership</a>\n   <a href=\"#\" rel=\"tag\">ReliabilityPathIndex</a>\n <a href=\"#\" rel=\"tag\">UnifiedReliabilityScore</a>\n  </span>\n</div>\n\n\n\n<div style=\"height:60px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"profile-card\">\n  <img decoding=\"async\" src=\"/blog/wp-content/uploads/2025/09/cropped_circle_image.png\" alt=\"Profile Image\" class=\"profile-photo\">\n  <div class=\"profile-details\">\n    <h3 class=\"profile-name\">Tony Davis</h3>\n    <p class=\"profile-role\"> Director of Agentic Solutions &amp; Compliance</p>\n  </div>\n</div>\n\n\t\t\t\n\t\t",
+ "bottomHtml": "",
+ "tocHtml": "<div id=\"ezw_tco-2\" class=\"container-wrapper widget ez-toc\"><div id=\"ez-toc-widget-container\" class=\"ez-toc-widget-container ez-toc-v2_0_91 ez-toc-widget counter-hierarchy ez-toc-widget-container ez-toc-affix ez-toc-widget-direction\">\n\n\t\t\t\t\t<div class=\"widget-title the-global-title\"><div class=\"the-subtitle\">                                        <span class=\"ez-toc-title-container\">\n                                        <style>\n                                    \t\t#ezw_tco-2 .ez-toc-title{\n                                    \t\t    font-size: 120%;\n\t\t\t\t\t\t\t\t\t\t\t\t    \t\t                                    font-weight: 500;\n\t\t\t\t\t\t\t\t\t\t\t\t    \t\t                                    color: #000;\n                                    \t\t}\n\n\t\t\t\t\t\t\t\t\t\t\t#ezw_tco-2 .ez-toc-widget-container ul.ez-toc-list li a{\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    font-size: 120%;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    font-weight: 400;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    color: #000;\n\n\t\t\t\t\t\t\t\t\t\t\t}\n                                            #ezw_tco-2 .ez-toc-widget-container ul.ez-toc-list li.active{\n                                                    background-color: #ededed;\n                                            }\n                                        </style>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ez-toc-title-toggle\">\n                                            \n\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ez-toc-title \">Table of Contents</span><a href=\"#\" class=\"ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle\" aria-label=\"Widget Easy TOC toggle icon\"><span style=\"border: 0;padding: 0;margin: 0;position: absolute !important;height: 1px;width: 1px;overflow: hidden;clip: rect(1px 1px 1px 1px);clip: rect(1px, 1px, 1px, 1px);clip-path: inset(50%);white-space: nowrap;\">Toggle Table of Content</span><span class=\"\"><span class=\"eztoc-hide\" style=\"display:none;\">Toggle</span><span class=\"ez-toc-icon-toggle-span\"><svg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"></path></svg><svg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"><path d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"></path></svg></span></span></a>\n\n\n\n                                                                                        </span>\n                                        </span>\n\n\t\t\t\t\t<span class=\"widget-title-icon tie-icon\"></span></div></div>                                        \t\t\t\t\t<nav>\n<ul class=\"ez-toc-list ez-toc-list-level-1 \"><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-1\" href=\"#Introduction\">Introduction</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-2\" href=\"#Why_Traditional_IT_Metrics_Dont_Tell_the_Business_Story\">Why Traditional IT Metrics Don’t Tell the Business Story</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-3\" href=\"#How_Agentic_AI_and_Event_Intelligence_Close_the_Gap\">How Agentic AI and Event Intelligence Close the Gap</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-4\" href=\"#Turning_Technical_Signals_into_Business_Language_with_Scout\">Turning Technical Signals into Business Language with Scout</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-5\" href=\"#What_to_Do_CIOs_and_IT_Leaders\">What to Do CIOs and IT Leaders</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-6\" href=\"#Conclusion\">Conclusion</a></li></ul></nav>\n</div>\n<div class=\"clearfix\"></div></div>",
+ "relatedClass": "container-wrapper has-extra-post",
+ "related": [
+  "reliability-intelligence-building-enterprise-business-resilience",
+  "boosting-uptime-and-performance-with-ai-based-reliability-forecasting",
+  "how-the-reliability-path-index-rpi-is-redefining-it-service-reliability",
+  "turning-it-data-overload-into-actionable-reliability-insights"
+ ],
+ "relatedImages": [
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2026/02/metaimagerpiblog9-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "A robotic hand touches a glowing digital globe, symbolizing AI and global connectivity.",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/12/metaimage-1-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "AI reliability dashboard showing an 87 RPI score and projected 30-day performance trends across cloud platforms",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/11/RPI-metaimg-1-1-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "A funnel processes IT data from apps, infrastructure, network, and SaaS into predictive models, leading to a gauge showing an RPI© reliability score of 92/100.",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2026/02/metaimageRPIblog8-1-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "Visual representation of turning IT data overload into actionable reliability insights using AI-driven forecasting and the RPI framework.",
+   "decoding": "async",
+   "loading": "lazy"
+  }
+ ],
+ "checkAlsoHtml": "<div id=\"check-also-box\" class=\"container-wrapper check-also-right\">\n\n\t\t<div class=\"widget-title the-global-title\">\n\t\t\t<div class=\"the-subtitle\">Check Also</div>\n\n\t\t\t<a href=\"#\" id=\"check-also-close\" class=\"remove\">\n\t\t\t\t<span class=\"screen-reader-text\">Close</span>\n\t\t\t</a>\n\t\t</div>\n\n\t\t<div class=\"widget posts-list-big-first has-first-big-post\">\n\t\t\t<ul class=\"posts-list-items\">\n\n\t\t\t\n<li class=\"widget-single-post-item widget-post-list tie-standard\">\n\n\t\t\t<div class=\"post-widget-thumbnail\">\n\n\t\t\t\n\t\t\t<a aria-label=\"Turning IT Data Overload into Actionable Reliability Insights\" href=\"/blog/turning-it-data-overload-into-actionable-reliability-insights/\" class=\"post-thumb\"><span class=\"post-cat-wrap\"><span class=\"post-cat tie-cat-19\">Reliability Intelligence Index</span></span><img width=\"390\" height=\"220\" src=\"/blog/wp-content/uploads/2026/02/metaimageRPIblog8-1-390x220.jpg\" class=\"attachment-jannah-image-large size-jannah-image-large wp-post-image\" alt=\"Visual representation of turning IT data overload into actionable reliability insights using AI-driven forecasting and the RPI framework.\" decoding=\"async\" loading=\"lazy\"></a>\t\t</div><!-- post-alignleft /-->\n\t\n\t<div class=\"post-widget-body \">\n\t\t<a class=\"post-title the-subtitle\" href=\"/blog/turning-it-data-overload-into-actionable-reliability-insights/\">Turning IT Data Overload into Actionable Reliability Insights</a>\n\n\t\t<div class=\"post-meta\">\n\t\t\t<span class=\"date meta-item tie-icon\">February 5, 2026</span>\t\t</div>\n\t</div>\n</li>\n\n\t\t\t</ul><!-- .related-posts-list /-->\n\t\t</div>\n\t</div>",
+ "card": {
+  "views": "1,116",
+  "viewsClass": "meta-views meta-item warm",
+  "badge": {
+   "id": 19,
+   "name": "Reliability Intelligence Index"
+  },
+  "className": "post-item  post-1447 post type-post status-publish format-standard has-post-thumbnail category-reliability-intelligence-index tie-standard",
+  "ariaLabel": "Bridging the Gap Between IT Metrics and Business Outcomes",
+  "img": {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2026/01/image-10-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  "excerpt": "Introduction IT teams are drowning in technical data but can’t answer the executive question: “What is the business impact?” CIOs…",
+  "listExcerpt": "Introduction IT teams are drowning in technical data but can’t answer the executive question: “What is the business impact?” CIOs…"
+ }
+}

@@ -1,0 +1,765 @@
+#scout-governance-assessment {
+    --sga-bg: #07121c;
+    --sga-surface: rgba(255, 255, 255, 0.06);
+    --sga-surface-hover: rgba(255, 255, 255, 0.1);
+    --sga-border: rgba(255, 255, 255, 0.16);
+    --sga-text: #f2f7fa;
+    --sga-muted: #a9bac6;
+    --sga-accent: #22b8d6;
+    --sga-accent-strong: #0c6983;
+    --sga-established: #3ddc97;
+    --sga-developing: #f5b942;
+    --sga-limited: #ff7a6b;
+    --sga-focus: #ffd166;
+
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* top padding clears the fixed site header */
+    padding: 108px 12px 32px;
+    background-color: #071823;
+    background-image: url('/Images/portalbg.webp');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--sga-text);
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+}
+
+#scout-governance-assessment *,
+#scout-governance-assessment *::before,
+#scout-governance-assessment *::after {
+    box-sizing: border-box;
+}
+
+#scout-governance-assessment [hidden] {
+    display: none !important;
+}
+
+#scout-governance-assessment .sga-card {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--sga-surface);
+    border: 1px solid var(--sga-border);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* ---------- typography ---------- */
+#scout-governance-assessment .sga-eyebrow {
+    margin: 0 0 12px;
+    color: var(--sga-accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#scout-governance-assessment .sga-title {
+    margin: 0 0 16px;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--sga-text);
+}
+
+#scout-governance-assessment .sga-title:focus {
+    outline: none;
+}
+
+#scout-governance-assessment .sga-lead {
+    margin: 0 0 28px;
+    color: var(--sga-muted);
+    font-size: 1.0625rem;
+}
+
+/* ---------- highlights ---------- */
+#scout-governance-assessment .sga-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+#scout-governance-assessment .sga-highlights li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--sga-border);
+    border-radius: 999px;
+    background: var(--sga-surface);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* ---------- buttons ---------- */
+#scout-governance-assessment .sga-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#scout-governance-assessment .sga-btn-primary {
+    background: var(--sga-accent-strong);
+    color: #fff;
+}
+
+#scout-governance-assessment .sga-btn-primary:hover:not(:disabled) {
+    background: #0e7f9e;
+    transform: translateY(-1px);
+}
+
+#scout-governance-assessment .sga-btn-secondary {
+    background: transparent;
+    border-color: var(--sga-border);
+    color: var(--sga-text);
+}
+
+#scout-governance-assessment .sga-btn-secondary:hover:not(:disabled) {
+    background: var(--sga-surface-hover);
+}
+
+#scout-governance-assessment .sga-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#scout-governance-assessment .sga-btn:focus-visible,
+#scout-governance-assessment .sga-option input:focus-visible + .sga-option-body {
+    outline: 3px solid var(--sga-focus);
+    outline-offset: 2px;
+}
+
+/* ---------- exit link ---------- */
+#scout-governance-assessment .sga-quiz-top {
+    margin-bottom: 20px;
+}
+
+#scout-governance-assessment .sga-exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    color: var(--sga-muted);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#scout-governance-assessment .sga-exit:hover {
+    color: var(--sga-text);
+}
+
+#scout-governance-assessment .sga-exit:focus-visible {
+    outline: 3px solid var(--sga-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ---------- exit confirmation dialog ---------- */
+#scout-governance-assessment .sga-dialog {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: 28px;
+    border: 1px solid var(--sga-border);
+    border-radius: 16px;
+    background: #0b1d2b;
+    color: var(--sga-text);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+#scout-governance-assessment .sga-dialog::backdrop {
+    background: rgba(3, 10, 16, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+#scout-governance-assessment .sga-dialog-title {
+    margin: 0 0 8px;
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+#scout-governance-assessment .sga-dialog-text {
+    margin: 0 0 24px;
+    color: var(--sga-muted);
+}
+
+#scout-governance-assessment .sga-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+@media (max-width: 575.98px) {
+    #scout-governance-assessment .sga-dialog-actions {
+        flex-direction: column-reverse;
+    }
+}
+
+/* ---------- progress ---------- */
+#scout-governance-assessment .sga-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--sga-muted);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+#scout-governance-assessment .sga-progress-track {
+    height: 8px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+#scout-governance-assessment .sga-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--sga-accent-strong), var(--sga-accent));
+    transition: width 0.3s ease;
+}
+
+/* ---------- question ---------- */
+#scout-governance-assessment .sga-fieldset {
+    min-width: 0;
+    margin: 0 0 28px;
+    padding: 0;
+    border: 0;
+}
+
+#scout-governance-assessment .sga-question {
+    margin: 0 0 20px;
+    padding: 0;
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+#scout-governance-assessment .sga-question:focus {
+    outline: none;
+}
+
+#scout-governance-assessment .sga-option {
+    display: block;
+    position: relative;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+/* visually hidden but still focusable and screen-reader visible */
+#scout-governance-assessment .sga-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+#scout-governance-assessment .sga-option-body {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border: 1px solid var(--sga-border);
+    border-radius: 12px;
+    background: var(--sga-surface);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#scout-governance-assessment .sga-option:hover .sga-option-body {
+    background: var(--sga-surface-hover);
+}
+
+#scout-governance-assessment .sga-option input:checked + .sga-option-body {
+    border-color: var(--sga-accent);
+    background: rgba(34, 184, 214, 0.14);
+}
+
+#scout-governance-assessment .sga-option-key {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--sga-border);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+#scout-governance-assessment .sga-option input:checked + .sga-option-body .sga-option-key {
+    background: var(--sga-accent);
+    border-color: var(--sga-accent);
+    color: #04202a;
+}
+
+#scout-governance-assessment .sga-option-text {
+    padding-top: 4px;
+}
+
+#scout-governance-assessment .sga-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* ---------- results ---------- */
+#scout-governance-assessment .sga-result-level {
+    margin: 0 0 4px;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+#scout-governance-assessment .sga-result-level[data-level="established"] { color: var(--sga-established); }
+#scout-governance-assessment .sga-result-level[data-level="developing"] { color: var(--sga-developing); }
+#scout-governance-assessment .sga-result-level[data-level="limited"] { color: var(--sga-limited); }
+
+#scout-governance-assessment .sga-result-text {
+    margin: 0 0 32px;
+    font-size: 1.0625rem;
+}
+
+#scout-governance-assessment .sga-dimensions-title {
+    margin: 0 0 12px;
+    color: var(--sga-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+#scout-governance-assessment .sga-dimensions {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+#scout-governance-assessment .sga-dimension {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--sga-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+#scout-governance-assessment .sga-dimension-name {
+    font-weight: 600;
+}
+
+#scout-governance-assessment .sga-dimension-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#scout-governance-assessment .sga-dimension[data-level="established"] .sga-dimension-badge { color: var(--sga-established); }
+#scout-governance-assessment .sga-dimension[data-level="developing"] .sga-dimension-badge { color: var(--sga-developing); }
+#scout-governance-assessment .sga-dimension[data-level="limited"] .sga-dimension-badge { color: var(--sga-limited); }
+
+#scout-governance-assessment .sga-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ---------- intro layout ---------- */
+#scout-governance-assessment .sga-intro {
+    width: 100%;
+    margin: 0 auto;
+}
+
+#scout-governance-assessment .sga-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+    align-items: center;
+}
+
+#scout-governance-assessment .sga-title-xl {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    letter-spacing: -0.01em;
+}
+
+#scout-governance-assessment .sga-highlights li i {
+    color: var(--sga-accent);
+    font-size: 0.9375rem;
+}
+
+#scout-governance-assessment .sga-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+#scout-governance-assessment .sga-btn-lg {
+    gap: 10px;
+    min-height: 54px;
+    padding: 14px 32px;
+    font-size: 1.0625rem;
+}
+
+#scout-governance-assessment .sga-cta-note {
+    color: var(--sga-muted);
+    font-size: 0.9375rem;
+}
+
+/* readiness levels panel */
+#scout-governance-assessment .sga-levels-panel {
+    padding: 28px;
+    background: var(--sga-surface);
+    border: 1px solid var(--sga-border);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+#scout-governance-assessment .sga-panel-title {
+    margin: 0 0 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--sga-text);
+}
+
+#scout-governance-assessment .sga-levels-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+#scout-governance-assessment .sga-level-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--sga-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+#scout-governance-assessment .sga-level-dot {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sga-muted);
+}
+
+#scout-governance-assessment .sga-level-item[data-level="established"] .sga-level-dot { background: var(--sga-established); box-shadow: 0 0 12px var(--sga-established); }
+#scout-governance-assessment .sga-level-item[data-level="developing"] .sga-level-dot { background: var(--sga-developing); box-shadow: 0 0 12px var(--sga-developing); }
+#scout-governance-assessment .sga-level-item[data-level="limited"] .sga-level-dot { background: var(--sga-limited); box-shadow: 0 0 12px var(--sga-limited); }
+
+#scout-governance-assessment .sga-level-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+#scout-governance-assessment .sga-level-body span {
+    color: var(--sga-muted);
+    font-size: 0.875rem;
+}
+
+#scout-governance-assessment .sga-level-range {
+    flex: 0 0 auto;
+    color: var(--sga-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* topics row */
+#scout-governance-assessment .sga-topics {
+    margin-top: 64px;
+}
+
+#scout-governance-assessment .sga-topics-title {
+    margin: 0 0 20px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--sga-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+#scout-governance-assessment .sga-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#scout-governance-assessment .sga-topic {
+    padding: 22px;
+    border: 1px solid var(--sga-border);
+    border-radius: 16px;
+    background: var(--sga-surface);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+#scout-governance-assessment .sga-topic i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: rgba(34, 184, 214, 0.16);
+    color: var(--sga-accent);
+    font-size: 1.0625rem;
+}
+
+#scout-governance-assessment .sga-topic h3 {
+    margin: 0 0 6px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--sga-text);
+}
+
+#scout-governance-assessment .sga-topic p {
+    margin: 0;
+    color: var(--sga-muted);
+    font-size: 0.9375rem;
+}
+
+@media (max-width: 991.98px) {
+    #scout-governance-assessment .sga-hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    #scout-governance-assessment .sga-topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    #scout-governance-assessment .sga-topics {
+        margin-top: 40px;
+    }
+
+    #scout-governance-assessment .sga-topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #scout-governance-assessment .sga-btn-lg {
+        width: 100%;
+    }
+
+    #scout-governance-assessment .sga-levels-panel {
+        padding: 20px;
+    }
+
+    #scout-governance-assessment .sga-level-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* iOS/Android Safari ignore fixed attachment — fall back to a scrolling cover */
+@media (max-width: 991px) {
+    #scout-governance-assessment {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #scout-governance-assessment {
+        padding: 110px 12px 48px;
+    }
+
+    #scout-governance-assessment .sga-card {
+        padding: 24px 20px;
+    }
+
+    #scout-governance-assessment .sga-nav,
+    #scout-governance-assessment .sga-actions {
+        flex-direction: column-reverse;
+    }
+
+    #scout-governance-assessment .sga-actions {
+        flex-direction: column;
+    }
+
+    #scout-governance-assessment .sga-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scout-governance-assessment *,
+    #scout-governance-assessment *::before,
+    #scout-governance-assessment *::after {
+        transition: none !important;
+    }
+}
+
+/* ---------- results: two columns so everything fits in one viewport ---------- */
+#scout-governance-assessment .sga-card-wide {
+    padding: 28px 40px 32px;
+}
+
+#scout-governance-assessment .sga-card-wide .sga-quiz-top {
+    margin-bottom: 8px;
+}
+
+#scout-governance-assessment .sga-result-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 40px;
+    align-items: center;
+}
+
+#scout-governance-assessment .sga-result-main .sga-title {
+    margin-bottom: 8px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+#scout-governance-assessment .sga-result-main .sga-result-level {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+#scout-governance-assessment .sga-result-main .sga-result-text {
+    margin-bottom: 24px;
+    font-size: 1rem;
+}
+
+#scout-governance-assessment .sga-result-side .sga-dimensions {
+    margin-bottom: 0;
+}
+
+#scout-governance-assessment .sga-result-side .sga-dimension {
+    padding: 11px 14px;
+}
+
+@media (max-width: 991.98px) {
+    #scout-governance-assessment .sga-result-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #scout-governance-assessment .sga-card-wide {
+        padding: 20px;
+    }
+}
+
+#scout-governance-assessment .sga-result-main .sga-actions {
+    gap: 10px;
+}
+
+#scout-governance-assessment .sga-result-main .sga-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+}
+
+#scout-governance-assessment .sga-result-main .sga-result-level {
+    margin-bottom: 14px;
+}
+
+/* ---------- "Your result" box ---------- */
+#scout-governance-assessment .sga-result-box {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--sga-border);
+    border-left: 4px solid var(--sga-muted);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#scout-governance-assessment .sga-result-box[data-level="established"] { border-left-color: var(--sga-established); }
+#scout-governance-assessment .sga-result-box[data-level="developing"] { border-left-color: var(--sga-developing); }
+#scout-governance-assessment .sga-result-box[data-level="limited"] { border-left-color: var(--sga-limited); }
+
+#scout-governance-assessment .sga-result-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    color: var(--sga-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+#scout-governance-assessment .sga-result-main .sga-result-box .sga-result-level {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+}
+
+/* Wide sections track Bootstrap's .container widths (minus its 12px gutters,
+   which the main element's padding already supplies) so they line up with
+   the header and the other pages. The quiz card stays narrow on purpose. */
+@media (min-width: 576px) {
+    #scout-governance-assessment .sga-intro,
+    #scout-governance-assessment .sga-card-wide { max-width: 516px; }
+}
+
+@media (min-width: 768px) {
+    #scout-governance-assessment .sga-intro,
+    #scout-governance-assessment .sga-card-wide { max-width: 696px; }
+}
+
+@media (min-width: 992px) {
+    #scout-governance-assessment .sga-intro,
+    #scout-governance-assessment .sga-card-wide { max-width: 936px; }
+}
+
+@media (min-width: 1200px) {
+    #scout-governance-assessment .sga-intro,
+    #scout-governance-assessment .sga-card-wide { max-width: 1116px; }
+}
+
+@media (min-width: 1400px) {
+    #scout-governance-assessment .sga-intro,
+    #scout-governance-assessment .sga-card-wide { max-width: 1296px; }
+}

@@ -1,0 +1,8 @@
+/*
+ * Mission Control "Three ways to see it" uses Agent Studio's "One safe studio" layout (agent-studio/fix-story.css).
+ * These rules only undo older page styles so the two match exactly.
+ */
+.mc-views.ags-story.ags-story .ags-fix-title { color: #f0f9ff !important; font-weight: 600 !important; letter-spacing: -0.022em !important; }
+@media (max-width: 991px) { .mc-views.ags-story .mc-views-header { margin-bottom: 32px; } }
+/* This page does not load DM Sans, so the words in its drawings use the site font */
+.mc-views.ags-story.ags-story .ags-fix-visual text { font-family: var(--sc-text) !important; }

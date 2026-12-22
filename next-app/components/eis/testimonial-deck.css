@@ -1,0 +1,53 @@
+/*
+ * "Loved by IT teams worldwide": three glass cards stacked in one grid cell, so the section keeps the same height for every quote.
+ * data-place: 0 is the front card, 1 and 2 sit behind it to the right. --lean is how far the first one behind sticks out.
+ */
+.tdeck.tdeck { overflow: clip; padding: 100px 0; }
+.tdeck.tdeck :is(h2, p, blockquote, figure) { margin: 0; padding: 0; border: 0; font-family: var(--sc-text); }
+.tdeck-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 70px; align-items: center; }
+.tdeck.tdeck h2 { color: #fff !important; font-size: clamp(30px, 3.1vw, 44px) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: -0.03em !important; text-align: left; text-wrap: balance; }
+.tdeck-rating { margin-top: 54px; }
+.tdeck-stars { display: flex; gap: 5px; color: #38d5f5; font-size: 22px; line-height: 1; }
+.tdeck.tdeck .tdeck-rating p { color: #cbd5e1; font-size: 18px; line-height: 1.5; }
+.tdeck-rating b { display: block; margin: 18px 0 8px; color: #fff; font-size: 92px; font-weight: 500; line-height: 0.95; letter-spacing: -0.06em; }
+
+.tdeck-cards { --lean: 72px; display: grid; padding: 20px calc(var(--lean) * 1.8) 40px 0; perspective: 1500px; }
+.tdeck.tdeck .tdeck-card { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 32px; min-height: 430px; padding: 48px; border-radius: 40px; background: linear-gradient(150deg, #1c6f89, #0b2f3f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 60px 80px -40px #000; transition: transform 0.6s var(--sc-ease); }
+.tdeck-card > * { transition: opacity 0.35s, visibility 0.35s; }
+.tdeck-card[data-place="0"] { z-index: 3; }
+.tdeck-card[data-place="1"] { z-index: 2; transform: translate3d(var(--lean), 0, -90px) rotate(3deg); }
+.tdeck-card[data-place="2"] { z-index: 1; transform: translate3d(calc(var(--lean) * 2.03), 0, -180px) rotate(6deg); }
+.tdeck-card:not([data-place="0"]) { cursor: pointer; }
+.tdeck-card:not([data-place="0"]) > * { opacity: 0; visibility: hidden; }
+
+.tdeck-mark { display: block; height: 92px; color: #38d5f5; font: 500 200px/1 Georgia, serif; }
+.tdeck.tdeck blockquote { color: #fff; font-size: clamp(26px, 2.45vw, 35px); font-weight: 500; line-height: 1.28; letter-spacing: -0.03em; text-wrap: pretty; }
+.tdeck-card figcaption { display: flex; align-items: center; gap: 16px; margin-top: auto; color: #cbd5e1; font: 400 15.5px/1.45 var(--sc-text); }
+.tdeck-card figcaption b { display: block; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.tdeck-initials { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2bb7d8, #0c6983 55%, #08394a); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 14px 22px -10px #000; color: #fff; font-size: 16px; font-weight: 600; }
+
+.tdeck-arrows { display: flex; gap: 12px; }
+.tdeck-arrows button { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: rgba(139, 233, 251, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); color: #e3fbff; font-size: 18px; transition: background 0.25s, color 0.25s; }
+.tdeck-arrows button:hover { background: #38d5f5; color: #04202b; }
+.tdeck-arrows button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+	.tdeck.tdeck { padding: 76px 0; }
+	.tdeck-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+	.tdeck-head { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+	.tdeck-rating { margin: 0; }
+	.tdeck-rating b { margin: 10px 0 6px; font-size: 68px; }
+	.tdeck.tdeck .tdeck-card { min-height: 380px; }
+}
+@media (max-width: 680px) {
+	.tdeck.tdeck { padding: 60px 0; }
+	.tdeck-head { display: block; }
+	.tdeck-rating { margin-top: 30px; }
+	.tdeck-cards { --lean: 19px; padding: 10px 34px 34px 0; }
+	.tdeck.tdeck .tdeck-card { min-height: 430px; padding: 28px; border-radius: 30px; }
+	.tdeck-mark { height: 58px; font-size: 150px; }
+	.tdeck.tdeck blockquote { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.tdeck.tdeck .tdeck-card, .tdeck-card > * { transition: none; }
+}

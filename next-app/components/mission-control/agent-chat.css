@@ -1,0 +1,51 @@
+/*
+ * Mission Control "Click an agent. Ask away.": the Agent Chat screen, redrawn. Scoped to .ac; the doubled .ac.ac
+ * and the few !important rules are there to win over the older page stylesheets. Sizes match the Agent Studio sections.
+ */
+.ac.ac { container-type: inline-size; padding: 96px 0 !important; }
+.ac.ac :is(h2, h3, p) { margin: 0; padding: 0; }
+.ac-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 80px; align-items: center; }
+
+.ac.ac .ac-eyebrow { margin-bottom: 14px; color: var(--sc-teal); font-size: 15px; font-weight: 600; }
+.ac.ac h2 { color: var(--sc-ink) !important; font: 600 clamp(30px, 3.7vw, 54px)/1.16 var(--sc-display) !important; letter-spacing: -0.035em !important; text-wrap: balance; }
+.ac.ac h2 span { color: var(--sc-teal); }
+.ac.ac .ac-lead { max-width: 56ch; margin-top: 18px; color: var(--sc-body); font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+.ac.ac .ac-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 18px; color: var(--sc-teal) !important; font: 600 16px/1.4 var(--sc-text); text-decoration: none !important; }
+.ac-link svg { width: 19px; height: 19px; transition: transform 0.3s var(--sc-ease); }
+.ac-link:hover svg { transform: translateX(4px); }
+.ac :is(.ac-link, .ac-mode):focus-visible { outline: 3px solid var(--sc-teal-deep) !important; outline-offset: 3px; }
+
+.ac-screen { padding: 38px 34px 34px; border: 1px solid rgba(139, 233, 251, 0.32); border-radius: 36px; background: radial-gradient(70% 45% at 50% 0, rgba(56, 213, 245, 0.3), transparent), linear-gradient(170deg, #0f3b4d, #07202c); box-shadow: 0 50px 90px -40px #000; text-align: center; }
+.ac-badge { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 24px; background: linear-gradient(150deg, #2496b6, #0c4f66); box-shadow: inset 0 0 0 1px rgba(139, 233, 251, 0.45), inset 0 0 0 9px rgba(255, 255, 255, 0.05), 0 22px 40px -14px rgba(56, 213, 245, 0.55); color: #e9fbff; }
+.ac-badge svg { width: 42px; height: 42px; }
+.ac.ac h3 { color: var(--sc-ink) !important; font: 600 30px/1.25 var(--sc-display) !important; letter-spacing: -0.03em !important; }
+.ac.ac .ac-hint { max-width: 42ch; margin: 10px auto 26px; color: var(--sc-body); font-size: 16px; line-height: 1.6; text-wrap: balance; }
+
+.ac-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ac.ac .ac-mode { position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 13px 13px 20px; border: 1px solid var(--sc-edge); border-radius: 26px; background: linear-gradient(180deg, rgba(18, 58, 76, 0.8), rgba(8, 28, 40, 0.92)); color: var(--sc-body); font: 400 15.5px/1.5 var(--sc-text); text-align: left; cursor: pointer; transition: border-color 0.3s, box-shadow 0.3s; }
+.ac.ac .ac-mode:hover { border-color: rgba(139, 233, 251, 0.6); }
+.ac.ac .ac-mode[aria-pressed="true"] { border-color: var(--sc-teal); box-shadow: 0 0 0 1px var(--sc-teal), 0 0 60px -14px rgba(56, 213, 245, 0.75); }
+.ac-picture { display: block; height: 176px; margin-bottom: 17px; overflow: hidden; border-radius: 18px; background: radial-gradient(80% 90% at 50% 45%, rgba(56, 213, 245, 0.5), rgba(12, 79, 102, 0.35) 75%); }
+.ac-art { display: block; width: 100%; height: 100%; }
+.ac-robot { -webkit-mask: linear-gradient(#000 84%, transparent 99.5%); mask: linear-gradient(#000 84%, transparent 99.5%); }
+.ac-words { display: block; padding: 0 44px 0 7px; }
+.ac-words b { display: block; color: var(--sc-ink); font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -0.018em; }
+.ac-dot { position: absolute; right: 20px; top: 208px; width: 26px; height: 26px; border: 2px solid #7d97a5; border-radius: 50%; transition: border-width 0.25s, border-color 0.25s; }
+[aria-pressed="true"] > .ac-dot { border: 8px solid var(--sc-teal); }
+
+@container (max-width: 1160px) { .ac-layout { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+@container (max-width: 680px) {
+	.ac.ac .ac-lead { margin-top: 14px; font-size: 16.8px; }
+	.ac-layout { gap: 32px; }
+	.ac-screen { padding: 26px 16px 20px; border-radius: 28px; }
+	.ac.ac h3 { font-size: 25px !important; }
+	.ac-modes { gap: 10px; }
+	.ac.ac .ac-mode { padding: 8px 8px 15px; border-radius: 21px; }
+	.ac-picture { height: 118px; margin-bottom: 12px; border-radius: 15px; }
+	.ac-words { padding: 0 5px; }
+	.ac-words b { font-size: 18px; }
+	.ac-dot { display: none; }
+}
+@media (max-width: 767px) { .ac.ac { padding: 64px 0 !important; } }
+@media (prefers-reduced-motion: no-preference) { .ac-eyes { animation: ac-blink 6s infinite; } @keyframes ac-blink { 0%, 95%, 100% { opacity: 1; } 97.5% { opacity: 0.1; } } }
+@media (prefers-reduced-motion: reduce) { .ac * { transition: none !important; } }
