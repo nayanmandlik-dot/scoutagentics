@@ -44,49 +44,46 @@ next-app/
 │   │   └── dev-alias/             Dev-only aliases for URLs with spaces (removed from builds)
 │   └── (blog)/blog/[[...path]]/   Every /blog/ URL: home, posts, categories, tags, authors, pages
 ├── components/
-│   ├── layout/                    Navbar, MobileMenu, Footer, BlogHeader, BlogSidebar, ...
-│   ├── sections/                  Reused page sections: FaqSection, Testimonials, LatestInsights, ...
-│   ├── modals/                    ContactModal, TrialModal
-│   ├── forms/                     HubSpotForm, NewsletterForm
-│   ├── blog/                      Blog building blocks; blog/layouts/ has one layout per page type
-│   ├── seo/                       Title, meta, canonical and JSON-LD for blog pages
-│   ├── runtime/LegacyRuntime.tsx  Runs the site's original scripts after React loads
-│   └── RawHtml.tsx                Renders stored HTML (post bodies) without wrapper elements
-├── content/blog/                  52 posts (one JSON each), categories, tags, authors, SEO tags
-├── lib/blog.ts                    Blog data access, routes and pagination
-├── public/                        CSS, JS, Images, fonts, robots.txt, sitemap.xml, llms.txt
-│   └── legacy/                    The pages' original inline scripts, one file each
-└── scripts/                       Build, preview, blog import and migration checks
+│   ├── ds/                        Design system: SiteHeader, buttons, BookDemo, booking popup, icons
+│   ├── site/                      SiteFooter and its newsletter form
+│   ├── layout/                    LandingNavbar, for the lu/ pages
+│   ├── sections/                  Page sections used by several pages: CaseStudyHero, FaqSection, ProductFeature, ...
+│   ├── interactive/               Small behaviours: BackToTop, FeatureTabs, VideoModal, ImageAccordion, ...
+│   ├── governance/, docs/         AI governance assessment, documentation menu
+│   ├── home/, eis/, agent-studio/, mission-control/, ...   Sections belonging to one page
+│   ├── forms/, modals/            HubSpotForm, DemoRequestForm, ContactModal, TrialModal
+│   ├── blog/, seo/                Blog pages and their SEO tags
+│   └── runtime/                   SiteScripts (loads third-party scripts), GtmNoScript
+├── data/                          Content kept apart from layout: case studies, FAQs, assessment, menus
+├── content/blog/                  Blog posts (one JSON each), categories, tags, authors, SEO tags
+├── lib/                           Blog data access, third-party script lists, shared hooks
+├── public/                        Stylesheets, images, fonts, robots.txt, sitemap.xml, llms.txt
+│   └── scripts/                   Start-up snippets for Google, Hotjar and LinkedIn
+└── scripts/                       Build, preview, blog import and the missing-file check
 ```
 
 ## Editing
 
-- **Header, menus, footer:** `components/layout/`. Site-wide changes go there.
-  `Navbar` and `MobileMenu` cover almost every page; `LandingNavbar` is for `lu/` pages, `CompactFooter` for three older case studies, `BlogHeader`/`BlogFooter` for the blog.
+- **Header, menus, footer:** `components/ds/SiteHeader.tsx`, `data/navigation.ts` and `components/site/SiteFooter.tsx`. The `lu/` pages use `LandingNavbar` and `LandingFooter`.
+- **Title, description, social tags:** the `metadata` export at the top of each `page.tsx`. Icons and the font are in `app/(site)/layout.tsx`.
+- **New case study:** copy an existing page in `(case-studies)` and add it to `data/case-studies.ts`.
+- **Demo buttons:** `BookDemoLink` and `BookDemoButton` in `components/ds/BookDemo.tsx`.
+- **Third-party scripts:** `lib/site-scripts.ts`.
 - **One page:** its `page.tsx`, for example `app/(site)/(company)/contact-us.html/page.tsx`.
 - **Styles:** the original stylesheets in `public/CSS/`, loaded by each page in the original order.
 - **Blog post:** `content/blog/posts/<slug>.json`. Copy an existing post as a template for a new one.
 
 Markup follows the original HTML (same classes and structure), which is what keeps the design identical.
-Pages are rendered to static HTML; React hydrates them, and `LegacyRuntime` then runs the original
-scripts (Bootstrap, menus, carousels, booking popup) in their original order.
+Pages are rendered to static HTML and React hydrates them. Behaviour is written in React; `SiteScripts` then loads the
+third-party libraries a page needs (Bootstrap, analytics, and slick on the AI page).
 
 ## Checks
 
-Run after `npm run build`. They compare `out/` with the live-site snapshot in `../migration/live-snapshot/`.
-
 ```bash
-node scripts/verify-content.mjs   # titles, meta, canonical, JSON-LD, headings, text, links, image alts
-node scripts/verify-assets.mjs    # every referenced file exists
-node scripts/verify-visual.mjs    # screenshots at 390, 768, 1366, 1920 px
+npm run typecheck
+npm run lint
+npm run build && node scripts/verify-assets.mjs   # every file the pages and stylesheets refer to exists
 ```
-
-## Regenerating from the live site
-
-`node scripts/migrate/generate.mjs` re-creates pages and components from the snapshot. It **overwrites**
-`app/(site)`, `components/layout`, `components/sections`, `components/modals`, `components/blog/layouts`,
-`content/blog` and `public/`, so use it only before hand edits begin. Names and folders come from
-`scripts/migrate/structure.mjs`.
 
 ## Deploying
 
@@ -99,9 +96,7 @@ Every page uses the Scout design system.
 - `components/ds/`: shared pieces (header, buttons, icons, dialogs, accordion, scroll reveals). `scout.css` holds the colours and type.
 - `components/home/`, `data/home.ts`, `data/navigation.ts`: home page and header menus.
 - `components/blog/`: blog lists and articles. Posts stay in `content/blog`.
-- All other pages keep their original markup and load `public/site/css/pages.css` (the theme, edit by hand) after recoloured copies of the old stylesheets (generated, do not edit).
-- `node scripts/redesign/convert.mjs css` rebuilds those copies from `public/CSS`. `convert.mjs pages` converts any page still using the old header.
-- `scripts/migrate/generate.mjs` recreates the pre-redesign pages, so it needs `--force`.
+- All other pages keep their original markup and load `public/site/css/pages.css` (the theme) after recoloured copies of the old stylesheets. Edit both by hand.
 - Content is at most 1440px wide everywhere: `--sc-width` and `--sc-gutter` in `components/ds/scout.css`.
 - Font: Manrope for headings (600/700) and text (400), set by `--sc-display` and `--sc-text` in `scout.css`. The Agent Builder screen keeps Red Hat Text to match its reference picture.
 - Buttons: one size everywhere (44px high, 10px 16px padding, 14 to 16px text, full width on phones), set by `--sc-btn-h`, `--sc-btn-pad` and `--sc-btn-font` in `scout.css`.

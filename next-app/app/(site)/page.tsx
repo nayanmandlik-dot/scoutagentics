@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 // Redesigned home page (hand-written). Copy lives in data/home.ts, sections in components/home.
 import '../../components/ds/scout.css';
 import '../../components/home/home.css';
@@ -6,51 +7,46 @@ import Icon from '../../components/ds/Icon';
 import { BackToTop, RevealOnScroll } from '../../components/ds/Motion';
 import SiteHeader from '../../components/ds/SiteHeader';
 import { Challenge, Closing, Faq, Hero, Insights, MissionControl, Pillars, PromiseTheory, Proof, WhyScout } from '../../components/home/HomeSections';
-import LegacyRuntime from '../../components/runtime/LegacyRuntime';
 import SiteFooter from '../../components/site/SiteFooter';
+import { SCRIPTS } from '../../lib/site-scripts';
+import GtmNoScript from '../../components/runtime/GtmNoScript';
+import SiteScripts from '../../components/runtime/SiteScripts';
 
 // Analytics, plus the booking popup shared with every other page.
-const scripts = [
-  { src: 'https://www.googletagmanager.com/gtag/js?id=G-H7C27QBC71' },
-  { src: '/legacy/91f7571782.js' },
-  { src: '/legacy/b1dee6c4a0.js' },
-  { src: '/legacy/adf4aef123.js' },
-  { src: '/JS/offcanvas.js' },
-];
+
+export const metadata: Metadata = {
+  title: 'Governing AI Agents | Governance & Observability',
+  description: 'Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently.',
+  keywords: 'trusted AI, AI controls, AI-powered observability, agentic workflow, autonomous network operations, agentic workflow tool, agentic AI workplace, ai workforce',
+  robots: 'index, follow, max-image-preview:large',
+  authors: { name: 'Scout' },
+  alternates: { canonical: 'https://www.scoutagentics.com/' },
+  openGraph: {
+    title: 'Governing AI Agents | Governance & Observability',
+    description: 'Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently.',
+    url: 'https://www.scoutagentics.com/',
+    siteName: 'Scout Agentics',
+    type: 'website',
+    images: {
+      url: 'https://www.scoutagentics.com/Images/agentstudio.webp',
+      secureUrl: 'https://www.scoutagentics.com/Images/agentstudio.webp',
+      width: 579,
+      height: 495,
+      type: 'image/webp',
+    },
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Governing AI Agents | AI Agent Governance & Observability',
+    description: 'Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently.',
+    images: 'https://www.scoutagentics.com/Images/agentstudio.webp',
+  },
+  other: { title: 'Governing AI Agents | Governance & Observability' },
+};
 
 export default function Page() {
   return (
     <>
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Scout" />
-      <meta name="keywords" content="trusted AI, AI controls, AI-powered observability, agentic workflow, autonomous network operations, agentic workflow tool, agentic AI workplace, ai workforce" />
-      <title>
-        {"Governing AI Agents | Governance & Observability"}
-      </title>
-      <meta name="title" content={"Governing AI Agents | Governance & Observability"} />
-      <meta name="description" content="Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently." />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Scout Agentics" />
-      <meta property="og:url" content="https://www.scoutagentics.com/" />
-      <meta property="og:title" content={"Governing AI Agents | Governance & Observability"} />
-      <meta property="og:description" content="Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently." />
-      <meta property="og:image" content="https://www.scoutagentics.com/Images/agentstudio.webp" />
-      <meta property="og:image:width" content="579" />
-      <meta property="og:image:height" content="495" />
-      <meta property="og:image:type" content="image/webp" />
-      <meta property="og:image:secure_url" content="https://www.scoutagentics.com/Images/agentstudio.webp" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={"Governing AI Agents | AI Agent Governance & Observability"} />
-      <meta name="twitter:description" content="Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently." />
-      <meta name="twitter:image" content="https://www.scoutagentics.com/Images/agentstudio.webp" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" />
-      <link rel="icon" href="/favicon.ico" sizes="48x48" />
-      <link rel="icon" type="image/png" sizes="96x96" href="/Images/favicon-96x96.png" />
-      <link rel="icon" type="image/svg+xml" href="/Images/favicon.svg" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/Images/logoforios.png" />
-      <link rel="canonical" href="https://www.scoutagentics.com/" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"@id\": \"https://www.scoutagentics.com/#website\",\n  \"name\": \"Scout Agentics\",\n  \"alternateName\": [\"Scout\", \"scoutagentics.com\"],\n  \"url\": \"https://www.scoutagentics.com/\",\n  \"publisher\": { \"@id\": \"https://www.scoutagentics.com/#organization\" }\n}\n" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebPage\",\n  \"@id\": \"https://www.scoutagentics.com/#webpage\",\n  \"url\": \"https://www.scoutagentics.com/\",\n  \"name\": \"Governing AI Agents | Governance & Observability\",\n  \"description\": \"Governing AI agents with real-time governance and observability. Scout helps enterprises monitor AI agents, reduce risks, and run AI workflows confidently.\",\n  \"isPartOf\": { \"@id\": \"https://www.scoutagentics.com/#website\" },\n  \"about\": { \"@id\": \"https://www.scoutagentics.com/#organization\" },\n  \"primaryImageOfPage\": {\n    \"@type\": \"ImageObject\",\n    \"@id\": \"https://www.scoutagentics.com/#primaryimage\",\n    \"url\": \"https://www.scoutagentics.com/Images/agentstudio.webp\",\n    \"contentUrl\": \"https://www.scoutagentics.com/Images/agentstudio.webp\",\n    \"width\": 579,\n    \"height\": 495\n  }\n}\n" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"@id\": \"https://www.scoutagentics.com/#organization\",\n  \"name\": \"Scout Agentics\",\n  \"alternateName\": \"Scout\",\n  \"url\": \"https://www.scoutagentics.com/\",\n  \"logo\": \"https://www.scoutagentics.com/Images/Scout.webp\",\n  \"contactPoint\": {\n    \"@type\": \"ContactPoint\",\n    \"telephone\": \"770-614-8246 ext.1\",\n    \"contactType\": \"customer support\",\n    \"areaServed\": \"US\", \n    \"availableLanguage\": [\"English\"]   \n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=61563679722770\",\n    \"https://x.com/ScoutITAi_ANI\",\n    \"https://www.youtube.com/@ScoutAgentics\",\n    \"https://www.linkedin.com/company/99357118/\",\n    \"https://www.instagram.com/scoutagentics/\"\n  ]\n}\n" }} />
@@ -74,8 +70,8 @@ export default function Page() {
       </div>
       <SiteFooter />
       <RevealOnScroll />
-      <noscript dangerouslySetInnerHTML={{ __html: "<iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-NVPV983V\"\n    height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe>" }} />
-      <LegacyRuntime scripts={scripts} />
+      <GtmNoScript />
+      <SiteScripts scripts={SCRIPTS.home} />
     </>
   );
 }

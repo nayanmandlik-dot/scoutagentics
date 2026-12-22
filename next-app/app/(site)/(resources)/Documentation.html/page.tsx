@@ -1,600 +1,205 @@
-// Generated from the live site by scripts/migrate; safe to edit by hand.
+import type { Metadata } from 'next';
 import '../../../../components/ds/scout.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import HubSpotForm from '../../../../components/forms/HubSpotForm';
-import LegacyRuntime from '../../../../components/runtime/LegacyRuntime';
 import SiteFooter from '../../../../components/site/SiteFooter';
+import { SCRIPTS } from '../../../../lib/site-scripts';
+import BackToTop from '../../../../components/interactive/BackToTop';
+import GtmNoScript from '../../../../components/runtime/GtmNoScript';
+import SiteScripts from '../../../../components/runtime/SiteScripts';
+import { DocsLink, DocsMenu, DocsProvider, DocsSection } from '../../../../components/docs/DocsNavigation';
+import { BookDemoButton } from '../../../../components/ds/BookDemo';
 
-const scripts = [
-  {
-    "src": "https://www.googletagmanager.com/gtag/js?id=G-H7C27QBC71"
+export const metadata: Metadata = {
+  title: 'Scout Documentation | Technical Guides & API Reference',
+  description: 'Complete technical documentation, guides, and API reference for Scout. Learn how to monitor, optimize, and maintain your infrastructure reliability.',
+  keywords: 'agentic workflow, autonomous network operations, agentic workflow tool, agentic ai workplace',
+  robots: 'index, follow',
+  authors: { name: 'Scout' },
+  alternates: { canonical: 'https://www.scoutagentics.com/Documentation.html' },
+  openGraph: {
+    images: { url: 'https://www.scoutagentics.com/Images/Usecases-feature/feature/RPI/Reliability Path Index1.png' },
   },
-  {
-    "src": "/legacy/694423d3b9.js"
-  },
-  {
-    "src": "/legacy/adf4aef123.js"
-  },
-  {
-    "src": "/JS/Home.js"
-  },
-  {
-    "src": "/JS/offcanvas.js"
-  },
-  {
-    "src": "https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.3/umd/popper.min.js"
-  },
-  {
-    "src": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-  },
-  {
-    "src": "/legacy/ae84b007ba.js"
-  },
-  {
-    "src": "//js.hsforms.net/forms/embed/v2.js"
-  }
-];
+  other: { title: 'Scout Documentation | Complete Technical Documentation & Guides' },
+};
 
 export default function Page() {
   return (
     <>
-      <meta name="robots" content="index, follow" />
-      <meta name="author" content="Scout" />
-      <meta name="keywords" content="agentic workflow, autonomous network operations, agentic workflow tool, agentic ai workplace" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
       <link rel="stylesheet" href="/site/css/documentation.css" />
       <link rel="stylesheet" href="/site/css/media1.css" />
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-      <link rel="icon" href="/favicon.ico" sizes="48x48" />
-      <link rel="icon" type="image/png" sizes="96x96" href="/Images/favicon-96x96.png" />
-      <link rel="icon" type="image/svg+xml" href="/Images/favicon.svg" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/Images/logoforios.png" />
-      <meta property="og:image" content="https://www.scoutagentics.com/Images/Usecases-feature/feature/RPI/Reliability Path Index1.png" />
-      <title>
-        {"Scout Documentation | Technical Guides & API Reference"}
-      </title>
-      <meta name="title" content={"Scout Documentation | Complete Technical Documentation & Guides"} />
-      <meta name="description" content="Complete technical documentation, guides, and API reference for Scout. Learn how to monitor, optimize, and maintain your infrastructure reliability." />
-      <link rel="canonical" href="https://www.scoutagentics.com/Documentation.html" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
       <link rel="stylesheet" href="/site/css/case-study-header.css" />
-      {" "}
-      {" "}
       <link rel="stylesheet" href="/site/css/pages.css" />
       <div className="sc">
         <SiteHeader />
       </div>
       <main className="pg pg-page" id="pg-Documentation">
-      {" "}
-      {" "}
-      {" "}
-      {" "}
       <div className="doc-bg-wrap">
-        {" "}
-        {" "}
         <section className="doc-header">
-          {" "}
           <div className="container">
-            {" "}
             <h1>
               Scout Platform Documentation
             </h1>
-            {" "}
             <p>
               Complete technical documentation, guides, and API reference for Scout. Learn how to monitor, optimize, and maintain your infrastructure reliability.
             </p>
-            {" "}
           </div>
-          {" "}
         </section>
-        {" "}
-        {" "}
+        <DocsProvider initial="intro">
         <section className="doc-container">
-          {" "}
           <div className="container">
-            {" "}
             <div className="row">
-              {" "}
-              {" "}
               <div className="col-lg-3">
-                {" "}
                 <div className="doc-sidebar">
-                  {" "}
                   <h2>
                     Navigation
                   </h2>
-                  {" "}
-                  <div className="doc-sidebar-nav">
-                    {" "}
-                    <div className="nav-section expanded">
-                      {" "}
-                      <div className="nav-section-title expanded" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-book-open"></i>
-                        {" Getting Started"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-down chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#intro" className="active" data-lx-onclick="showSection('intro')">
-                        Introduction
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#getting-started" data-lx-onclick="showSection('getting-started')">
-                        Quick Start Guide
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#portal-layout" data-lx-onclick="showSection('portal-layout')">
-                        Portal Layout
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-cube"></i>
-                        {" Core Concepts"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#rpi-score" data-lx-onclick="showSection('rpi-score')">
-                        RI² Score Reference
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#user-types" data-lx-onclick="showSection('user-types')">
-                        {"User Types & Permissions"}
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#navigation-arch" data-lx-onclick="showSection('navigation-arch')">
-                        Navigation Architecture
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-desktop"></i>
-                        {" MonitorIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#monitorit" data-lx-onclick="showSection('monitorit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#my-cloud" data-lx-onclick="showSection('my-cloud')">
-                        My Cloud
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#my-observability" data-lx-onclick="showSection('my-observability')">
-                        My Observability
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#my-alerts" data-lx-onclick="showSection('my-alerts')">
-                        My Alerts
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#my-dashboard" data-lx-onclick="showSection('my-dashboard')">
-                        My Dashboard
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-chart-line"></i>
-                        {" AnalyzeIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#analyzeit" data-lx-onclick="showSection('analyzeit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#agentic-workforces" data-lx-onclick="showSection('agentic-workforces')">
-                        Agentic Workforces
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#ai-agents" data-lx-onclick="showSection('ai-agents')">
-                        AI Agents
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-cogs"></i>
-                        {" ManageIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#manageit" data-lx-onclick="showSection('manageit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#manage-apps" data-lx-onclick="showSection('manage-apps')">
-                        Manage Apps
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#manage-other" data-lx-onclick="showSection('manage-other')">
-                        Other Management
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-code"></i>
-                        {" RecodeIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#recodeit" data-lx-onclick="showSection('recodeit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-graduation-cap"></i>
-                        {" LearnIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#learnit" data-lx-onclick="showSection('learnit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#help-docs" data-lx-onclick="showSection('help-docs')">
-                        {"Help & Documentation"}
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-robot"></i>
-                        {" AGI"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#agi" data-lx-onclick="showSection('agi')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#agi-dashboard" data-lx-onclick="showSection('agi-dashboard')">
-                        AI Dashboard
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#oracle" data-lx-onclick="showSection('oracle')">
-                        The Oracle
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#agi-management" data-lx-onclick="showSection('agi-management')">
-                        Agent Management
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-shield-alt"></i>
-                        {" AdminIT"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#adminit" data-lx-onclick="showSection('adminit')">
-                        Overview
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#sso-config" data-lx-onclick="showSection('sso-config')">
-                        SSO Configuration
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#token-mgmt" data-lx-onclick="showSection('token-mgmt')">
-                        Token Management
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-plug"></i>
-                        {" Integrations"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#alert-policies" data-lx-onclick="showSection('alert-policies')">
-                        Alert Global Policies
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#slack-webhook" data-lx-onclick="showSection('slack-webhook')">
-                        Slack Webhook
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#web-elements" data-lx-onclick="showSection('web-elements')">
-                        Web Elements
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="nav-section">
-                      {" "}
-                      <div className="nav-section-title" data-lx-onclick="toggleSection(this)">
-                        {" "}
-                        <span>
-                        <i className="fa-solid fa-question-circle"></i>
-                        {" FAQ & Reference"}
-                        </span>
-                        {" "}
-                        <i className="fas fa-chevron-right chevron-icon" aria-hidden="true"></i>
-                        {" "}
-                      </div>
-                      {" "}
-                      <ul className="nav-items">
-                        {" "}
-                        <li>
-                        <a href="#faq" data-lx-onclick="showSection('faq')">
-                        FAQ
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#glossary" data-lx-onclick="showSection('glossary')">
-                        Glossary
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#page-index" data-lx-onclick="showSection('page-index')">
-                        Page Index
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#release-notes" data-lx-onclick="showSection('release-notes')">
-                        Release Notes
-                        </a>
-                        </li>
-                        {" "}
-                        <li>
-                        <a href="#support" data-lx-onclick="showSection('support')">
-                        {"Support & Contact"}
-                        </a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
+                  <DocsMenu groups={[
+                    {
+                      icon: 'fa-solid fa-book-open',
+                      title: 'Getting Started',
+                      links: [
+                        { id: 'intro', label: 'Introduction' },
+                        { id: 'getting-started', label: 'Quick Start Guide' },
+                        { id: 'portal-layout', label: 'Portal Layout' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-cube',
+                      title: 'Core Concepts',
+                      links: [
+                        { id: 'rpi-score', label: 'RI² Score Reference' },
+                        { id: 'user-types', label: 'User Types & Permissions' },
+                        { id: 'navigation-arch', label: 'Navigation Architecture' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-desktop',
+                      title: 'MonitorIT',
+                      links: [
+                        { id: 'monitorit', label: 'Overview' },
+                        { id: 'my-cloud', label: 'My Cloud' },
+                        { id: 'my-observability', label: 'My Observability' },
+                        { id: 'my-alerts', label: 'My Alerts' },
+                        { id: 'my-dashboard', label: 'My Dashboard' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-chart-line',
+                      title: 'AnalyzeIT',
+                      links: [
+                        { id: 'analyzeit', label: 'Overview' },
+                        { id: 'agentic-workforces', label: 'Agentic Workforces' },
+                        { id: 'ai-agents', label: 'AI Agents' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-cogs',
+                      title: 'ManageIT',
+                      links: [
+                        { id: 'manageit', label: 'Overview' },
+                        { id: 'manage-apps', label: 'Manage Apps' },
+                        { id: 'manage-other', label: 'Other Management' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-code',
+                      title: 'RecodeIT',
+                      links: [
+                        { id: 'recodeit', label: 'Overview' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-graduation-cap',
+                      title: 'LearnIT',
+                      links: [
+                        { id: 'learnit', label: 'Overview' },
+                        { id: 'help-docs', label: 'Help & Documentation' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-robot',
+                      title: 'AGI',
+                      links: [
+                        { id: 'agi', label: 'Overview' },
+                        { id: 'agi-dashboard', label: 'AI Dashboard' },
+                        { id: 'oracle', label: 'The Oracle' },
+                        { id: 'agi-management', label: 'Agent Management' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-shield-alt',
+                      title: 'AdminIT',
+                      links: [
+                        { id: 'adminit', label: 'Overview' },
+                        { id: 'sso-config', label: 'SSO Configuration' },
+                        { id: 'token-mgmt', label: 'Token Management' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-plug',
+                      title: 'Integrations',
+                      links: [
+                        { id: 'alert-policies', label: 'Alert Global Policies' },
+                        { id: 'slack-webhook', label: 'Slack Webhook' },
+                        { id: 'web-elements', label: 'Web Elements' },
+                      ],
+                    },
+                    {
+                      icon: 'fa-solid fa-question-circle',
+                      title: 'FAQ & Reference',
+                      links: [
+                        { id: 'faq', label: 'FAQ' },
+                        { id: 'glossary', label: 'Glossary' },
+                        { id: 'page-index', label: 'Page Index' },
+                        { id: 'release-notes', label: 'Release Notes' },
+                        { id: 'support', label: 'Support & Contact' },
+                      ],
+                    },
+                  ]} />
                 </div>
-                {" "}
               </div>
-              {" "}
-              {" "}
               <div className="col-lg-9">
-                {" "}
                 <div className="doc-content">
                   <div className="doc-content-wrapper">
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section active" id="intro">
-                      {" "}
+                    <DocsSection id="intro">
                       <h2 className="doc-title-major">
                         Welcome to Scout Documentation
                       </h2>
-                      {" "}
                       <p className="lead">
                         Scout is an Agentic Event Intelligence System powered by Amazon Bedrock. It provides enterprise-grade monitoring, analytics, and AI-driven insights for IT operations. The platform combines real-time infrastructure monitoring with intelligent AI agents that analyze, predict, and remediate issues across your technology environment.
                       </p>
-                      {" "}
                       <div className="info-box">
-                        {" "}
                         <div className="info-box-icon">
                         <i className="fa-brands fa-readme" aria-hidden="true"></i>
                         </div>
-                        {" "}
                         <div>
-                        {" "}
                         <span className="doc-term">
                         {"What You'll Learn"}
                         </span>
-                        {" "}
                         <ul>
-                        {" "}
                         <li>
                         How to set up and configure Scout portal
                         </li>
-                        {" "}
                         <li>
                         Understanding the Reliability Intelligence Index (RI²) Score
                         </li>
-                        {" "}
                         <li>
                         Integrating with your existing tools and workflows
                         </li>
-                        {" "}
                         <li>
                         Advanced monitoring strategies and best practices
                         </li>
-                        {" "}
                         </ul>
-                        {" "}
                         </div>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Key Capabilities
                       </h3>
-                      {" "}
                       <div className="row g-3 mb-4">
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -605,7 +210,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -616,7 +220,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -627,7 +230,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -638,11 +240,8 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                       </div>
-                      {" "}
                       <div className="meta-table">
-                        {" "}
                         <table className="table table-borderless mb-0">
                         <tbody>
                         <tr>
@@ -689,9 +288,7 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
                       <div className="tip-box">
                         <span className="doc-term">
                         Tip:
@@ -702,20 +299,14 @@ export default function Page() {
                         </code>
                         . Contact your administrator for login credentials or SSO configuration.
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="getting-started">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="getting-started">
                       <h2 className="doc-title-major">
                         2. Getting Started
                       </h2>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Logging In
                       </h3>
-                      {" "}
                       <p>
                         {"Navigate to "}
                         <code>
@@ -723,78 +314,63 @@ export default function Page() {
                         </code>
                         {" in your web browser. Scout supports both standard email/password authentication and enterprise Single Sign-On (SSO) via SAML."}
                       </p>
-                      {" "}
                       <p>
                         If your organization has SSO configured, click the SSO login option and you will be redirected to your identity provider. Otherwise, enter your email address and password to access the portal.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         System Data Flow
                       </h3>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/img6.png" alt="System Data Flow" className="img-fluid" />
                         <span className="img-caption">
                         System Data Flow Architecture
                         </span>
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         User Types and Permissions
                       </h3>
-                      {" "}
                       <p>
                         {"Scout supports three user roles — Admin, Power, and Restricted — each with a different level of access. See the "}
-                        <a href="#user-types" data-lx-onclick="showSection('user-types')">
+                        <DocsLink to="user-types">
                         {"User Types & Permissions reference"}
-                        </a>
+                        </DocsLink>
                         {" for the full access-level breakdown."}
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Portal Layout
                       </h3>
-                      {" "}
                       <p>
                         After logging in, you will see the main portal interface with the following elements:
                       </p>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Top Navigation Bar:
                         </span>
                         {" Contains the seven main menu sections (MonitorIT through AdminIT), each with a dropdown of sub-pages."}
                         </li>
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Header Bar:
                         </span>
                         {" Displays the Scout logo, tagline, Bishop AI assistant button, light/dark mode toggle, and user profile."}
                         </li>
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Content Area:
                         </span>
                         {" The main workspace area that displays the selected page content."}
                         </li>
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Footer:
                         </span>
                         {" Shows compliance badges (HIPAA, SOC 2), patent information, version number, and system status."}
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Quick Tour
                       </h3>
-                      {" "}
                       <p>
                         {"New users can access a guided tour via "}
                         <span className="doc-term">
@@ -802,58 +378,42 @@ export default function Page() {
                         </span>
                         . This activates an interactive overlay that walks you through the key features and navigation elements.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Bishop AI Assistant
                       </h3>
-                      {" "}
                       <p>
                         The Bishop AI assistant is available via the header bar icon. Bishop can answer questions about monitoring data, RI² scores, and help navigate the platform.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="portal-layout">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="portal-layout">
                       <h3 className="doc-title-major">
                         Portal Layout Essentials
                       </h3>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/scout-portal-archi.webp" alt="Portal Navigation Architecture" className="img-fluid" />
                         <span className="img-caption">
                         Portal Navigation Architecture
                         </span>
                       </div>
-                      {" "}
                       <p>
                         {"The portal is organized into seven main sections — MonitorIT, AnalyzeIT, ManageIT, RecodeIT, LearnIT, AGI, and AdminIT. See the "}
-                        <a href="#navigation-arch" data-lx-onclick="showSection('navigation-arch')">
+                        <DocsLink to="navigation-arch">
                         Navigation Architecture reference
-                        </a>
+                        </DocsLink>
                         {" for the full page-by-page breakdown of each section."}
                       </p>
-                      {" "}
                       <p>
                         Additional header features include the Bishop AI assistant (accessible via the header icon), a light/dark mode toggle, and user profile management.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="monitorit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="monitorit">
                       <h2 className="doc-title-major">
                         3. MonitorIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         MonitorIT is the primary monitoring hub, providing real-time visibility into your cloud infrastructure, application performance, and alert management. All monitoring data feeds into the proprietary RI² Score system for unified health assessment.
                       </p>
-                      {" "}
                       <div className="row g-3 mb-4">
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -864,7 +424,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -875,7 +434,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -886,7 +444,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -897,64 +454,48 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="my-cloud">
+                    </DocsSection>
+                    <DocsSection id="my-cloud">
                       <h3 className="doc-title-major">
                         3.1 My Cloud
                       </h3>
                       <p>
                         The My Cloud page provides a comprehensive view of your cloud infrastructure monitoring. It displays monitored cloud resources, their status, and key performance indicators.
                       </p>
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="my-observability">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="my-observability">
                       <h3 className="doc-title-major">
                         3.2 My Observability
                       </h3>
-                      {" "}
                       <p>
                         My Observability is the central dashboard for RI² Score monitoring and performance metrics.
                       </p>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/EIS.webp" alt="My Observability Dashboard" className="img-fluid" />
                         <span className="img-caption">
                         My Observability Dashboard
                         </span>
                       </div>
-                      {" "}
                       <h4>
                         Key features include:
                       </h4>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         RI² Score overview with trending indicators
                         </li>
-                        {" "}
                         <li>
                         Application-level performance breakdown
                         </li>
-                        {" "}
                         <li>
                         Location-based monitoring views
                         </li>
-                        {" "}
                         <li>
                         Historical RI² Score comparisons and moving averages
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="my-alerts">
+                    </DocsSection>
+                    <DocsSection id="my-alerts">
                       <h3 className="doc-title-major">
                         {"3.3 My Alerts & 3.4 My Alerts Summary"}
                       </h3>
@@ -964,143 +505,97 @@ export default function Page() {
                       <p>
                         My Alerts Summary provides an aggregated overview of alert trends and patterns. Use this view for operational reporting and trend analysis.
                       </p>
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="my-dashboard">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="my-dashboard">
                       <h3 className="doc-title-major">
                         3.5 My Dashboard
                       </h3>
-                      {" "}
                       <p>
                         My Dashboard provides customizable dashboard views where you can create personalized monitoring layouts.
                       </p>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/dashboard-overview.webp" alt="Dashboard Types Overview" className="img-fluid" />
                         <span className="img-caption">
                         Dashboard Types Overview
                         </span>
                       </div>
-                      {" "}
                       <h4 className="doc-title-minor">
                         Dashboard Types
                       </h4>
-                      {" "}
                       <div className="card-stack">
-                        {" "}
                         <div className="card info-card">
-                        {" "}
                         <div className="card-body">
-                        {" "}
                         <h5>
                         Home Dashboard
                         </h5>
-                        {" "}
                         <ul>
-                        {" "}
                         <li>
                         Details on active applications and monitoring points connected to the account
                         </li>
-                        {" "}
                         <li>
                         Shows if any monitoring points are down
                         </li>
-                        {" "}
                         <li>
                         Displays the various locations of monitoring points
                         </li>
-                        {" "}
                         <li>
                         Shows count of active Applications, Monitoring Points, Alerts, and Scout Users
                         </li>
-                        {" "}
                         </ul>
-                        {" "}
                         </div>
-                        {" "}
                         </div>
-                        {" "}
                         <div className="card info-card">
-                        {" "}
                         <div className="card-body">
-                        {" "}
                         <h5>
                         Monitoring States Dashboard
                         </h5>
-                        {" "}
                         <ul>
-                        {" "}
                         <li>
                         Insight into Latency, Data Loss, and Data Jitter values for all applications from each monitoring point
                         </li>
-                        {" "}
                         <li>
                         View live stats by clicking the blue tile for a specific monitoring point (real-time values from last hour)
                         </li>
-                        {" "}
                         <li>
                         Captures historical data with date picker for reviewing performance on specific dates
                         </li>
-                        {" "}
                         </ul>
-                        {" "}
                         </div>
-                        {" "}
                         </div>
-                        {" "}
                         <div className="card info-card">
-                        {" "}
                         <div className="card-body">
-                        {" "}
                         <h5>
                         Observability Dashboard
                         </h5>
-                        {" "}
                         <ul>
-                        {" "}
                         <li>
                         Real-time alerts of network and application-level performance
                         </li>
-                        {" "}
                         <li>
                         Proactive access to identify network issues before they impact operations
                         </li>
-                        {" "}
                         <li>
                         Insights into trends and optimization
                         </li>
-                        {" "}
                         </ul>
-                        {" "}
                         </div>
-                        {" "}
                         </div>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="analyzeit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="analyzeit">
                       <h2 className="doc-title-major">
                         4. AnalyzeIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         {"AnalyzeIT houses Scout's suite of AI-powered analytics agents. Each agent is a specialized AI system designed to analyze specific aspects of your IT environment. These agents leverage Amazon Bedrock foundation models to deliver intelligent, automated analysis."}
                       </p>
-                      {" "}
                       <div className="note-box">
                         <span className="doc-term">
                         Note:
                         </span>
                         {" All AnalyzeIT agents are trademarked and patent-pending technologies unique to Scout. Each agent has an AI Score indicating its confidence and accuracy rating."}
                       </div>
-                      {" "}
                       <div className="row g-3 mb-4">
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1111,7 +606,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1122,7 +616,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1133,7 +626,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1144,7 +636,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1155,7 +646,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1166,7 +656,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1177,7 +666,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -1188,125 +676,97 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="agentic-workforces">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="agentic-workforces">
                       <h3 className="doc-title-major">
                         4.1 Agentic Workforces
                       </h3>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/img4.png" alt="Agentic Workforces Architecture" className="img-fluid" />
                         <span className="img-caption">
                         Agentic Workforces Architecture
                         </span>
                       </div>
-                      {" "}
                       <p>
                         Unified command center with three-column layout:
                       </p>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         <span className="doc-term">
                         RI² Scores:
                         </span>
                         {" Displays current RI² scores across monitored resources."}
                         </li>
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Workforce Agents:
                         </span>
                         {" Lists all active AI agents with individual AI scores."}
                         </li>
-                        {" "}
                         <li>
                         <span className="doc-term">
                         Workforce Responses:
                         </span>
                         {" Shows the latest responses and analyses generated by the AI agents."}
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="ai-agents">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="ai-agents">
                       <h3 className="doc-title-major">
                         AI Agents Detail
                       </h3>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.2 The Drifter™ — Configuration Drift Detection
                       </h4>
                       <p>
                         Continuously monitors for configuration changes that deviate from established baselines. Analyzes RI² score drift across applications and locations with application and location selector filters.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.3 The Trender™ — Agent of Pattern Recognition
                       </h4>
                       <p>
                         Employs Lean Six Sigma DMAIC methodology with Exponential Moving Average (EMA) and Kaufman 50-Day Adaptive Moving Average algorithms to detect meaningful trends while filtering out noise.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.4 The Blender™ — Six Sigma Correlation Agent
                       </h4>
                       <p>
                         Performs multi-source correlation analysis using Six Sigma statistical methods including Pareto analysis. Supports both predefined analysis questions and custom natural language queries.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.5 The Predictor™ — RI² Improvement Oracle
                       </h4>
                       <p>
                         Uses Monte Carlo simulations (up to 100,000 iterations) with 30-day moving average analysis to forecast RI² score improvements and enable data-driven capacity planning.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.6 The Situation™ — Custom DX-O₂ Situation Builder
                       </h4>
                       <p>
                         {"Specialized agent for Broadcom DX-O₂ alarm analysis. Correlates alarms from Broadcom's DX Operational Observability platform for faster root cause analysis."}
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.7 The Prophet™ — Network Forecaster
                       </h4>
                       <p>
                         Live network path analysis and forecasting using the Path Prophecy tool. Predicts potential issues before they affect end-user experience.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         4.8 The Surveyor™ — Agent of Custom Intelligence
                       </h4>
                       <p>
                         AI-powered visualization engine that accepts natural language prompts and generates custom widgets, charts, and data visualizations on demand.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="manageit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="manageit">
                       <h2 className="doc-title-major">
                         5. ManageIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         ManageIT provides comprehensive configuration management for all monitored resources.
                       </p>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -1431,21 +891,15 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="manage-apps">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="manage-apps">
                       <h3 className="doc-title-major">
                         5.1 Manage Apps
                       </h3>
-                      {" "}
                       <p>
                         Displays all registered applications as a grid of cards. Add, edit, or remove applications from monitoring.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         App Views
                       </h4>
@@ -1464,13 +918,10 @@ export default function Page() {
                         </span>
                         {" (preloaded applications for quick setup)."}
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         Adding Apps from Catalog
                       </h4>
-                      {" "}
                       <ol className="styled-list-num">
-                        {" "}
                         <li>
                         {"Navigate to "}
                         <span className="doc-term">
@@ -1482,30 +933,23 @@ export default function Page() {
                         </span>
                         .
                         </li>
-                        {" "}
                         <li>
                         Select the desired application, then click “Add Selected Apps.”
                         </li>
-                        {" "}
                         <li>
                         Edit the app details after adding to connect and monitor.
                         </li>
-                        {" "}
                       </ol>
-                      {" "}
                       <div className="note-box">
                         <span className="doc-term">
                         Requirements:
                         </span>
                         {" App must be active, valid MP selected, and valid working credentials provided."}
                       </div>
-                      {" "}
                       <h4 className="doc-title-minor">
                         Creating Custom Apps
                       </h4>
-                      {" "}
                       <ol className="styled-list-num">
-                        {" "}
                         <li>
                         {"Click the "}
                         <span className="doc-term">
@@ -1513,152 +957,119 @@ export default function Page() {
                         </span>
                         {" (plus) button on the Manage Apps page."}
                         </li>
-                        {" "}
                         <li>
                         Enter all Application section details.
                         </li>
-                        {" "}
                         <li>
                         Set the Home Page URL to the URL of the page after successful login.
                         </li>
-                        {" "}
                         <li>
                         Mark the “Is Active” checkbox (app is only monitored when checked).
                         </li>
-                        {" "}
                       </ol>
-                      {" "}
                       <p>
                         Scout uses Selenium scripting language for Experience monitoring.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         {"Authentication & Web Elements"}
                       </h4>
                       <p>
                         The Authentication section is only visible for catalog apps. Enter valid credentials (validates the site is active). Use “Show Advance Setting” to modify Web Elements. Scout supports HTML elements only. Use “Test AutoLogin” to validate — success reads “Login test successful.”
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="manage-other">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="manage-other">
                       <h3 className="doc-title-major">
                         ManageIT — Additional Pages
                       </h3>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.2 Manage MPs
                       </h4>
                       <p>
                         Management Packs (MPs) are configuration templates that define monitoring rules for specific technologies.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.3 Manage Alert Policies
                       </h4>
                       <p>
                         Alert policies define the rules and thresholds that trigger alerts. Displays all configured Alert Group Policies (AGPs).
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.4 Manage Policies
                       </h4>
                       <p>
                         Handles AppNeta monitoring policy configuration displayed as cards.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.5 Manage Policy Groups
                       </h4>
                       <p>
                         Organize related monitoring policies together in hierarchical groups.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.6 Manage Services
                       </h4>
                       <p>
                         Configured services as cards representing logical groupings of monitored resources.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.7 Manage Entities
                       </h4>
                       <p>
                         View all entity collections — the fundamental monitored objects within Scout.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.8 Manage Schedules
                       </h4>
                       <p>
                         Configure monitoring schedules with daily, weekly, and custom scheduling patterns.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.9 Manage Tags
                       </h4>
                       <p>
                         Flexible labeling system for organizing monitored resources with “Applied On” associations.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.10 Manage Sources
                       </h4>
                       <p>
                         Data source integrations: AppNeta, AWS, O2 (Broadcom DX). Includes Source Catalog, Manage APIs, and Manage Workflow.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         5.11 Configure Collector
                       </h4>
                       <p>
                         Setup for the generic data collector agent with Client ID, Display Name, Location, and Account Registration Token.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="recodeit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="recodeit">
                       <h2 className="doc-title-major">
                         6. RecodeIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         Tools for tracking and managing application modernization initiatives, including legacy-to-modern technology migrations.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         6.1 Dashboard (Portfolio Summary)
                       </h3>
                       <p>
                         Portfolio summary with KPI cards and applications overview table.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         6.2 Application Portfolio
                       </h3>
                       <p>
                         Individual modernization project cards showing source technology, target technology (e.g., COBOL to Java), migration status, and key project details.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="learnit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="learnit">
                       <h2 className="doc-title-major">
                         7. LearnIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         {"LearnIT is the portal's learning and support hub, providing guided tours, documentation, RI² Score reference information, and support ticket management."}
                       </p>
-                      {" "}
                       <div className="card-stack">
-                        {" "}
                         <div className="card info-card">
                         <div className="card-body">
                         <p className="card-mini-title">
@@ -1669,7 +1080,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="card info-card">
                         <div className="card-body">
                         <p className="card-mini-title">
@@ -1680,7 +1090,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="card info-card">
                         <div className="card-body">
                         <p className="card-mini-title">
@@ -1691,7 +1100,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="card info-card">
                         <div className="card-body">
                         <p className="card-mini-title">
@@ -1702,7 +1110,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="card info-card">
                         <div className="card-body">
                         <p className="card-mini-title">
@@ -1713,119 +1120,85 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="help-docs">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="help-docs">
                       <h3 className="doc-title-major">
                         {"7.3 Help & Documentation"}
                       </h3>
-                      {" "}
                       <h4 className="doc-title-minor">
                         Getting Started
                       </h4>
-                      {" "}
                       <h5>
                         User Guide
                       </h5>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         MonitorIT Overview
                         </li>
-                        {" "}
                         <li>
                         Universal MonitorIT Overview
                         </li>
-                        {" "}
                         <li>
                         Alerts Overview
                         </li>
-                        {" "}
                         <li>
                         Alerts Summary Overview
                         </li>
-                        {" "}
                         <li>
                         My Dashboard Overview
                         </li>
-                        {" "}
                         <li>
                         Identifying Web Elements
                         </li>
-                        {" "}
                         <li>
                         Manage Apps Overview
                         </li>
-                        {" "}
                         <li>
                         Manage Monitoring Points
                         </li>
-                        {" "}
                         <li>
                         Manage Alert Policy
                         </li>
-                        {" "}
                         <li>
                         Slack Webhook
                         </li>
-                        {" "}
                         <li>
                         Google Chat Webhook
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
                       <h5>
                         Account Guide
                       </h5>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         User Profile
                         </li>
-                        {" "}
                         <li>
                         Manage User
                         </li>
-                        {" "}
                         <li>
                         Manage Account
                         </li>
-                        {" "}
                         <li>
                         Change Password
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
                       <h4 className="doc-title-minor">
                         Support
                       </h4>
                       <p>
                         Live chat access with the Scout support team.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="agi">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="agi">
                       <h2 className="doc-title-major">
                         8. AGI
                       </h2>
-                      {" "}
                       <p className="lead">
                         {"Comprehensive management of Scout's AI agent infrastructure: monitoring performance, creating custom agents, managing knowledge bases, configuring models, and testing behavior."}
                       </p>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -1950,25 +1323,18 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="agi-dashboard">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="agi-dashboard">
                       <h3 className="doc-title-major">
                         8.1 AI Dashboard
                       </h3>
-                      {" "}
                       <p>
                         <em>
                         Scout Monitor — Real-time AI agent monitoring dashboard
                         </em>
                       </p>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -2023,9 +1389,7 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
                       <p>
                         {"Below the KPI cards, the "}
                         <span className="doc-term">
@@ -2033,25 +1397,19 @@ export default function Page() {
                         </span>
                         {" section displays individual agent performance cards with status, TTFT, Token Ratio, Total Time, and Efficiency Score."}
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="oracle">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="oracle">
                       <h3 className="doc-title-major">
                         8.3 The Oracle™
                       </h3>
-                      {" "}
                       <p>
                         <em>
                         Agentic Creator of Custom Agents
                         </em>
                       </p>
-                      {" "}
                       <p>
                         No-code agent builder through a conversational interface. Describe your agent idea in the chat, and The Oracle guides you through defining purpose, capabilities, and configuration. Includes custom avatar selection.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         8.2 Agentics
                       </h3>
@@ -2066,93 +1424,74 @@ export default function Page() {
                         </span>
                         {" (custom agents from The Oracle builder). Supports grid/list view, search, and Create New Agent."}
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="agi-management">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="agi-management">
                       <h3 className="doc-title-major">
                         AGI — Agent Management
                       </h3>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.4 Agent Metrics
                       </h4>
                       <p>
                         Detailed performance analytics: Agent Name, Metric Name, Metric Value. Searchable and filterable.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.5 Agent Alerts
                       </h4>
                       <p>
                         Alerts triggered by performance thresholds: Agent Name, Alarm Name, State, Metric, Description, Threshold, State Reason, Last Updated, Actions. Use Create Alarm for new conditions.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.6 Alerts Configuration
                       </h4>
                       <p>
                         Manages alarm rules: agent/model, alarm name, condition type (e.g., GreaterThanThreshold), threshold value. Alarms can be edited, disabled, or deleted.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.7 Agent Logs
                       </h4>
                       <p>
                         Detailed activity logs: Agent Name, Timestamp, Message payload (JSON). Expandable rows and paginated.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.8 AGI History
                       </h4>
                       <p>
                         Complete audit trail: Agent Name, Input Question, Response, Response Time, Created timestamp.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.9 Test Agent
                       </h4>
                       <p>
                         Sandbox for testing agent behavior with a chat interface. Validate responses before production deployment.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.10 Knowledgebase
                       </h4>
                       <p>
                         Knowledge repository cards: name, ID, status, dates, description. Use Create Knowledge Base to add repositories.
                       </p>
-                      {" "}
                       <h4 className="doc-title-minor">
                         8.11 Model Configuration
                       </h4>
                       <p>
                         Foundation model management. Supports Anthropic (Claude), Meta (Llama), and Amazon (Nova). Use Create New Model to register additional models.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="adminit">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="adminit">
                       <h2 className="doc-title-major">
                         9. AdminIT
                       </h2>
-                      {" "}
                       <p className="lead">
                         System administration capabilities for enterprise accounts, security configuration, audit logging, and platform settings. Restricted to administrator-level users.
                       </p>
-                      {" "}
                       <div className="note-box">
                         <span className="doc-term">
                         Note:
                         </span>
                         {" AdminIT features require administrator privileges. Contact your Scout administrator if you need access."}
                       </div>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -2247,23 +1586,16 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="sso-config">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="sso-config">
                       <h3 className="doc-title-major">
                         9.7 SSO Configuration
                       </h3>
-                      {" "}
                       <p>
                         SAML 2.0 Single Sign-On configuration:
                       </p>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -2362,9 +1694,7 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
                       <p>
                         {"Use "}
                         <span className="doc-term">
@@ -2372,10 +1702,8 @@ export default function Page() {
                         </span>
                         {" to validate configuration before enabling."}
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="token-mgmt">
+                    </DocsSection>
+                    <DocsSection id="token-mgmt">
                       <h3 className="doc-title-major">
                         9.8 Token Management
                       </h3>
@@ -2386,32 +1714,24 @@ export default function Page() {
                         </span>
                         {" for new tokens."}
                       </p>
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="rpi-score">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="rpi-score">
                       <h2 className="doc-title-major">
                         10. RI² Score; Reference
                       </h2>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/reliability-Intelligence-index-archi.webp" alt="RI² Score Architecture" className="img-fluid" />
                         <span className="img-caption">
                         RI² Score Architecture
                         </span>
                       </div>
-                      {" "}
                       <p>
                         {"The Reliability Intelligence Index (RI²) Score is Scout's proprietary metric using a thirteen-bucket reliability model that quantifies risk using a unique scale inspired by radiation exposure (Sieverts), with lower values indicating higher resilience."}
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         The 13 RI² Deduction Buckets
                       </h3>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table compact">
                         <thead>
                         <tr>
@@ -2598,17 +1918,13 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Composite Score: Reliability
                       </h3>
-                      {" "}
                       <p>
                         The Reliability Intelligence Index (RI²) begins at 100 points; each bucket is evaluated in real-time and points are deducted proportionally when thresholds are exceeded. Moving averages (10-day, 30-day, 50-day, 100-day) are used by AI agents to identify trends and forecast changes.
                       </p>
-                      {" "}
                       <div className="tip-box">
                         <span className="doc-term">
                         Tip:
@@ -2623,24 +1939,18 @@ export default function Page() {
                         </span>
                         {" for the visual infographic."}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="user-types">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="user-types">
                       <h2 className="doc-title-major">
                         {"User Types & Permissions"}
                       </h2>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/img7.png" alt="User Types and Permissions" className="img-fluid" />
                         <span className="img-caption">
                         User Types and Permissions
                         </span>
                       </div>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -2685,26 +1995,19 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="navigation-arch">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="navigation-arch">
                       <h2 className="doc-title-major">
                         Navigation Architecture
                       </h2>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/scout-portal-archi.webp" alt="Portal Navigation Architecture" className="img-fluid" />
                         <span className="img-caption">
                         Portal Navigation Architecture
                         </span>
                       </div>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -2813,99 +2116,72 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="alert-policies">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="alert-policies">
                       <h2 className="doc-title-major">
                         11.1 Alert Global Policies (AGP)
                       </h2>
-                      {" "}
                       <div className="img-placeholder">
                         <img src="/Images/Documentation/img8.png" alt="Alert Global Policies" className="img-fluid" />
                         <span className="img-caption">
                         Alert Global Policies Architecture
                         </span>
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Managing AGPs
                       </h3>
-                      {" "}
                       <ul className="styled-list">
-                        {" "}
                         <li>
                         All AGPs are listed on the management screen.
                         </li>
-                        {" "}
                         <li>
                         Delete an AGP via the trash icon.
                         </li>
-                        {" "}
                         <li>
                         Click an AGP name to modify its details.
                         </li>
-                        {" "}
                         <li>
                         Use “Create Alert Global Policy” to add a new AGP.
                         </li>
-                        {" "}
                       </ul>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Creating a New AGP
                       </h3>
-                      {" "}
                       <ol className="styled-list-num">
-                        {" "}
                         <li>
                         Enter an AGP Name and Description.
                         </li>
-                        {" "}
                         <li>
                         Add at least one Alert Monitor Setting.
                         </li>
-                        {" "}
                         <li>
                         Set caution and danger thresholds for monitoring types (Data Loss, Data Jitter, Latency).
                         </li>
-                        {" "}
                         <li>
                         Set the email recipient for alert notifications.
                         </li>
-                        {" "}
                       </ol>
-                      {" "}
                       <div className="note-box">
                         <span className="doc-term">
                         Note:
                         </span>
                         {" You cannot have two alerts with the same Alert Monitor Type."}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="slack-webhook">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="slack-webhook">
                       <h2 className="doc-title-major">
                         11.2 Slack Webhook Integration
                       </h2>
-                      {" "}
                       <p>
                         Scout supports Slack webhook integration for alert notifications.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Step 1: Create Slack Channel
                       </h3>
                       <p>
                         Create a dedicated Slack channel for receiving Scout webhook messages.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Step 2: Create Slack Developer App
                       </h3>
@@ -2916,59 +2192,44 @@ export default function Page() {
                         </code>
                         {" and log in. Click “Create New App” then “From scratch.” Name the app and select the correct workspace."}
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Step 3: Create Webhook and Link to Channel
                       </h3>
                       <p>
                         Click “Incoming Webhooks” in the app settings. Turn on Incoming Webhooks. Click “Add new Webhook to Workspace.” Select the channel and click “Allow.”
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Step 4: Copy Webhook URL
                       </h3>
                       <p>
                         Copy the Webhook URL and paste it into the Scout alert notification configuration to enable Slack notifications.
                       </p>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="doc-content-section" id="web-elements">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="web-elements">
                       <h2 className="doc-title-major">
                         11.3 Identifying Web Elements
                       </h2>
-                      {" "}
                       <p>
                         When configuring custom application monitoring, you may need to identify web elements for login automation.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Using Chrome Inspect
                       </h3>
-                      {" "}
                       <ol className="styled-list-num">
-                        {" "}
                         <li>
                         Navigate to the target page.
                         </li>
-                        {" "}
                         <li>
                         Right-click on the element and click “Inspect.”
                         </li>
-                        {" "}
                         <li>
                         The Elements tab shows the highlighted HTML.
                         </li>
-                        {" "}
                       </ol>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Locator Types
                       </h3>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -3017,15 +2278,11 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Web Element Input Types
                       </h3>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -3064,28 +2321,19 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="faq">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="faq">
                       <h2 className="doc-title-major">
                         12. FAQ Reference
                       </h2>
-                      {" "}
                       <p>
                         Frequently asked questions organized into four categories.
                       </p>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Basic
                       </h3>
-                      {" "}
                       <div className="faq-list accordion" id="faqBasic">
-                        {" "}
                         <details className="faq-item">
                         <summary>
                         Advantages of Scout?
@@ -3121,15 +2369,11 @@ export default function Page() {
                         Upgrade your subscription at any time. Navigate to the Manage Account screen and enter the number of additional hardware monitoring points.
                         </p>
                         </details>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Dashboard
                       </h3>
-                      {" "}
                       <div className="faq-list">
-                        {" "}
                         <details className="faq-item">
                         <summary>
                         What does the red/green status on my dashboard mean?
@@ -3183,15 +2427,11 @@ export default function Page() {
                         Yes, the enterprise pack allows users to integrate their own monitoring data and include it in the RI² Score.
                         </p>
                         </details>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         Monitoring
                       </h3>
-                      {" "}
                       <div className="faq-list">
-                        {" "}
                         <details className="faq-item">
                         <summary>
                         Is Scout just synthetic monitoring of websites?
@@ -3299,15 +2539,11 @@ export default function Page() {
                         Currently users cannot write scripts directly. Scout generates scripts based on web elements.
                         </p>
                         </details>
-                        {" "}
                       </div>
-                      {" "}
                       <h3 className="doc-title-minor">
                         {"Applications & Account"}
                       </h3>
-                      {" "}
                       <div className="faq-list">
-                        {" "}
                         <details className="faq-item">
                         <summary>
                         {"My app isn't in the App Catalog. How do I add it?"}
@@ -3361,20 +2597,13 @@ export default function Page() {
                         Contact support@scoutitai.com directly.
                         </p>
                         </details>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="glossary">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="glossary">
                       <h2 className="doc-title-major">
                         Glossary
                       </h2>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -3539,20 +2768,13 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="page-index">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="page-index">
                       <h2 className="doc-title-major">
                         Appendix A: Complete Page Index
                       </h2>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table compact">
                         <thead>
                         <tr>
@@ -4224,20 +3446,13 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="release-notes">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="release-notes">
                       <h2 className="doc-title-major">
                         Release Notes History
                       </h2>
-                      {" "}
                       <div className="table-responsive">
-                        {" "}
                         <table className="doc-table">
                         <thead>
                         <tr>
@@ -4333,18 +3548,12 @@ export default function Page() {
                         </tr>
                         </tbody>
                         </table>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    {" "}
-                    <div className="doc-content-section" id="support">
-                      {" "}
+                    </DocsSection>
+                    <DocsSection id="support">
                       <h2 className="doc-title-major">
                         {"Support & Contact"}
                       </h2>
-                      {" "}
                       <p>
                         {"For additional support, access the portal at "}
                         <code>
@@ -4356,9 +3565,7 @@ export default function Page() {
                         </span>
                         .
                       </p>
-                      {" "}
                       <div className="row g-3 mb-4">
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -4369,7 +3576,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -4380,7 +3586,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -4391,7 +3596,6 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                         <div className="col-md-6">
                         <div className="feature-card h-100">
                         <p className="card-mini-title">
@@ -4402,126 +3606,67 @@ export default function Page() {
                         </p>
                         </div>
                         </div>
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
+                    </DocsSection>
                   </div>
                 </div>
-                {" "}
               </div>
-              {" "}
             </div>
-            {" "}
           </div>
-          {" "}
         </section>
-        {" "}
+        </DocsProvider>
       </div>
-      {" "}
-      {" "}
-      {" "}
       </main>
       <SiteFooter />
-      {" "}
-      {" "}
       <div className="sticky-contact-button">
-        {" "}
-        <button className="sticky-button" data-lx-onclick="openGCalPopup();return false;">
+        <BookDemoButton className="sticky-button">
           Book a Demo
-        </button>
-        {" "}
+        </BookDemoButton>
       </div>
-      {" "}
-      {" "}
-      <div id="gotoTop" className="show" style={{"display":"block"}}>
-        <i className="fa-solid fa-arrow-up"></i>
-      </div>
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      <noscript dangerouslySetInnerHTML={{ __html: "<iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-NVPV983V\"\n    height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe>" }} />
-      {" "}
-      {" "}
+      <BackToTop />
+      <GtmNoScript />
       <div className="modal fade" id="scrollableModal" tabIndex={-1} aria-labelledby="scrollableModalLabel" aria-hidden="true">
-        {" "}
         <div className="modal-dialog modal-dialog-centered modal-lg">
-          {" "}
           <div className="modal-content">
-            {" "}
             <div className="technology_form">
-              {" "}
               <button type="button" className="btn-close" style={{"float":"right"}} data-bs-dismiss="modal" aria-label="Close"></button>
-              {" "}
               <div className="form_header text-center">
-                {" "}
                 <img className="img-reponsive medarchLogo img-fluid mb-3" width="200" height="70" src="/Images/Scout.webp" alt="Scout" itemProp="logo" title="Scout" />
-                {" "}
                 <p className="form_heading mb-3" style={{"color":"#0C6983","fontWeight":"700"}}>
                   Start your 7-days free Scout trial today!
                 </p>
-                {" "}
                 <p className="trial-note">
                   <img src="/Images/Ad-marketing/check-circle.svg" alt="Check circle icon" aria-hidden="true" />
-                  {" No credit card required  "}
+                   No credit card required  
                   <img src="/Images/Ad-marketing/check-circle.svg" alt="Check circle icon" aria-hidden="true" />
-                  {"  Get up and running in under 5 minutes"}
+                    Get up and running in under 5 minutes
                 </p>
-                {" "}
                 <p className="form_para">
-                  {"Explore on your local environment or sample data "}
+                  Explore on your local environment or sample data
                 </p>
-                {" "}
               </div>
-              {" "}
-              {" "}
               <HubSpotForm region="na1" portalId="46858200" formId="cff9fb26-c5e0-4dc7-adb4-5802511c4d53" />
-              {" "}
               <div className="box-logos mt-3">
-                {" "}
                 <div className="row justify-content-center align-items-center">
-                  {" "}
                   <div className="col-3 col-lg-2 col-xl-2 text-center">
-                    {" "}
                     <img src="/Images/Ad-marketing/capterra-shortlist-2024.svg" className="img-fluid" alt="gdpr logo" />
-                    {" "}
                   </div>
-                  {" "}
                   <div className="col-3 col-lg-2 col-xl-2 text-center">
-                    {" "}
                     <img src="/Images/Ad-marketing/capterra2.svg" className="img-fluid" alt="Capterra award badge" />
-                    {" "}
                   </div>
-                  {" "}
                 </div>
-                {" "}
                 <div className="cta-tag mt-3">
-                  {" "}
                   <p className="copyright">
                     ©2025, All Rights Reserved by Scout
                   </p>
-                  {" "}
                 </div>
-                {" "}
               </div>
-              {" "}
             </div>
-            {" "}
           </div>
-          {" "}
         </div>
-        {" "}
       </div>
-      {" "}
       <RevealOnScroll auto />
-      <LegacyRuntime scripts={scripts} />
+      <SiteScripts scripts={SCRIPTS.standard} />
     </>
   );
 }

@@ -1,1 +1,0 @@
-var ajaxurl = 'https://www.scoutagentics.com/blog/wp-admin/admin-ajax.php';

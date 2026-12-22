@@ -22,10 +22,6 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "parse5": "^8.1.1",
-    "pixelmatch": "^8.0.0",
-    "playwright-core": "^1.66.1",
-    "pngjs": "^7.0.0",
-    "postcss": "^8.5.35",
     "typescript": "~6.0.3"
   }
 }

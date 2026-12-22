@@ -27,8 +27,7 @@ for (const f of all) {
     for (const [, a, b, c] of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|((?:\\.|[^'")\\])+))\s*\)/g)) check((a ?? b ?? c).replace(/\\(.)/g, '$1'), f);
   }
 }
-const known = JSON.parse(fs.readFileSync('../migration/crawl-report.json', 'utf8'));
-const brokenOnLive = (p) => known[p]?.status === 404 || known[encodeURI(p)]?.status === 404;
-const rows = [...missing].map(([p, from]) => ({ path: p, liveAlso404: brokenOnLive(p), pages: from.size, example: [...from][0] }));
-console.log(`missing references: ${rows.length} (already broken on live: ${rows.filter((r) => r.liveAlso404).length})`);
-for (const r of rows.sort((a, b) => a.liveAlso404 - b.liveAlso404 || b.pages - a.pages).slice(0, 40)) console.log(r.liveAlso404 ? 'live-404 ' : 'NEW      ', r.path, `x${r.pages}`, r.example);
+const rows = [...missing].map(([p, from]) => ({ path: p, pages: from.size, example: [...from][0] }));
+console.log(`missing references: ${rows.length}`);
+for (const r of rows.sort((a, b) => b.pages - a.pages).slice(0, 40)) console.log(r.path, `x${r.pages}`, r.example);
+if (rows.length) process.exitCode = 1;

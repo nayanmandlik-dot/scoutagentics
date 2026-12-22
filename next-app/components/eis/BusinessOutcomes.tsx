@@ -1,5 +1,6 @@
 import './business-outcomes.css';
 import PlayInView from './PlayInView';
+import { BookDemoLink } from '../ds/BookDemo';
 
 const OUTCOMES = [
   { figure: '85', unit: '%', title: 'Reduction in Alert Noise', text: 'Filter out redundant and cascading alerts automatically' },
@@ -22,9 +23,9 @@ export default function BusinessOutcomes() {
               <h2>Business Outcomes</h2>
               <p className="outc-lead">Measurable impact on your operations</p>
             </div>
-            <a href="#" data-lx-onclick="openGCalPopup();return false;" className="btn eis-outcomes-cta-button">
+            <BookDemoLink className="btn eis-outcomes-cta-button">
               Schedule a Demo <i className="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-            </a>
+            </BookDemoLink>
           </div>
           <div className="outc-row">
             <svg className="outc-wire" viewBox="0 0 1360 460" preserveAspectRatio="none" aria-hidden="true">
