@@ -9,6 +9,12 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import RecodeItHeroVisual from '../../../../components/recodeit/RecodeItHeroVisual';
+import '../../../../components/recodeit/recodeit-hero.css';
+import RecodeItCapabilities from '../../../../components/recodeit/RecodeItCapabilities';
+import '../../../../components/recodeit/recodeit-capabilities.css';
+import '../../../../components/recodeit/recodeit-approach.css';
+import RecodeItFaq from '../../../../components/recodeit/RecodeItFaq';
 
 export const metadata: Metadata = {
   title: 'RecodeIT — Legacy Application Modernization | Scout',
@@ -48,6 +54,7 @@ export default function Page() {
       <link rel="stylesheet" href="/site/css/case-study-footer.css" />
       <link rel="stylesheet" href="/site/css/media1.css" />
       <link rel="stylesheet" href="/site/css/modernizeit.css" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" />
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Scout\",\n  \"url\": \"https://www.scoutagentics.com/\",\n  \"logo\": \"https://www.scoutagentics.com/Images/Scout.webp\",\n  \"contactPoint\": {\n    \"@type\": \"ContactPoint\",\n    \"telephone\": \"770-614-8246 ext.1\",\n    \"contactType\": \"customer support\",\n    \"areaServed\": \"US\",\n    \"availableLanguage\": [\"English\"]\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/people/Scoutitai/61563679722770/\",\n    \"https://x.com/ScoutITAi_ANI\",\n    \"https://www.youtube.com/@ScoutAgentics\",\n    \"https://www.linkedin.com/company/99357118\"\n  ]\n}\n" }} />
       <link rel="stylesheet" href="/site/css/pages.css" />
@@ -56,240 +63,108 @@ export default function Page() {
       </div>
       <main className="pg pg-page" id="pg-recodeIT">
       <div className="mit-page-bg">
-        <section className="mit-hero" id="main-content">
-          <div className="container">
-            <div className="row align-items-center g-5">
-              <div className="col-lg-6 col-12 mit-hero-copy">
-                <div className="mit-hero-badge">
-                  <span className="mit-badge-dot" aria-hidden="true"></span>
-                  <h1 className="mit-badge-text">
-                    RecodeIT
-                  </h1>
-                </div>
-                <h2 className="mit-hero-headline">
-                  {"Understand your mainframe applications "}
-                  <span className="mit-hero-accent">
-                    {" Modernize with confidence."}
-                  </span>
-                </h2>
-                <p className="mit-hero-description">
-                  RecodeIT helps your team analyze legacy COBOL applications, uncover improvement opportunities, and plan your next steps—from upgrades and refactoring on the mainframe to language conversion.
-                </p>
-                <ul className="mit-hero-points">
-                  <li className="mit-hero-point">
-                    <span className="mit-point-icon" aria-hidden="true">
-                      {" "}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M20 6L9 17l-5-5"></path>
-                      </svg>
-                      {" "}
-                    </span>
-                    {" "}
-                    <span>
-                      Full legacy visibility
-                    </span>
-                  </li>
-                  <li className="mit-hero-point">
-                    <span className="mit-point-icon" aria-hidden="true">
-                      {" "}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M20 6L9 17l-5-5"></path>
-                      </svg>
-                      {" "}
-                    </span>
-                    {" "}
-                    <span>
-                      {"Automated docs & mapping"}
-                    </span>
-                  </li>
-                  <li className="mit-hero-point">
-                    <span className="mit-point-icon" aria-hidden="true">
-                      {" "}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M20 6L9 17l-5-5"></path>
-                      </svg>
-                      {" "}
-                    </span>
-                    {" "}
-                    <span>
-                      Humans in the loop
-                    </span>
-                  </li>
-                </ul>
-                <div className="mit-hero-buttons">
-                  <BookDemoButton type="button" className="btn mit-btn-primary" title="Book a 30-min Call">
-                    {"Schedule a Demo "}
-                    <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                  </BookDemoButton>
-                  {" "}
-                  <button type="button" className="btn mit-btn-secondary" title="See How It Works" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                    See How It Works
-                  </button>
-                </div>
+        <section className="rch" id="main-content">
+          <div className="rch-grid" aria-hidden="true"></div>
+          <div className="rch-main">
+            <div className="rch-copy">
+              <div className="rch-badge">
+                <span className="rch-dot" aria-hidden="true"></span>
+                <h1>RecodeIT</h1>
+                <span className="rch-sep" aria-hidden="true"></span>
+                <small>Mainframe modernization</small>
               </div>
-              <div className="col-lg-6 col-12 mit-hero-visual">
-                <div className="mit-hero-image-wrap">
-                  <img src="/Images/recodeit-hero.webp" width="1672" height="941" alt="RecodeIT analysing COBOL source files and generating plain-language documentation" className="mit-hero-image" fetchPriority="high" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="mit-flow">
-          <div className="container">
-            <div className="mit-flow-header">
-              <span className="mit-flow-eyebrow">
-                Capabilities
-              </span>
-              <h2 className="mit-flow-heading">
-                {"Deeper insight. "}
-                <span className="mit-flow-accent">
-                  More ways to move forward.
-                </span>
+              <h2 className="rch-title">
+                {"Understand your mainframe applications "}
+                <em>Modernize with confidence.</em>
               </h2>
-            </div>
-            <div className="row g-3 align-items-stretch mit-flow-steps">
-              <div className="col-lg-4 col-md-6 col-12">
-                <div className="mit-flow-card">
-                  <span className="mit-flow-num">
-                    01
-                  </span>
-                  <h3 className="mit-flow-title">
-                    Understand Your Applications
-                  </h3>
-                  <p className="mit-flow-text">
-                    Explore code, application structures, and database interactions to build deeper knowledge of your legacy software.
-                  </p>
-                </div>
-              </div>
-              <div className="col-lg-4 col-md-6 col-12">
-                <div className="mit-flow-card">
-                  <span className="mit-flow-num">
-                    02
-                  </span>
-                  <h3 className="mit-flow-title">
-                    {"Upgrade & Modernize"}
-                  </h3>
-                  <p className="mit-flow-text">
-                    Upgrade and refactor existing COBOL code or modernize to Java, C++, and more—choosing the path that fits your business.
-                  </p>
-                </div>
-              </div>
-              <div className="col-lg-4 col-md-6 col-12">
-                <div className="mit-flow-card">
-                  <span className="mit-flow-num">
-                    03
-                  </span>
-                  <h3 className="mit-flow-title">
-                    Improve Performance
-                  </h3>
-                  <p className="mit-flow-text">
-                    Analyze job logs, CPU usage, and database calls. Use reports and machine learning to identify trends, recurring issues, and performance improvement opportunities.
-                  </p>
-                </div>
-              </div>
-              <div className="col-lg-4 col-md-6 col-12">
-                <div className="mit-flow-card">
-                  <span className="mit-flow-num">
-                    04
-                  </span>
-                  <h3 className="mit-flow-title">
-                    Support Your Developers
-                  </h3>
-                  <p className="mit-flow-text">
-                    Analyze and build COBOL applications in an integrated code workbench with inline debugging, code explanations, and AI-assisted recommendations.
-                  </p>
-                </div>
-              </div>
-              <div className="col-lg-4 col-md-6 col-12">
-                <div className="mit-flow-card">
-                  <span className="mit-flow-num">
-                    05
-                  </span>
-                  <h3 className="mit-flow-title">
-                    {"Connect & Explore Your Data"}
-                  </h3>
-                  <p className="mit-flow-text">
-                    Build ETL pipelines for mainframe databases and data lakes. Query data and create subsets for analysis and processing.
-                  </p>
-                </div>
+              <p className="rch-lead">
+                RecodeIT helps your team analyze legacy COBOL applications, uncover improvement opportunities, and plan your next steps—from upgrades and refactoring on the mainframe to language conversion.
+              </p>
+              <ul className="rch-pts">
+                <li>
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
+                  Full legacy visibility
+                </li>
+                <li>
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
+                  Automated docs &amp; mapping
+                </li>
+                <li>
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
+                  Humans in the loop
+                </li>
+              </ul>
+              <div className="rch-btns">
+                <BookDemoButton type="button" className="rch-btn rch-btn-primary" title="Book a 30-min Call">
+                  Schedule a Demo
+                  <svg className="rch-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </BookDemoButton>
+                <button type="button" className="rch-btn rch-btn-quiet" title="See How It Works" data-bs-toggle="modal" data-bs-target="#scrollableModal">
+                  <span className="rch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z" /></svg></span>
+                  See How It Works
+                </button>
               </div>
             </div>
+            <RecodeItHeroVisual />
           </div>
         </section>
-        <section className="mit-approach">
-          <div className="container">
-            <div className="mit-approach-panel">
-              <div className="row align-items-center g-4 g-lg-5">
-                <div className="col-lg-6">
-                  <span className="mit-approach-eyebrow">
-                    Our Approach
-                  </span>
-                  <h2 className="mit-approach-heading">
-                    Deterministic analysis.
-                    <br />
-                    <span className="mit-approach-accent">
-                      AI assistance with human oversight.
-                    </span>
-                  </h2>
-                  <p className="mit-approach-text">
-                    Analysis is grounded in code, logs, and measurable data, with AI supporting explanations and recommendations.
-                  </p>
-                  <p className="mit-approach-text">
-                    File masking removes sensitive company information before AI processing, and custom small language models provide targeted help.
-                  </p>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mit-approach-list">
-                    <div className="mit-approach-item">
-                      <span className="mit-approach-icon mit-approach-icon--cyan">
-                        <i className="far fa-file-lines"></i>
-                      </span>
-                      <div>
-                        <h3 className="mit-approach-item-title">
-                        Code, logs, and measurable data
-                        </h3>
-                        <p className="mit-approach-item-text">
-                        Deterministic analysis
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mit-approach-item">
-                      <span className="mit-approach-icon mit-approach-icon--indigo">
-                        <i className="far fa-eye-slash"></i>
-                      </span>
-                      <div>
-                        <h3 className="mit-approach-item-title">
-                        File masking
-                        </h3>
-                        <p className="mit-approach-item-text">
-                        Sensitive company information removed first
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mit-approach-item">
-                      <span className="mit-approach-icon mit-approach-icon--amber">
-                        <i className="fas fa-wand-magic-sparkles"></i>
-                      </span>
-                      <div>
-                        <h3 className="mit-approach-item-title">
-                        Custom small language models
-                        </h3>
-                        <p className="mit-approach-item-text">
-                        Targeted explanations and recommendations
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mit-approach-note">
-                      <i className="fas fa-shield-halved" aria-hidden="true"></i>
-                      {" "}
-                      <span>
-                        Raw company data is never sent to AI.
-                      </span>
-                    </div>
-                  </div>
-                </div>
+        <RecodeItCapabilities />
+        <section className="rap">
+          <div className="rap-wrap">
+            <div className="rap-copy">
+              <span className="rap-badge">
+                <i className="fas fa-compass" aria-hidden="true"></i>
+                Our Approach
+              </span>
+              <h2 className="rap-h2">
+                Deterministic analysis.
+                <br />
+                <em>AI assistance with human oversight.</em>
+              </h2>
+              <p className="rap-text">
+                Analysis is grounded in code, logs, and measurable data, with AI supporting explanations and recommendations.
+              </p>
+              <p className="rap-text">
+                File masking removes sensitive company information before AI processing, and custom small language models provide targeted help.
+              </p>
+            </div>
+            <div className="rap-box">
+              <div className="rap-head">
+                <span className="rap-shield" aria-hidden="true">
+                  <i className="fas fa-shield-halved"></i>
+                </span>
+                <span className="rap-note">Raw company data is never sent to AI.</span>
+                <span className="rap-live" aria-hidden="true"><i></i></span>
               </div>
+              <ul className="rap-list">
+                <li className="rap-item" style={{ '--i': 0 } as React.CSSProperties}>
+                  <span className="rap-icon" aria-hidden="true" style={{ '--i': 0 } as React.CSSProperties}>
+                    <i className="far fa-file-lines"></i>
+                  </span>
+                  <div>
+                    <h3 className="rap-item-name">Code, logs, and measurable data</h3>
+                    <p className="rap-item-desc">Deterministic analysis</p>
+                  </div>
+                </li>
+                <li className="rap-item" style={{ '--i': 1 } as React.CSSProperties}>
+                  <span className="rap-icon" aria-hidden="true" style={{ '--i': 1 } as React.CSSProperties}>
+                    <i className="far fa-eye-slash"></i>
+                  </span>
+                  <div>
+                    <h3 className="rap-item-name">File masking</h3>
+                    <p className="rap-item-desc">Sensitive company information removed first</p>
+                  </div>
+                </li>
+                <li className="rap-item" style={{ '--i': 2 } as React.CSSProperties}>
+                  <span className="rap-icon" aria-hidden="true" style={{ '--i': 2 } as React.CSSProperties}>
+                    <i className="fas fa-wand-magic-sparkles"></i>
+                  </span>
+                  <div>
+                    <h3 className="rap-item-name">Custom small language models</h3>
+                    <p className="rap-item-desc">Targeted explanations and recommendations</p>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -468,109 +343,7 @@ export default function Page() {
             </div>
           </div>
         </section>
-        <section className="mit-faq">
-          <div className="container">
-            <div className="mit-faq-header">
-              <div className="mit-faq-tag">
-                <i className="fas fa-question-circle" aria-hidden="true"></i>
-                {" "}
-                <span>
-                  Frequently Asked Questions
-                </span>
-              </div>
-              <h2 className="mit-faq-heading">
-                Everything You Need to Know
-              </h2>
-              <p className="mit-faq-description">
-                Get answers to common questions about RecodeIT, our legacy analysis approach, and how we protect your data.
-              </p>
-            </div>
-            <div className="mit-faq-accordion">
-              <div className="accordion" id="mitFaqAccordion">
-                <div className="accordion-item mit-faq-item">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button mit-faq-question" type="button" data-bs-toggle="collapse" data-bs-target="#mitFaqCollapseOne" aria-expanded="true" aria-controls="mitFaqCollapseOne">
-                      <span>
-                        What is RecodeIT?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="mitFaqCollapseOne" className="accordion-collapse collapse show" data-bs-parent="#mitFaqAccordion">
-                    <div className="accordion-body mit-faq-answer">
-                      <p>
-                        RecodeIT helps teams analyze legacy COBOL applications, understand dependencies, identify performance issues, and plan improvements.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item mit-faq-item">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button mit-faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mitFaqCollapseTwo" aria-expanded="false" aria-controls="mitFaqCollapseTwo">
-                      <span>
-                        How does RecodeIT help teams understand legacy code?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="mitFaqCollapseTwo" className="accordion-collapse collapse" data-bs-parent="#mitFaqAccordion">
-                    <div className="accordion-body mit-faq-answer">
-                      <p>
-                        RecodeIT provides code analysis, dependency mapping, application insights, and AI-assisted explanations to help developers understand existing applications.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item mit-faq-item">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button mit-faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mitFaqCollapseThree" aria-expanded="false" aria-controls="mitFaqCollapseThree">
-                      <span>
-                        Can RecodeIT help improve mainframe application performance?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="mitFaqCollapseThree" className="accordion-collapse collapse" data-bs-parent="#mitFaqAccordion">
-                    <div className="accordion-body mit-faq-answer">
-                      <p>
-                        Yes. RecodeIT helps analyze job logs, CPU usage, and database calls to identify recurring issues and performance improvement opportunities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item mit-faq-item">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button mit-faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mitFaqCollapseFour" aria-expanded="false" aria-controls="mitFaqCollapseFour">
-                      <span>
-                        Does RecodeIT support COBOL code refactoring and conversion?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="mitFaqCollapseFour" className="accordion-collapse collapse" data-bs-parent="#mitFaqAccordion">
-                    <div className="accordion-body mit-faq-answer">
-                      <p>
-                        RecodeIT helps teams analyze existing COBOL applications and plan upgrades, refactoring, and language conversion according to their business needs.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item mit-faq-item">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button mit-faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mitFaqCollapseFive" aria-expanded="false" aria-controls="mitFaqCollapseFive">
-                      <span>
-                        How does RecodeIT protect sensitive company data?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="mitFaqCollapseFive" className="accordion-collapse collapse" data-bs-parent="#mitFaqAccordion">
-                    <div className="accordion-body mit-faq-answer">
-                      <p>
-                        RecodeIT uses file masking to remove sensitive information before AI processing. Its approach is designed to prevent raw company data from being sent to AI.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <RecodeItFaq />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n    {\n      \"@context\": \"https://schema.org\",\n      \"@type\": \"FAQPage\",\n      \"mainEntity\": [\n        {\n          \"@type\": \"Question\",\n          \"name\": \"What is RecodeIT?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT helps teams analyze legacy COBOL applications, understand dependencies, identify performance issues, and plan improvements.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How does RecodeIT help teams understand legacy code?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT provides code analysis, dependency mapping, application insights, and AI-assisted explanations to help developers understand existing applications.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Can RecodeIT help improve mainframe application performance?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Yes. RecodeIT helps analyze job logs, CPU usage, and database calls to identify recurring issues and performance improvement opportunities.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Does RecodeIT support COBOL code refactoring and conversion?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT helps teams analyze existing COBOL applications and plan upgrades, refactoring, and language conversion according to their business needs.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How does RecodeIT protect sensitive company data?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT uses file masking to remove sensitive information before AI processing. Its approach is designed to prevent raw company data from being sent to AI.\"\n          }\n        }\n      ]\n    }\n    " }} />
       </div>
       </main>

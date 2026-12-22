@@ -1,0 +1,162 @@
+/* ==========================================================================
+   RecodeIT · Capabilities (approved wireframe: recodeit-capabilities-dark.html · V3)
+   Steps on the left, heading + illustration on the right. Scoped to .rcp.
+   The section background comes from the page (scout.css alternating sweep).
+   Only the illustration and icons animate; text stays still.
+   ========================================================================== */
+.rcp {
+	--rcp-ink: #f3fafc;
+	--rcp-body: #c6d5de;
+	--rcp-teal: #38d5f5;
+	--rcp-tint: rgba(56, 213, 245, 0.14);
+	--rcp-edge: rgba(255, 255, 255, 0.14);
+	--rcp-surface: linear-gradient(150deg, rgba(148, 163, 184, 0.16), rgba(148, 163, 184, 0.06));
+	--rcp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+	padding: 64px 0 72px;
+	color: var(--rcp-body);
+}
+.rcp *,
+.rcp *::before,
+.rcp *::after { box-sizing: border-box; }
+.rcp-wrap { position: relative; width: min(1440px, 100% - 80px); margin-inline: auto; }
+.rcp-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: 64px;
+	align-items: center;
+}
+.rcp-side { order: 2; }
+
+/* heading */
+.pg .rcp .rcp-kicker { font: 600 16px/1.4 var(--sc-text, Manrope), Arial, sans-serif; letter-spacing: 0; color: var(--rcp-teal); margin: 0 0 12px; }
+.pg .rcp h2.rcp-h2 {
+	font-weight: 600 !important;
+	font-size: clamp(27px, 2.9vw, 40px) !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.025em !important;
+	color: var(--rcp-ink);
+	margin: 0 0 36px;
+}
+.pg .rcp h2.rcp-h2 em { font-style: normal; color: var(--rcp-teal); }
+
+/* illustration */
+.rcp-art {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10.5;
+	max-height: 300px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	background: radial-gradient(120% 90% at 50% 40%, rgba(14, 82, 99, 0.55), transparent 70%), linear-gradient(160deg, #0a2d39, #071f2a);
+	overflow: hidden;
+}
+.rcp-defs-holder { position: absolute; width: 0; height: 0; overflow: hidden; }
+.rcp-art-in { position: absolute; inset: 0; }
+.rcp-art-in > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+.rcp-art-in > svg.on,
+.rcp-art-in:not(:has(> svg.on)) > svg:first-child { opacity: 1; }
+
+/* steps */
+.pg .rcp ul.rcp-rows { display: grid; list-style: none; margin: 0; padding: 0; }
+.rcp-row {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	gap: 16px;
+	align-items: start;
+	padding: 14px 16px;
+	border-radius: 16px;
+	border: 1px solid transparent;
+	cursor: default;
+	transition: background-color 0.25s, border-color 0.25s;
+}
+.rcp-row.on {
+	background: var(--rcp-surface);
+	border-color: var(--rcp-edge);
+	box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.55);
+}
+.pg .rcp .rcp-row:focus-visible { outline: 3px solid #1a8fb0; outline-offset: 2px; }
+.rcp-ic {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	display: grid;
+	place-items: center;
+	background: var(--rcp-tint);
+	color: var(--rcp-teal);
+	transition: background-color 0.25s, color 0.25s;
+}
+.rcp-ic svg { width: 24px; height: 24px; overflow: visible; }
+.rcp-row.on .rcp-ic { background: var(--rcp-teal); color: #04202b; }
+.pg .rcp h3.rcp-h3 {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 18px;
+	font-weight: 700 !important;
+	line-height: 1.3;
+	letter-spacing: -0.01em !important;
+	color: var(--rcp-ink);
+	margin: 0 0 4px;
+}
+.rcp-n { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--rcp-teal); }
+.pg .rcp p.rcp-d { font-size: 15px; line-height: 1.6; color: var(--rcp-body); margin: 0; }
+
+/* illustration motion */
+.rcp .vis .flow { stroke-dasharray: 14 86; animation: rcp-flow 2.6s linear infinite; }
+.rcp .vis .flow.d1 { animation-delay: -0.65s; }
+.rcp .vis .flow.d2 { animation-delay: -1.3s; }
+.rcp .vis .flow.d3 { animation-delay: -1.95s; }
+@keyframes rcp-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.rcp .vis .type { transform-box: fill-box; transform-origin: left center; animation: rcp-type 3.2s ease-in-out infinite; }
+@keyframes rcp-type { 0% { transform: scaleX(0.15); } 45%, 100% { transform: scaleX(1); } }
+.rcp .vis .spin { transform-box: fill-box; transform-origin: center; animation: rcp-spin 7s linear infinite; }
+.rcp .vis .spin.rev { animation-direction: reverse; animation-duration: 11s; }
+@keyframes rcp-spin { to { transform: rotate(360deg); } }
+.rcp .vis .draw { stroke-dasharray: 100; animation: rcp-draw 5s ease-in-out infinite; }
+@keyframes rcp-draw { 0% { stroke-dashoffset: 100; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.rcp .vis .grow { transform-box: fill-box; transform-origin: 50% 100%; animation: rcp-grow 3s ease-in-out infinite; }
+@keyframes rcp-grow { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }
+.rcp .vis .ping { transform-box: fill-box; transform-origin: center; animation: rcp-ping 2.2s var(--rcp-ease) infinite; }
+@keyframes rcp-ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3); opacity: 0; } }
+.rcp .vis .breathe { animation: rcp-breathe 2.8s ease-in-out infinite; }
+@keyframes rcp-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.rcp .vis .caret { animation: rcp-blink 1.1s steps(1) infinite; }
+@keyframes rcp-blink { 50% { opacity: 0; } }
+.rcp .vis .twinkle { transform-box: fill-box; transform-origin: center; animation: rcp-twinkle 2.6s ease-in-out infinite; }
+@keyframes rcp-twinkle { 0%, 100% { transform: scale(0.7) rotate(0); } 50% { transform: scale(1.1) rotate(45deg); } }
+.rcp .vis .wave { animation: rcp-wave 3s linear infinite; }
+@keyframes rcp-wave { to { transform: translateX(-24px); } }
+.rcp .vis .bob { animation: rcp-bob 4s ease-in-out infinite; }
+@keyframes rcp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.rcp .vis .sweep { animation: rcp-sweep 3.6s ease-in-out infinite; }
+@keyframes rcp-sweep { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 2px); } }
+.rcp .vis .gauge { stroke-dasharray: 100; animation: rcp-gauge 4.5s ease-in-out infinite; }
+@keyframes rcp-gauge { 0%, 100% { stroke-dashoffset: 72; } 50% { stroke-dashoffset: 24; } }
+.rcp .vis .scanv { animation: rcp-scanv 4.5s ease-in-out infinite; }
+@keyframes rcp-scanv { 0% { transform: translateY(0); } 100% { transform: translateY(134px); } }
+.rcp .vis .logscroll { animation: rcp-logs 10s linear infinite; }
+@keyframes rcp-logs { to { transform: translateY(-180px); } }
+
+/* responsive */
+@media (max-width: 1199px) {
+	.rcp-wrap { width: calc(100% - 48px); }
+	.rcp-split { gap: 40px; }
+}
+@media (max-width: 991px) {
+	.rcp { padding: 56px 0 64px; }
+	.rcp-split { grid-template-columns: 1fr; gap: 20px; }
+	.rcp-side { order: 0; }
+	.pg .rcp h2.rcp-h2 { margin-bottom: 28px; }
+	.rcp-art { max-height: none; max-width: 520px; }
+}
+@media (max-width: 599px) {
+	.rcp-wrap { width: calc(100% - 32px); }
+	.rcp-row { padding: 12px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.rcp .vis *,
+	.rcp-art-in > svg { animation: none !important; transition: none !important; }
+}
