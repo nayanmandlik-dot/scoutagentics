@@ -1,0 +1,10 @@
+.claude/
+.rune/
+.impeccable/
+node_modules/
+.next/
+next-app/out/
+migration/backups/
+migration/live-snapshot/
+migration/screenshots/
+*.tsbuildinfo
