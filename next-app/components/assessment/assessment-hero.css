@@ -1,0 +1,55 @@
+/* Assessment page opening. The section backgrounds come from scout.css (--sc-sweep) and are not set here. */
+.as-wrap { max-width: calc(var(--sc-width) + 2 * var(--sc-gutter)); margin: 0 auto; padding-inline: var(--sc-gutter); }
+.pg .as-hero { padding: 132px 0 72px; }
+.as-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; }
+.as-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.pg .as-hero :is(p, ul, h1, h2) { margin: 0; padding: 0; }
+.pg .as-hero .as-pill { padding: 8px 18px; border: 1px solid rgba(56, 213, 245, 0.35); border-radius: 50px; background: rgba(56, 213, 245, 0.1); color: #8be9fb; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.pg .as-hero h1 { color: #fff; text-align: left; text-wrap: balance; }
+.pg .as-hero h1 span { color: #38d5f5; }
+.pg .as-hero .as-lead { max-width: 34ch; color: #dce8ee; font-size: 20px; line-height: 1.5; }
+.as-points { display: grid; gap: 12px; list-style: none; }
+.as-points li { display: flex; align-items: center; gap: 16px; color: #dce8ee; font-size: 17px; line-height: 1.45; }
+.as-points i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(139, 233, 251, 0.45); border-radius: 50%; background: linear-gradient(145deg, rgba(56, 213, 245, 0.42), rgba(12, 105, 131, 0.55)); color: #fff; }
+.as-points svg { width: 24px; height: 24px; }
+.pg .as-hero .as-offer { max-width: 56ch; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #c3d6df; font-size: 16px; line-height: 1.6; }
+.as-offer strong { color: #fff; }
+
+.as-form { display: flex; flex-direction: column; justify-content: center; padding: 34px 36px 26px; border: 1px solid rgba(139, 233, 251, 0.38); border-radius: 24px; background: linear-gradient(145deg, rgba(148, 163, 184, 0.16), rgba(148, 163, 184, 0.05)); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); }
+.pg .as-hero .as-form h2 { color: #fff; font-size: 27px !important; line-height: 1.3 !important; }
+.pg .as-hero .as-form > p { margin: 6px 0 22px; color: #c3d6df; font-size: 16px; }
+.as-form-slot { min-height: 348px; } /* the form's height, so nothing jumps when HubSpot loads */
+.as-form-slot iframe { display: block; }
+
+.pg .as-logos { padding: 40px 0 0; }
+.pg .as-logos ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-block: 0; list-style: none; }
+.as-logos li { display: grid; place-items: center; height: 116px; padding: 12px; overflow: hidden; border-radius: 16px; background: #fff; }
+.pg .as-logos img { display: block; width: 100%; height: 92px; margin: 0; object-fit: contain; filter: brightness(1.03); }
+.pg .as-logos li:first-child img { height: 72%; } /* the widest logo, evened out with the rest */
+
+/* The two cards below: same height, side by side */
+.pg .assessment-content .row { --bs-gutter-y: 24px; align-items: stretch; }
+.pg .assessment-content :is(.assessment-info-card, .why-assess-card) { height: 100%; margin-top: 0; }
+.pg .assessment-content .assessment-info-card { display: flex; flex-direction: column; justify-content: center; padding: 40px; }
+.pg .assessment-content .assessment-info-card p { font-size: 17px; line-height: 1.75; }
+
+@media (max-width: 1199px) { .as-grid { gap: 40px; } }
+@media (max-width: 991px) {
+	.pg .as-hero { padding: 116px 0 56px; }
+	.as-grid { grid-template-columns: minmax(0, 1fr); }
+	.pg .as-hero .as-lead { max-width: none; }
+	.as-logos li { height: 92px; }
+	.pg .as-logos ul { gap: 14px; }
+	.pg .as-logos img { height: 70px; }
+}
+@media (max-width: 599px) {
+	.as-form { padding: 26px 18px 18px; border-radius: 20px; }
+	.pg .as-hero .as-lead { font-size: 18px; }
+	.pg .as-hero .as-pill { font-size: 14px; }
+	.pg .as-logos { padding: 28px 0 0; }
+	.pg .as-logos ul { gap: 8px; }
+	.as-logos li { height: 56px; padding: 4px; border-radius: 10px; }
+	.pg .as-logos img { height: 48px; }
+	.pg .assessment-content .assessment-info-card { padding: 26px 20px; }
+	.pg .assessment-content .assessment-info-card p { font-size: 16px; }
+}

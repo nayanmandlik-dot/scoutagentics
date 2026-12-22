@@ -1,0 +1,61 @@
+/*
+ * "Built on AI, Designed for Scale": the logo in the middle, joined by lines to six reasons. Only the lines and
+ * the rings around the logo move, and only while on screen (data-play). Pointing at a reason lights its line.
+ */
+.bo.bo { overflow: clip; padding: 0; }
+.bo-play { padding: 88px 0 96px; }
+.bo.bo :is(h2, h3, p) { margin: 0; padding: 0; font-family: var(--sc-text); }
+.bo-head { margin-bottom: 60px; text-align: center; }
+.bo.bo .bo-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; padding: 9px 17px; border: 1px solid rgba(139, 233, 251, 0.28); border-radius: 99px; background: rgba(56, 213, 245, 0.1); color: #8be9fb; font-size: 14px; font-weight: 500; line-height: 1.64; }
+.bo.bo h2 { color: #fff !important; font-size: clamp(30px, 3.1vw, 44px) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: -0.03em !important; text-wrap: balance; }
+.bo.bo .bo-lead { margin-top: 16px; color: #c8d7df; font-size: 18px; line-height: 1.6; }
+
+.bo-map { display: grid; grid-template-columns: minmax(0, 1fr) 380px minmax(0, 1fr); grid-template-rows: repeat(3, 1fr); row-gap: 20px; }
+.bo-reason { grid-column: 1; display: flex; gap: 18px; padding: 28px; border-radius: 26px; background: rgba(19, 66, 84, 0.72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); transition: background-color 0.35s; }
+.bo-reason:is(.bo-reason-1, .bo-reason-3, .bo-reason-5) { grid-column: 3; }
+.bo-reason:is(.bo-reason-0, .bo-reason-1) { grid-row: 1; }
+.bo-reason:is(.bo-reason-2, .bo-reason-3) { grid-row: 2; }
+.bo-reason:is(.bo-reason-4, .bo-reason-5) { grid-row: 3; }
+.bo-reason:hover { background: #176079; }
+.bo-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(150deg, #23a0bf, #0c6983); color: #fff; font-size: 20px; transition: box-shadow 0.3s; }
+.bo-reason:hover .bo-icon { box-shadow: 0 0 0 7px rgba(56, 213, 245, 0.17); }
+.bo.bo h3 { color: #fff; font-size: 21px; font-weight: 600 !important; line-height: 1.28; letter-spacing: -0.02em; }
+.bo.bo .bo-reason p { margin-top: 10px; color: #c8d7df; font-size: 16px; line-height: 1.64; text-wrap: pretty; }
+
+.bo-core { position: relative; grid-column: 2; grid-row: 1 / 4; }
+.bo-core > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bo-line { stroke: rgba(139, 233, 251, 0.28); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.bo-run { stroke: #8be9fb; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 12 200; stroke-dashoffset: 12; }
+.bo-map:has(.bo-reason-0:hover) .bo-run-0, .bo-map:has(.bo-reason-1:hover) .bo-run-1, .bo-map:has(.bo-reason-2:hover) .bo-run-2,
+.bo-map:has(.bo-reason-3:hover) .bo-run-3, .bo-map:has(.bo-reason-4:hover) .bo-run-4, .bo-map:has(.bo-reason-5:hover) .bo-run-5 { animation: none !important; stroke-dasharray: none; stroke-dashoffset: 0; }
+.bo-orb { position: absolute; top: 50%; left: 50%; width: 204px; height: 204px; margin: -102px 0 0 -102px; }
+.bo-orb i { position: absolute; inset: -26px; border-radius: 50%; background: rgba(56, 213, 245, 0.1); }
+.bo-orb i + i { inset: -58px; background: rgba(56, 213, 245, 0.06); }
+.bo-orb span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2bb7d8, #0c6983 55%, #08394a); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.4), 0 30px 50px -20px #000; }
+.bo.bo .bo-orb img { width: 128px; height: auto; max-width: none; margin: 0; border-radius: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.bo-play:not([data-play]) * { animation-play-state: paused !important; }
+	.bo-run { animation: bo-run 4s linear infinite; }
+	.bo-orb i { animation: bo-ring 4s ease-in-out infinite; }
+	.bo-orb i + i { animation-delay: 0.6s; }
+}
+@keyframes bo-run { to { stroke-dashoffset: -100; } }
+@keyframes bo-ring { 50% { transform: scale(1.1); } }
+
+/* Smaller screens: the logo on top, the reasons in two columns, then one */
+@media (max-width: 1180px) {
+	.bo-play { padding: 72px 0; }
+	.bo-map { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 18px; }
+	.bo-core { grid-column: 1 / -1; grid-row: auto; height: 340px; }
+	.bo-core > svg { display: none; }
+	.bo-map .bo-reason.bo-reason { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 680px) {
+	.bo-play { padding: 56px 0; }
+	.bo-head { margin-bottom: 36px; }
+	.bo-map { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+	.bo-core { height: 300px; }
+	.bo-orb { scale: 0.86; }
+	.bo-reason { gap: 16px; padding: 24px 20px; }
+}

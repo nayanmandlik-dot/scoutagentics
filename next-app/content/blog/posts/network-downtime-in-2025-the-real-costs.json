@@ -1,0 +1,264 @@
+{
+ "slug": "network-downtime-in-2025-the-real-costs",
+ "id": 1250,
+ "title": "Network Downtime in 2025: The Real Costs",
+ "date": "2025-10-30T09:24:56",
+ "dateText": "October 30, 2025",
+ "modified": "2026-05-20T13:54:09",
+ "author": "tonydavis",
+ "categories": [
+  "network-observability"
+ ],
+ "tags": [],
+ "primaryCategory": "network-observability",
+ "views": "1,520",
+ "viewsClass": "meta-views meta-item warm",
+ "readingTime": "4 minutes read",
+ "bodyClass": "wp-singular post-template-default single single-post postid-1250 single-format-standard wp-theme-jannah wrapper-has-shadow block-head-9 magazine2 is-thumb-overlay-disabled is-desktop is-header-layout-1 sidebar-right has-sidebar post-layout-1 narrow-title-narrow-media is-standard-format has-mobile-share",
+ "seo": {
+  "title": "Network Downtime in 2025: The Real Costs",
+  "meta": [
+   {
+    "name": "description",
+    "content": "See the real cost of network downtime in 2025 and how ScoutITAi’s AI observability cuts MTTR, predicts outages, and protects revenue in hybrid clouds."
+   },
+   {
+    "name": "robots",
+    "content": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+   },
+   {
+    "property": "og:locale",
+    "content": "en_US"
+   },
+   {
+    "property": "og:type",
+    "content": "article"
+   },
+   {
+    "property": "og:title",
+    "content": "Network Downtime in 2025: The Real Costs"
+   },
+   {
+    "property": "og:description",
+    "content": "See the real cost of network downtime in 2025 and how ScoutITAi’s AI observability cuts MTTR, predicts outages, and protects revenue in hybrid clouds."
+   },
+   {
+    "property": "og:url",
+    "content": "https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/"
+   },
+   {
+    "property": "og:site_name",
+    "content": "Scout"
+   },
+   {
+    "property": "article:section",
+    "content": "Network Observability"
+   },
+   {
+    "property": "og:updated_time",
+    "content": "2026-05-20T13:54:09+00:00"
+   },
+   {
+    "property": "og:image",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-1024x538.jpg"
+   },
+   {
+    "property": "og:image:secure_url",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-1024x538.jpg"
+   },
+   {
+    "property": "og:image:width",
+    "content": "1024"
+   },
+   {
+    "property": "og:image:height",
+    "content": "538"
+   },
+   {
+    "property": "og:image:alt",
+    "content": "Network downtime vs AI observability: outage with falling arrow, AI with rising chart"
+   },
+   {
+    "property": "og:image:type",
+    "content": "image/jpeg"
+   },
+   {
+    "property": "article:published_time",
+    "content": "2025-10-30T09:24:56+00:00"
+   },
+   {
+    "property": "article:modified_time",
+    "content": "2026-05-20T13:54:09+00:00"
+   },
+   {
+    "name": "twitter:card",
+    "content": "summary_large_image"
+   },
+   {
+    "name": "twitter:title",
+    "content": "Network Downtime in 2025: The Real Costs"
+   },
+   {
+    "name": "twitter:description",
+    "content": "See the real cost of network downtime in 2025 and how ScoutITAi’s AI observability cuts MTTR, predicts outages, and protects revenue in hybrid clouds."
+   },
+   {
+    "name": "twitter:image",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-1024x538.jpg"
+   },
+   {
+    "name": "twitter:label1",
+    "content": "Written by"
+   },
+   {
+    "name": "twitter:data1",
+    "content": "Tony Davis"
+   },
+   {
+    "name": "twitter:label2",
+    "content": "Time to read"
+   },
+   {
+    "name": "twitter:data2",
+    "content": "5 minutes"
+   },
+   {
+    "http-equiv": "X-UA-Compatible",
+    "content": "IE=edge"
+   },
+   {
+    "name": "robots",
+    "content": "index , follow"
+   },
+   {
+    "name": "google-site-verification",
+    "content": "SphsvvvzO5IuzbmT2igPLwVRIfG4zPQZ-KtqrKEJJrM"
+   },
+   {
+    "name": "keywords",
+    "content": "network downtime,ai observability"
+   },
+   {
+    "name": "msapplication-TileImage",
+    "content": "https://www.scoutagentics.com/blog/wp-content/uploads/2024/08/favicon-32x32-1.png"
+   }
+  ],
+  "link": [
+   {
+    "rel": "canonical",
+    "href": "https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Feed",
+    "href": "https://www.scoutagentics.com/blog/feed/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Comments Feed",
+    "href": "https://www.scoutagentics.com/blog/comments/feed/"
+   },
+   {
+    "rel": "alternate",
+    "type": "application/rss+xml",
+    "title": "ScoutITMarketing » Network Downtime in 2025: The Real Costs Comments Feed",
+    "href": "https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/feed/"
+   },
+   {
+    "rel": "icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png",
+    "sizes": "192x192"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/blog/wp-content/uploads/2024/08/favicon-32x32-1.png"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.scoutagentics.com/blog/#organization\",\"name\":\"Scout\",\"url\":\"https://blog.scoutagentics.com\",\"email\":\"marketing@scoutitmonitor.com\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://www.scoutagentics.com/blog/#logo\",\"url\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/07/Scout.svg\",\"contentUrl\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2026/07/Scout.svg\",\"caption\":\"Scout\",\"inLanguage\":\"en\",\"width\":\"\",\"height\":\"\"},\"contactPoint\":[{\"@type\":\"ContactPoint\",\"telephone\":\"603-852-6076\",\"contactType\":\"sales\"}],\"description\":\"Scout delivers AI observability for autonomous IT operations, helping teams reduce alert noise, accelerate root cause analysis, improve reliability, and automate incident response across hybrid cloud environments.\",\"legalName\":\"gangurde.jayesh@thinkitive.com\"},{\"@type\":\"WebSite\",\"@id\":\"https://www.scoutagentics.com/blog/#website\",\"url\":\"https://www.scoutagentics.com/blog\",\"name\":\"Scout\",\"publisher\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"},\"inLanguage\":\"en\"},{\"@type\":\"ImageObject\",\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-scaled.jpg\",\"url\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-scaled.jpg\",\"width\":\"2560\",\"height\":\"1344\",\"caption\":\"Network downtime vs AI observability: outage with falling arrow, AI with rising chart\",\"inLanguage\":\"en\"},{\"@type\":\"WebPage\",\"@id\":\"https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/#webpage\",\"url\":\"https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/\",\"name\":\"Network Downtime in 2025: The Real Costs\",\"datePublished\":\"2025-10-30T09:24:56+00:00\",\"dateModified\":\"2026-05-20T13:54:09+00:00\",\"isPartOf\":{\"@id\":\"https://www.scoutagentics.com/blog/#website\"},\"primaryImageOfPage\":{\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-scaled.jpg\"},\"inLanguage\":\"en\"},{\"@type\":\"Person\",\"@id\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"name\":\"Tony Davis\",\"url\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://blog.scoutagentics.com/wp-content/uploads/2025/09/cropped_circle_image-96x96.png\",\"url\":\"https://blog.scoutagentics.com/wp-content/uploads/2025/09/cropped_circle_image-96x96.png\",\"caption\":\"Tony Davis\",\"inLanguage\":\"en\"},\"worksFor\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"}},{\"@type\":\"BlogPosting\",\"headline\":\"Network Downtime in 2025: The Real Costs\",\"keywords\":\"network downtime,ai observability\",\"datePublished\":\"2025-10-30T09:24:56+00:00\",\"dateModified\":\"2026-05-20T13:54:09+00:00\",\"author\":{\"@id\":\"https://www.scoutagentics.com/blog/author/tonydavis/\",\"name\":\"Tony Davis\"},\"publisher\":{\"@id\":\"https://www.scoutagentics.com/blog/#organization\"},\"description\":\"See the real cost of network downtime in 2025 and how ScoutITAi\\u2019s AI observability cuts MTTR, predicts outages, and protects revenue in hybrid clouds.\",\"name\":\"Network Downtime in 2025: The Real Costs\",\"@id\":\"https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/#richSnippet\",\"isPartOf\":{\"@id\":\"https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/#webpage\"},\"image\":{\"@id\":\"https://www.scoutagentics.com/blog/wp-content/uploads/2025/10/final-metaimage-01-scaled.jpg\"},\"inLanguage\":\"en\",\"mainEntityOfPage\":{\"@id\":\"https://www.scoutagentics.com/blog/network-downtime-in-2025-the-real-costs/#webpage\"}}]}"
+  ]
+ },
+ "schema": "{\"@context\":\"http:\\/\\/schema.org\",\"@type\":\"Article\",\"dateCreated\":\"2025-10-30T09:24:56+00:00\",\"datePublished\":\"2025-10-30T09:24:56+00:00\",\"dateModified\":\"2026-05-20T13:54:09+00:00\",\"headline\":\"Network Downtime in 2025: The Real Costs\",\"name\":\"Network Downtime in 2025: The Real Costs\",\"keywords\":[],\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/network-downtime-in-2025-the-real-costs\\/\",\"description\":\"Introduction Downtime isn\\u2019t a glitch; it\\u2019s a balance-sheet event. Network outages compound into lost revenue, SLA penalties, reputational damage, and productivity drain. Recent research shows the aver\",\"copyrightYear\":\"2025\",\"articleSection\":\"Network Observability\",\"articleBody\":\"\\nIntroduction\\n\\n\\n\\n\\nDowntime isn\\u2019t a glitch; it\\u2019s a balance-sheet event. Network outages compound into lost revenue, SLA penalties, reputational damage, and productivity drain. Recent research shows the average hour of downtime now tops $300,000 for most mid-to-large enterprises, with peak scenarios stretching into millions per hour.\\n\\n\\n\\n\\n\\nIn today\\u2019s hybrid, multi-cloud reality, tool sprawl and alert fatigue make it harder to see what\\u2019s failing and why before customers feel it. This 2025 report explains the costs, why legacy monitoring misses, and how Scout's agentic AI turns noisy telemetry into clear, business-aligned actions. Protect revenue, reduce penalties, and accelerate recovery across every layer of your stack.\\n\\n\\n\\n\\n\\n        The Real Cost of Network Downtime in 2025  and How AI Stops It\\n        \\n            \\n                Book a 30 Min Call\\n            \\n        \\n    \\n\\n\\n\\n\\n\\n\\n\\nWhy downtime costs are increasing\\n\\n\\n\\n\\nThere\\u2019s a clear counterintuitive trend in 2025: major outages are happening less often, but they\\u2019re far more expensive when they do. The reason is today\\u2019s sprawl of hybrid cloud architectures, third-party dependencies, and an ever-expanding web of SaaS and APIs, so a single failure ripples further and faster.\\n\\n\\n\\n\\n\\nThe cost spike is real: more than 90% of mid-to-large enterprises now estimate downtime at $300K or more per hour. Security incidents intensify the impact, with the average data breach costing about $4.88M in 2024 and operational disruption driving much of that total. And because networks frequently sit at the center of these chains of dependency, network issues remain a leading cause of IT service outages, so as dependencies multiply, the financial impact multiplies right along with them.\\n\\n\\n\\n\\nWhat the \\u201ccost of downtime\\u201d really means\\n\\n\\n\\nCost BucketWhat It Looks LikeWho Feels ItDirect revenue lossAbandoned carts, blocked transactionsSales, FinanceSLA penaltiesContractual fines for missed uptimeCustomer Success, LegalProductivity lossSupport &amp; engineering firefightingEngineering, IT OpsReputational damageCustomer churn, PR falloutMarketing, ExecutiveSecurity exposureBreach and recovery costsSecurity, Risk, Board\\n\\n\\n\\n\\nMany of these costs compound during multi-hour incidents and in regulated industries (finance, healthcare).\\n\\n\\n\\n\\nHow AI observability changes the equation\\n\\n\\n\\n\\nModern AI observability platforms combine agentic AI, GenAI, and forecasting to turn complex telemetry into answers. This is the core of Scout\\u2019s Event Intelligence Service (EIS) for hybrid environments.\\n\\n\\n\\n\\nScout at a glance\\n\\n\\n\\n\\nReliability Path Index (RPI Score): Condenses thousands of signals into a single reliability score across 13 buckets understandable by IT and the business.\\n\\n\\n\\nPredictor (Monte Carlo Forecasting):&nbsp; \\u201cWhat-if\\u201d engine running up to 100k sims to show RPI impact and reliability ROI before you spend.\\n\\n\\n\\nBlender (Six Sigma Analysis): Cuts noise in real time by linking scattered alarms\\/metrics to the true drivers.\\n\\n\\n\\nTrender (KAMA): Tracks against a rolling 100-day baseline to catch slow, early degradation.\\n\\n\\n\\nAgentic AI Automation: Orchestrators and sub-agents triage, escalate, self-correct, and turn telemetry into plain-language steps.\\n\\n\\n\\nUniversal Hybrid Monitoring: AWS, Azure, GCP, and on-prem with up to 12 months of performance visibility.\\n\\n\\n\\n\\n\\n\\n\\n\\nDowntime to business risk\\n\\n\\n\\nAI has moved from accessory to engine. We\\u2019re moving from people RPI Score is designed to democratize observability so a VP of Network Operations and a CFO can have the same conversation:\\n\\n\\n\\n\\n\\n\\u201cCurrent RPI = 84\\/100 (stable). Top risk: East-US transit congestion; probable impact: 6\\u20139% checkout failure during peak. Projected RPI with additional peering: 90\\u201392.\\u201d\\n\\n\\n\\n\\u201cThe MTTR trend improved 18% QoQ after noise reduction on alarm families X\\/Y; SLA penalty exposure was reduced by an estimated $1.2M.\\u201d\\n\\n\\n\\n\\n\\nThis is the shift from dashboards to decisions. \\n\\n\\n\\n\\nFrom reactive to predictive: what good looks like\\n\\n\\n\\n\\n\\n\\n\\nWhat to do in 2025\\n\\n\\n\\n\\nStandardize on a reliability score (e.g., RPI) across the network, app, and infra to end tool-by-tool debates.\\n\\n\\n\\nConsolidate telemetry into an AI observability platform that speaks business outcomes.\\n\\n\\n\\nUse forecasting (Monte Carlo) to prioritize investments by projected reliability lift.\\n\\n\\n\\nOperationalize Six Sigma to reduce noise and alert fatigue.\\n\\n\\n\\nAutomate the first mile of incident response (classification, correlation, suggested fixes) to compress MTTR.\\n\\n\\n\\nThe report in business language ties changes to SLA exposure, conversion rates, and churn risk.\\n\\n\\n\\n\\n\\nConclusion\\n\\nDowntime is now a board-level risk. 2025\\u2019s reality is clear: while severe outages may be less frequent, their financial impact grows, and the winners are those who predict and prevent. With agentic AI, Monte Carlo forecasting, Six Sigma-powered correlation, and a unified RPI score, Scout translates fragmented telemetry into clear guidance that safeguards revenue, customers, and your brand.\\n\\n\\nReady to prevent downtime? \\n\\n\\nBook a demo or explore the platform and experience RPI, Predictor, Blender, and Trender.\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\nFrequently Asked Questions\\n\\n\\n  \\n    \\n       1. What\\u2019s the real cost of network downtime in 2025?\\n      \\n    \\n    \\n      It varies by industry and size, but many mid-to-large enterprises estimate tens of thousands to hundreds of thousands per hour, with peak scenarios reaching into the millions.\\n    \\n  \\n\\n  \\n    \\n        2. How is an AI observability platform different from traditional monitoring tools?\\n      \\n    \\n    \\n      It correlates signals across apps, networks, and infrastructure; translates them into plain-language insights; and automates triage\\u2014reducing MTTR and preventing repeat incidents.\\n    \\n  \\n\\n  \\n    \\n        3. How does Scout\\u2019s RPI help business stakeholders?\\n      \\n    \\n    \\n      RPI simplifies thousands of metrics into a single reliability score across 13 buckets, allowing IT and business leaders to communicate using a shared, business-relevant language.\\n    \\n  \\n\\n  \\n    \\n        4. Can Scout predict outages?\\n      \\n    \\n    \\n      Yes. Predictor runs Monte Carlo simulations to forecast how configuration or capacity changes could affect reliability\\u2014helping you prioritize fixes with the highest ROI.\\n    \\n  \\n\\n  \\n    \\n        5. How does Scout reduce alert fatigue?\\n      \\n    \\n    \\n      Blender applies real-time Six Sigma analysis to cluster and deduplicate noisy alarms, surfacing only the alerts that truly matter\\u2014complete with clear root-cause context.\\n    \\n  \\n\\n  \\n    \\n        6. What does Trender (KAMA) track?\\n      \\n    \\n    \\n      It measures adaptive moving averages against a 100-day rolling baseline to detect subtle performance degradations weeks before they escalate into major incidents.\\n    \\n  \\n\\n  \\n    \\n        7. Does Scout work in hybrid and multi-cloud environments?\\n      \\n    \\n    \\n      Yes. Scout supports AWS, Azure, GCP, and on-prem environments\\u2014providing unified visibility for up to 12 months across hybrid and multi-cloud infrastructures.\\n    \\n  \\n\\n  \\n    \\n        8. How hard is integration with existing monitoring stacks?\\n      \\n    \\n    \\n      Scout integrates seamlessly with popular observability tools like Splunk, Dynatrace, Broadcom, and AppNeta, ingesting telemetry for a reliability-centric view without requiring a rip-and-replace.\\n    \\n  \\n\\n  \\n    \\n        9. What about security and governance for AI automation?\\n      \\n    \\n    \\n      The Agentic Workforce Framework leverages orchestrators and sub-agents with strict guardrails, governance policies, and drift\\/hallucination controls to ensure actions remain safe, auditable, and compliant.\\n    \\n  \\n\\n  \\n    \\n        10. How fast can teams see value?\\n      \\n    \\n    \\n      Most teams start with RPI scoring and alert noise reduction to stabilize operations, then layer forecasting and automation. Value typically appears through faster triage, lower MTTR, and clearer business reporting.\\n    \\n  \\n\\n\\n\\n  \\n     Tags\\n  \\n  \\n    NetworkDowntime\\n    AIObservability\\n    AIOps\\n    MTTR\\n    NetOps\\n    CloudMonitoring\\n    FullStackObservability\\n    Scout\\n  \\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n    Tony Davis\\n     Director of Agentic Solutions & Compliance\\n  \\n\\n\",\"publisher\":{\"@id\":\"#Publisher\",\"@type\":\"Organization\",\"name\":\"ScoutITMarketing\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/wp-content\\/uploads\\/2026\\/07\\/Scout.svg\"}},\"sourceOrganization\":{\"@id\":\"#Publisher\"},\"copyrightHolder\":{\"@id\":\"#Publisher\"},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/network-downtime-in-2025-the-real-costs\\/\"},\"author\":{\"@type\":\"Person\",\"name\":\"Tony Davis\",\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/author\\/tonydavis\\/\"},\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/www.scoutagentics.com\\/blog\\/wp-content\\/uploads\\/2025\\/10\\/final-metaimage-01-scaled.jpg\",\"width\":2560,\"height\":1344}}",
+ "subtitle": "",
+ "featuredHtml": "<div class=\"featured-area\"><div class=\"featured-area-inner\"><figure class=\"single-featured-image\"><img width=\"780\" height=\"470\" src=\"/blog/wp-content/uploads/2025/10/final-metaimage-01-780x470.jpg\" class=\"attachment-jannah-image-post size-jannah-image-post wp-post-image\" alt=\"Network downtime vs AI observability: outage with falling arrow, AI with rising chart\" data-main-img=\"1\" decoding=\"async\" fetchpriority=\"high\"></figure></div></div>",
+ "share": {
+  "sticky": true,
+  "mobile": true
+ },
+ "contentHtml": "\n\n\t\t\t\n\t\t\t\n<div id=\"ez-toc-container\" class=\"ez-toc-v2_0_91 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction\">\n<div class=\"ez-toc-title-container\">\n<p class=\"ez-toc-title\" style=\"cursor:inherit\">Table of Contents</p>\n<span class=\"ez-toc-title-toggle\"><a href=\"#\" class=\"ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle\" aria-label=\"Toggle Table of Content\"><span class=\"ez-toc-js-icon-con\"><span class=\"\"><span class=\"eztoc-hide\" style=\"display:none;\">Toggle</span><span class=\"ez-toc-icon-toggle-span\"><svg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"></path></svg><svg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"><path d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"></path></svg></span></span></span></a></span></div>\n<nav><ul class=\"ez-toc-list ez-toc-list-level-1 \"><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-1\" href=\"#Introduction\">Introduction</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-2\" href=\"#Why_downtime_costs_are_increasing\">Why downtime costs are increasing</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-3\" href=\"#What_the_%E2%80%9Ccost_of_downtime%E2%80%9D_really_means\">What the “cost of downtime” really means</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-4\" href=\"#How_AI_observability_changes_the_equation\">How AI observability changes the equation</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-5\" href=\"#Downtime_to_business_risk\">Downtime to business risk</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-6\" href=\"#What_to_do_in_2025\">What to do in 2025</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-7\" href=\"#Conclusion\">Conclusion</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-8\" href=\"#Frequently_Asked_Questions\">Frequently Asked Questions</a></li></ul></nav></div>\n<h2><span class=\"ez-toc-section\" id=\"Introduction\"></span>Introduction<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nDowntime isn’t a glitch; it’s a balance-sheet event. Network outages compound into lost revenue, SLA penalties, reputational damage, and productivity drain. Recent research shows the average hour of downtime now tops $300,000 for most mid-to-large enterprises, with peak scenarios stretching into millions per hour.\n</p>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nIn today’s hybrid, multi-cloud reality, tool sprawl and alert fatigue make it harder to see what’s failing and why before customers feel it. This 2025 report explains the costs, why legacy monitoring misses, and how <a href=\"https://www.scoutitai.com/index.html\" target=\"_blank\" style=\"text-decoration: none; color: \n#0669ff;\" onmouseover=\"this.style.color='#0669ff'\" onmouseout=\"this.style.color='#0669ff'\" rel=\"noopener\">Scout’s</a> agentic AI turns noisy telemetry into clear, business-aligned actions. Protect revenue, reduce penalties, and accelerate recovery across every layer of your stack.\n</p>\n\n\n\n<div class=\"network-section\">\n        <h1 class=\"network-title\">The Real Cost of Network Downtime in 2025  and How AI Stops It</h1>\n        <div class=\"network-buttons\">\n            <button type=\"button\" class=\"btn btn-primary btn-book-your-demos\" title=\"Schedule a Demo\">\n                <a href=\"https://calendly.com/scout-it-monitor-call/30min\" onclick=\"Calendly.initPopupWidget({url: 'https://calendly.com/scout-it-monitor-call/30min?hide_gdpr_banner=1&amp;background_color=ddeef1&amp;primary_color=0c6983'});return false;\" style=\"text-decoration: none; color:#175264;\" target=\"_blank\" rel=\"noopener\">Book a 30 Min Call</a>\n            </button>\n        </div>\n    </div>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"Why_downtime_costs_are_increasing\"></span>Why downtime costs are increasing<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nThere’s a clear counterintuitive trend in 2025: major outages are happening less often, but they’re far more expensive when they do. The reason is today’s sprawl of hybrid cloud architectures, third-party dependencies, and an ever-expanding web of SaaS and APIs, so a single failure ripples further and faster.\n</p>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nThe cost spike is real: more than 90% of mid-to-large enterprises now estimate downtime at $300K or more per hour. Security incidents intensify the impact, with the average data breach costing about $4.88M in 2024 and operational disruption driving much of that total. And because networks frequently sit at the center of these chains of dependency, network issues remain a leading cause of IT service outages, so as dependencies multiply, the financial impact multiplies right along with them.\n</p>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"What_the_%E2%80%9Ccost_of_downtime%E2%80%9D_really_means\"></span>What the “cost of downtime” really means<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><tbody><tr><td class=\"has-text-align-left\" data-align=\"left\"><strong>Cost Bucket</strong></td><td><strong>What It Looks Like</strong></td><td class=\"has-text-align-left\" data-align=\"left\"><strong>Who Feels It</strong></td></tr><tr><td class=\"has-text-align-left\" data-align=\"left\">Direct revenue loss</td><td>Abandoned carts, blocked transactions</td><td class=\"has-text-align-left\" data-align=\"left\">Sales, Finance</td></tr><tr><td class=\"has-text-align-left\" data-align=\"left\">SLA penalties</td><td>Contractual fines for missed uptime</td><td class=\"has-text-align-left\" data-align=\"left\">Customer Success, Legal</td></tr><tr><td class=\"has-text-align-left\" data-align=\"left\">Productivity loss</td><td>Support &amp; engineering firefighting</td><td class=\"has-text-align-left\" data-align=\"left\">Engineering, IT Ops</td></tr><tr><td class=\"has-text-align-left\" data-align=\"left\">Reputational damage</td><td>Customer churn, PR fallout</td><td class=\"has-text-align-left\" data-align=\"left\">Marketing, Executive</td></tr><tr><td class=\"has-text-align-left\" data-align=\"left\">Security exposure</td><td>Breach and recovery costs</td><td class=\"has-text-align-left\" data-align=\"left\">Security, Risk, Board</td></tr></tbody></table></figure>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nMany of these costs compound during multi-hour incidents and in regulated industries (finance, healthcare).\n</p>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"How_AI_observability_changes_the_equation\"></span>How AI observability changes the equation<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nModern AI observability platforms combine agentic AI, GenAI, and forecasting to turn complex telemetry into answers. This is the core of Scout’s Event Intelligence Service (EIS) for hybrid environments.\n</p>\n\n\n\n<span><b>Scout at a glance</b></span>\n\n\n\n<ol class=\"wp-block-list\">\n<li><strong>Reliability Path Index (RPI Score):</strong> Condenses thousands of signals into a single reliability score across 13 buckets understandable by IT and the business.</li>\n\n\n\n<li><strong>Predictor (Monte Carlo Forecasting):</strong>&nbsp; “What-if” engine running up to 100k sims to show RPI impact and reliability ROI before you spend.</li>\n\n\n\n<li><strong>Blender (Six Sigma Analysis):</strong> Cuts noise in real time by linking scattered alarms/metrics to the true drivers.</li>\n\n\n\n<li><strong>Trender (KAMA):</strong> Tracks against a rolling 100-day baseline to catch slow, early degradation.</li>\n\n\n\n<li><strong>Agentic AI Automation:</strong> Orchestrators and sub-agents triage, escalate, self-correct, and turn telemetry into plain-language steps.</li>\n\n\n\n<li><strong>Universal Hybrid Monitoring:</strong> AWS, Azure, GCP, and on-prem with up to 12 months of performance visibility.</li>\n</ol>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"Downtime_to_business_risk\"></span>Downtime to business risk<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<p class=\"block-detail-page-paragraph\">AI has moved from accessory to engine. We’re moving from people RPI Score is designed to democratize observability so a VP of Network Operations and a CFO can have the same conversation:\n</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li>“Current RPI = 84/100 (stable). Top risk: East-US transit congestion; probable impact: 6–9% checkout failure during peak. Projected RPI with additional peering: 90–92.”</li>\n\n\n\n<li>“The MTTR<strong> </strong>trend improved 18% QoQ after noise reduction on alarm families X/Y; SLA penalty exposure was reduced by an estimated $1.2M.”</li>\n</ol>\n\n\n\n<p class=\"block-detail-page-paragraph\">\nThis is the shift from dashboards to decisions. \n</p>\n\n\n\n<h3>From reactive to predictive: what good looks like</h3>\n\n\n\n<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"1223\" height=\"699\" src=\"/blog/wp-content/uploads/2025/10/From-reactive-to-predictive.jpg\" alt=\"Before AI observability vs With ScoutITAi side-by-side listing reactive pain points and predictive outcomes.\" class=\"wp-image-1262\" srcset=\"/blog/wp-content/uploads/2025/10/From-reactive-to-predictive.jpg 1223w, /blog/wp-content/uploads/2025/10/From-reactive-to-predictive-300x171.jpg 300w, /blog/wp-content/uploads/2025/10/From-reactive-to-predictive-1024x585.jpg 1024w, /blog/wp-content/uploads/2025/10/From-reactive-to-predictive-768x439.jpg 768w\" sizes=\"(max-width: 1223px) 100vw, 1223px\"></figure>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"What_to_do_in_2025\"></span>What to do in 2025<span class=\"ez-toc-section-end\"></span></h2>\n\n\n\n<ol class=\"wp-block-list\">\n<li>Standardize on a reliability score (e.g., RPI) across the network, app, and infra to end tool-by-tool debates.</li>\n\n\n\n<li>Consolidate telemetry into an AI observability platform that speaks business outcomes.</li>\n\n\n\n<li>Use forecasting (Monte Carlo) to prioritize investments by projected reliability lift.</li>\n\n\n\n<li>Operationalize Six Sigma to reduce noise and alert fatigue.</li>\n\n\n\n<li>Automate the first mile of incident response (classification, correlation, suggested fixes) to compress MTTR.</li>\n\n\n\n<li>The report in business language ties changes to SLA exposure, conversion rates, and churn risk.</li>\n</ol>\n\n\n\n<div class=\"dashboard-title\">\n<h2><span class=\"ez-toc-section\" id=\"Conclusion\"></span>Conclusion<span class=\"ez-toc-section-end\"></span></h2>\n<p>\nDowntime is now a board-level risk. 2025’s reality is clear: while severe outages may be less frequent, their financial impact grows, and the winners are those who predict and prevent. With agentic AI, Monte Carlo forecasting, Six Sigma-powered correlation, and a unified RPI score, Scout translates fragmented telemetry into clear guidance that safeguards revenue, customers, and your brand.\n</p>\n<p>\nReady to prevent downtime? \n</p>\n<p>\nBook a demo or explore the platform and experience RPI, Predictor, Blender, and Trender.\n\n</p>\n</div>\n\n\n\n<div style=\"height:33px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2><span class=\"ez-toc-section\" id=\"Frequently_Asked_Questions\"></span>Frequently Asked Questions<span class=\"ez-toc-section-end\"></span></h2>\n<div class=\"accordion\">\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n       1. What’s the real cost of network downtime in 2025?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\" style=\"display: block;\">\n      <p>It varies by industry and size, but many mid-to-large enterprises estimate tens of thousands to hundreds of thousands per hour, with peak scenarios reaching into the millions.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        2. How is an AI observability platform different from traditional monitoring tools?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>It correlates signals across apps, networks, and infrastructure; translates them into plain-language insights; and automates triage—reducing MTTR and preventing repeat incidents.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        3. How does Scout’s RPI help business stakeholders?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>RPI simplifies thousands of metrics into a single reliability score across 13 buckets, allowing IT and business leaders to communicate using a shared, business-relevant language.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        4. Can Scout predict outages?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>Yes. Predictor runs Monte Carlo simulations to forecast how configuration or capacity changes could affect reliability—helping you prioritize fixes with the highest ROI.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        5. How does Scout reduce alert fatigue?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>Blender applies real-time Six Sigma analysis to cluster and deduplicate noisy alarms, surfacing only the alerts that truly matter—complete with clear root-cause context.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        6. What does Trender (KAMA) track?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>It measures adaptive moving averages against a 100-day rolling baseline to detect subtle performance degradations weeks before they escalate into major incidents.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        7. Does Scout work in hybrid and multi-cloud environments?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>Yes. Scout supports AWS, Azure, GCP, and on-prem environments—providing unified visibility for up to 12 months across hybrid and multi-cloud infrastructures.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        8. How hard is integration with existing monitoring stacks?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>Scout integrates seamlessly with popular observability tools like Splunk, Dynatrace, Broadcom, and AppNeta, ingesting telemetry for a reliability-centric view without requiring a rip-and-replace.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        9. What about security and governance for AI automation?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>The Agentic Workforce Framework leverages orchestrators and sub-agents with strict guardrails, governance policies, and drift/hallucination controls to ensure actions remain safe, auditable, and compliant.</p>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <div class=\"accordion-header\">\n        10. How fast can teams see value?\n      <span class=\"dropdown-icon\"></span>\n    </div>\n    <div class=\"accordion-content\">\n      <p>Most teams start with RPI scoring and alert noise reduction to stabilize operations, then layer forecasting and automation. Value typically appears through faster triage, lower MTTR, and clearer business reporting.</p>\n    </div>\n  </div>\n</div>\n\n<div class=\"post-bottom-meta post-bottom-tags post-tags-modern\">\n  <div class=\"post-bottom-meta-title\">\n    <span class=\"tie-icon-tags\" aria-hidden=\"true\"></span> Tags\n  </div>\n  <span class=\"tagcloud\">\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">NetworkDowntime</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">AIObservability</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">AIOps</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">MTTR</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">NetOps</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">CloudMonitoring</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">FullStackObservability</a>\n    <a href=\"#\" rel=\"tag\" data-wpel-link=\"internal\">Scout</a>\n  </span>\n</div>\n\n\n\n<div style=\"height:60px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"profile-card\">\n  <img decoding=\"async\" src=\"/blog/wp-content/uploads/2025/09/cropped_circle_image.png\" alt=\"Profile Image\" class=\"profile-photo\">\n  <div class=\"profile-details\">\n    <h3 class=\"profile-name\">Tony Davis</h3>\n    <p class=\"profile-role\"> Director of Agentic Solutions &amp; Compliance</p>\n  </div>\n</div>\n\n\t\t\t\n\t\t",
+ "bottomHtml": "",
+ "tocHtml": "<div id=\"ezw_tco-2\" class=\"container-wrapper widget ez-toc\"><div id=\"ez-toc-widget-container\" class=\"ez-toc-widget-container ez-toc-v2_0_91 ez-toc-widget counter-hierarchy ez-toc-widget-container ez-toc-affix ez-toc-widget-direction\">\n\n\t\t\t\t\t<div class=\"widget-title the-global-title\"><div class=\"the-subtitle\">                                        <span class=\"ez-toc-title-container\">\n                                        <style>\n                                    \t\t#ezw_tco-2 .ez-toc-title{\n                                    \t\t    font-size: 120%;\n\t\t\t\t\t\t\t\t\t\t\t\t    \t\t                                    font-weight: 500;\n\t\t\t\t\t\t\t\t\t\t\t\t    \t\t                                    color: #000;\n                                    \t\t}\n\n\t\t\t\t\t\t\t\t\t\t\t#ezw_tco-2 .ez-toc-widget-container ul.ez-toc-list li a{\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    font-size: 120%;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    font-weight: 400;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                                    color: #000;\n\n\t\t\t\t\t\t\t\t\t\t\t}\n                                            #ezw_tco-2 .ez-toc-widget-container ul.ez-toc-list li.active{\n                                                    background-color: #ededed;\n                                            }\n                                        </style>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ez-toc-title-toggle\">\n                                            \n\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ez-toc-title \">Table of Contents</span><a href=\"#\" class=\"ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle\" aria-label=\"Widget Easy TOC toggle icon\"><span style=\"border: 0;padding: 0;margin: 0;position: absolute !important;height: 1px;width: 1px;overflow: hidden;clip: rect(1px 1px 1px 1px);clip: rect(1px, 1px, 1px, 1px);clip-path: inset(50%);white-space: nowrap;\">Toggle Table of Content</span><span class=\"\"><span class=\"eztoc-hide\" style=\"display:none;\">Toggle</span><span class=\"ez-toc-icon-toggle-span\"><svg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"></path></svg><svg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"><path d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"></path></svg></span></span></a>\n\n\n\n                                                                                        </span>\n                                        </span>\n\n\t\t\t\t\t<span class=\"widget-title-icon tie-icon\"></span></div></div>                                        \t\t\t\t\t<nav>\n<ul class=\"ez-toc-list ez-toc-list-level-1 \"><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-1\" href=\"#Introduction\">Introduction</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-2\" href=\"#Why_downtime_costs_are_increasing\">Why downtime costs are increasing</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-3\" href=\"#What_the_%E2%80%9Ccost_of_downtime%E2%80%9D_really_means\">What the “cost of downtime” really means</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-4\" href=\"#How_AI_observability_changes_the_equation\">How AI observability changes the equation</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-5\" href=\"#Downtime_to_business_risk\">Downtime to business risk</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-6\" href=\"#What_to_do_in_2025\">What to do in 2025</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-7\" href=\"#Conclusion\">Conclusion</a></li><li class=\"ez-toc-page-1 ez-toc-heading-level-2\"><a class=\"ez-toc-link ez-toc-heading-8\" href=\"#Frequently_Asked_Questions\">Frequently Asked Questions</a></li></ul></nav>\n</div>\n<div class=\"clearfix\"></div></div>",
+ "relatedClass": "container-wrapper has-extra-post",
+ "related": [
+  "devops-guide-to-network-observability",
+  "network-observability-vs-traditional-monitoring-2025-comparison",
+  "how-to-reduce-network-downtime-by-80-with-ai",
+  "unifying-your-monitoring-tools-the-case-for-a-single-reliability-view"
+ ],
+ "relatedImages": [
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/10/blog9-meta-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "AI unifying AWS cloud and on-prem apps, with engineers reviewing reliability and SLA dashboards beside server racks.",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/09/meta-image-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "Observability vs monitoring",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/09/meta-image-2-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "Ai-Observability",
+   "decoding": "async",
+   "loading": "lazy"
+  },
+  {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/12/metaimage-rpiblog3-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "Central “Single Reliability View” dashboard with 99.7% RPI score unifying cloud, application, and network monitoring data",
+   "decoding": "async",
+   "loading": "lazy"
+  }
+ ],
+ "checkAlsoHtml": "<div id=\"check-also-box\" class=\"container-wrapper check-also-right\">\n\n\t\t<div class=\"widget-title the-global-title\">\n\t\t\t<div class=\"the-subtitle\">Check Also</div>\n\n\t\t\t<a href=\"#\" id=\"check-also-close\" class=\"remove\">\n\t\t\t\t<span class=\"screen-reader-text\">Close</span>\n\t\t\t</a>\n\t\t</div>\n\n\t\t<div class=\"widget posts-list-big-first has-first-big-post\">\n\t\t\t<ul class=\"posts-list-items\">\n\n\t\t\t\n<li class=\"widget-single-post-item widget-post-list tie-standard\">\n\n\t\t\t<div class=\"post-widget-thumbnail\">\n\n\t\t\t\n\t\t\t<a aria-label=\"Unifying Your Monitoring Tools: The Case for a Single Reliability View\" href=\"/blog/unifying-your-monitoring-tools-the-case-for-a-single-reliability-view/\" class=\"post-thumb\"><span class=\"post-cat-wrap\"><span class=\"post-cat tie-cat-17\">Network Observability</span></span><img width=\"390\" height=\"220\" src=\"/blog/wp-content/uploads/2025/12/metaimage-rpiblog3-390x220.jpg\" class=\"attachment-jannah-image-large size-jannah-image-large wp-post-image\" alt=\"Central “Single Reliability View” dashboard with 99.7% RPI score unifying cloud, application, and network monitoring data\" decoding=\"async\" loading=\"lazy\"></a>\t\t</div><!-- post-alignleft /-->\n\t\n\t<div class=\"post-widget-body \">\n\t\t<a class=\"post-title the-subtitle\" href=\"/blog/unifying-your-monitoring-tools-the-case-for-a-single-reliability-view/\">Unifying Your Monitoring Tools: The Case for a Single Reliability View</a>\n\n\t\t<div class=\"post-meta\">\n\t\t\t<span class=\"date meta-item tie-icon\">December 16, 2025</span>\t\t</div>\n\t</div>\n</li>\n\n\t\t\t</ul><!-- .related-posts-list /-->\n\t\t</div>\n\t</div>",
+ "card": {
+  "views": "1,521",
+  "viewsClass": "meta-views meta-item warm",
+  "badge": {
+   "id": 17,
+   "name": "Network Observability"
+  },
+  "className": "post-item  post-1250 post type-post status-publish format-standard has-post-thumbnail category-network-observability tie-standard",
+  "ariaLabel": "Network Downtime in 2025: The Real Costs",
+  "img": {
+   "width": "390",
+   "height": "220",
+   "src": "/blog/wp-content/uploads/2025/10/final-metaimage-01-390x220.jpg",
+   "class": "attachment-jannah-image-large size-jannah-image-large wp-post-image",
+   "alt": "Network downtime vs AI observability: outage with falling arrow, AI with rising chart",
+   "decoding": "async"
+  },
+  "excerpt": "Introduction Downtime isn’t a glitch; it’s a balance-sheet event. Network outages compound into lost revenue, SLA penalties, reputational damage, and…",
+  "listExcerpt": "Introduction Downtime isn’t a glitch; it’s a balance-sheet event. Network outages compound into lost revenue, SLA penalties, reputational damage, and…"
+ }
+}

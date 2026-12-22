@@ -1,0 +1,45 @@
+/*
+ * "What Is Event Intelligence?" with the Rising steps visual. Only the visual moves, on one 7s cycle that follows the
+ * product: events, Correlation Engine, Intelligence Layer, Automated Action. It runs only while on screen (data-play).
+ */
+.ei.ei { position: relative; isolation: isolate; overflow: clip; padding: 0; }
+.ei-play { padding: 88px 0; }
+.ei::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(rgba(139, 233, 251, 0.26) 1.1px, transparent 1.6px) 0 0 / 30px 30px; -webkit-mask-image: radial-gradient(56% 90% at 76% 50%, #000, transparent); mask-image: radial-gradient(56% 90% at 76% 50%, #000, transparent); }
+.ei::after { content: ""; position: absolute; z-index: -1; right: 2%; top: 50%; width: 760px; height: 620px; margin-top: -310px; background: radial-gradient(closest-side, rgba(56, 213, 245, 0.24), transparent); }
+.ei-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 64px; align-items: center; }
+
+.ei-visual { position: relative; }
+.ei-icons { position: absolute; }
+.ei-diagram { display: block; width: 100%; height: auto; overflow: visible; }
+.ei-diagram text { fill: #f3fafc; font: 600 19px var(--sc-text); letter-spacing: -0.01em; text-anchor: middle; }
+.ei-diagram .ei-small { font-size: 16px; font-weight: 500; }
+.ei-diagram .ei-group { fill: #8be9fb; font-size: 17px; }
+.ei-line { fill: none; stroke: rgba(139, 233, 251, 0.38); stroke-width: 1.5; }
+.ei-top { fill: #14728c; stroke: rgba(139, 233, 251, 0.75); stroke-width: 1.5; }
+.ei-lit { fill: #38d5f5; opacity: 0; }
+.ei-run { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 9 300; stroke-dashoffset: 10; opacity: 0; }
+.ei-pop { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.ei-play:not([data-play]) * { animation-play-state: paused !important; }
+	.ei-run { animation: ei-run 7s linear infinite; }
+	.ei-pop { animation: ei-pop 7s ease-in-out infinite; }
+	.ei-lit { animation: ei-lit 7s ease-in-out infinite; }
+}
+@keyframes ei-run { 0% { stroke-dashoffset: 9; opacity: 0; } 2%, 20% { opacity: 1; } 23%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes ei-pop { 0%, 13%, 100% { transform: none; } 5% { transform: scale(1.06); } }
+@keyframes ei-lit { 0%, 18%, 100% { opacity: 0; } 5% { opacity: 0.34; } }
+
+@media (max-width: 991px) {
+	.ei-play { padding: 68px 0; }
+	.ei-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.ei .eis-about-content { max-width: none; }
+	.ei-visual { width: 100%; max-width: 660px; margin: 0 auto; }
+	.ei::after { inset: auto 0 0; width: 100%; margin: 0; }
+}
+@media (max-width: 680px) {
+	.ei-play { padding: 56px 0; }
+	.ei-diagram text { font-size: 24px; }
+	.ei-diagram .ei-small { font-size: 21px; }
+	.ei-diagram .ei-group { font-size: 23px; }
+}

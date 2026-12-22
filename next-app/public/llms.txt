@@ -1,0 +1,60 @@
+# Scout
+
+> Scout is an autonomous IT operations and observability platform that uses a governed AI workforce, built on Promise Theory, to reduce alert noise, prevent outages, and continuously improve service reliability across hybrid and multi-cloud infrastructure.
+
+Scout (scoutagentics.com) is operated by ANI Solutions. The platform is positioned in the AIOps, Observability, and Event Intelligence System (EIS) category, serving DevOps, SRE, IT Operations, and MSP teams at startups, scale-ups, and enterprises.
+
+Key facts about Scout:
+- Category: Autonomous IT Operations, Observability, AIOps, Event Intelligence
+- Flagship metric: Reliability Path Index (RPI) — a unified reliability score across the full stack
+- Core differentiator: The only agentic AI platform built on Promise Theory
+- Delivery model: SaaS, with a 30-day free trial and roughly 5-minute setup
+- Compliance & trust: SOC 2 Type II, HIPAA-aligned, AWS Qualified Software Partner
+- Headline outcomes (customer-reported): up to 67% MTTR reduction, ~85% reduction in alert noise, ~92% of outages prevented through predictive analytics
+- Patent: Patent Pending (Scout-US66890549)
+
+## Core Features
+
+- [Reliability Path Index (RPI)](https://www.scoutagentics.com/feature/RPI-index.html): A single, unified reliability score that quantifies how healthy the entire stack is.
+- [Promise Theory](https://www.scoutagentics.com/promise-theory.html): The theoretical foundation that makes Scout's agentic AI governable and predictable.
+- [Application Management](https://www.scoutagentics.com/feature/application-manage1.html): End-to-end application lifecycle monitoring.
+- [Central Monitoring & Insights](https://www.scoutagentics.com/feature/dashboard.html): Unified dashboard for full infrastructure visibility.
+- [AI-Powered Insights](https://www.scoutagentics.com/AI-feature.html): Predictive analytics, anomaly detection, and root-cause analysis.
+- [Event Intelligence Platform (EIS)](https://www.scoutagentics.com/feature/eis.html): Advanced event correlation and noise reduction beyond traditional monitoring.
+
+## Solutions by Industry
+
+- [Managed Service Providers](https://www.scoutagentics.com/Solutions/ServiceProviderSolution.html): Multi-tenant monitoring, SLA automation, and white-label dashboards.
+- [Retail & E-Commerce](https://www.scoutagentics.com/Solutions/RetailandE-commerce.html): Peak-season uptime, POS and payment-gateway monitoring.
+- [Healthcare & Life Sciences](https://www.scoutagentics.com/Solutions/HealthcareandLifeSciences.html): HIPAA-aligned monitoring for patient-critical systems.
+- [FinOps & Cost Optimization](https://www.scoutagentics.com/Solutions/FinOpsAndCostOptimization.html): Cloud cost tracking, rightsizing, and predictive budgeting.
+
+## Solutions by Use Case
+
+- [For Startups](https://www.scoutagentics.com/Solutions/ForStartupsusecase.html): Enterprise-grade monitoring without enterprise complexity.
+- [For DevOps Teams](https://www.scoutagentics.com/Solutions/ForDevOpsTeams.html): Lower MTTR and eliminate alert fatigue.
+- [For Enterprises](https://www.scoutagentics.com/Solutions/ForEnterprisesUsecase.html): Unified monitoring across hundreds of services and teams.
+- [For SRE Teams](https://www.scoutagentics.com/Solutions/ForSRETeamsUsecase.html): Predictive insights and automated reliability.
+
+## Resources
+
+- [Blog](https://www.scoutagentics.com/blog/): Articles on network observability, AIOps, and reliability engineering.
+- [Case Studies](https://www.scoutagentics.com/Case-Studies.html): Customer outcomes across fintech, SaaS, and retail.
+- [Documentation](https://www.scoutagentics.com/Documentation.html): API references and platform setup.
+- [Help Guides](https://www.scoutagentics.com/Help-guide.html): Step-by-step tutorials.
+
+## Machine-Readable Pages
+[Homepage Markdown](https://scoutagentics.com/home.md): AI observability platform overview, autonomous IT operations capabilities, FAQs, and official Scout Agentics resources.
+
+## Company
+
+- [Leadership](https://www.scoutagentics.com/executiveleadership.html)
+- [Contact](https://www.scoutagentics.com/contact-us.html)
+- [Privacy Policy](https://www.scoutagentics.com/Privacy-policy.html)
+- [Terms of Service](https://www.scoutagentics.com/Term-condition.html)
+
+## Optional
+
+- [Sitemap](https://www.scoutagentics.com/SiteMap.html)
+- [Legal Notice](https://www.scoutagentics.com/legalnotice.html)
+- Trust Center: https://trust.anisolutions.com

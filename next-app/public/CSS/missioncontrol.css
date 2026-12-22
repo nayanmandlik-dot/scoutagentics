@@ -1,0 +1,1391 @@
+body {
+	padding: 0;
+	margin: 0;
+	cursor:default;
+}
+html {
+	scroll-behavior: smooth;
+}
+
+/* Scroll top */
+#gotoTop.show {
+	opacity: 1;
+	visibility: visible;
+}
+
+#gotoTop {
+	display: inline-block;
+	background-color: #0C6983;
+	width: 40px;
+	height: 40px;
+	text-align: center;
+	border-radius: 4px;
+	position: fixed;
+	bottom: 85px;
+	right: 30px;
+	transition: background-color .3s, opacity .5s, visibility .5s;
+	opacity: 0;
+	visibility: hidden;
+	z-index: 998;
+	cursor: pointer;
+	border-radius: 20px;
+	color: white;
+	font-size: 20px;
+	line-height: 40px;
+}
+@media (max-width: 768px){
+	#gotoTop {
+		display: inline-block;
+		background-color: #0C6983;
+		width: 40px;
+		height: 40px;
+		text-align: center;
+		border-radius: 4px;
+		position: fixed;
+		bottom: 105px;
+		right: 30px;
+		transition: background-color .3s, opacity .5s, visibility .5s;
+		opacity: 0;
+		visibility: hidden;
+		z-index: 998;
+		cursor: pointer;
+		border-radius: 20px;
+		color: white;
+		font-size: 20px;
+		line-height: 40px;
+	}
+}
+
+/* ==========================================================================
+   HUBSPOT MODAL — #scrollableModal ("Explore the Platform")
+   ========================================================================== */
+.technology_form {
+	padding: 36px 50px;
+	gap: 24px;
+	background: #FFFFFF;
+	box-shadow: -23px 0px 82px rgba(0, 0, 0, 0.07);
+	border-radius: 16px;
+}
+
+@media (max-width: 1200px) {
+	.technology_form {
+		padding: 30px 20px;
+	}
+}
+
+.technology_form .form_header .form_heading {
+	font-family: "DM Sans", sans-serif;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 36px;
+	color: #0C6983;
+	margin-bottom: 16px;
+	font-size: calc(24px + (32 - 24) * ((100vw - 320px) / (1920 - 320))) !important;
+}
+
+.technology_form .form_header .form_para {
+	font-family: "DM Sans", sans-serif;
+	font-style: normal;
+	font-weight: 500;
+	font-size: calc(16px + (18 - 16) * ((100vw - 320px) / (1920 - 320))) !important;
+	line-height: 26px;
+	color: rgba(0, 0, 0, 0.6);
+	margin-bottom: 24px;
+}
+
+.technology_form .form_footer p {
+	font-family: "DM Sans", sans-serif;
+	font-style: normal;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 150%;
+	color: #B4B4B4;
+}
+
+.copyright {
+	text-align: center;
+}
+
+/* ==========================================================================
+   SHARED PAGE BACKGROUND
+   One image behind every section from the hero to the CTA. It is pinned to
+   the viewport (background-attachment: fixed) so it stays constant while the
+   page scrolls instead of restarting at each section. The wrapper ends before
+   the footer, which keeps its own colour.
+   ========================================================================== */
+.mc-page-bg {
+	position: relative;
+	background-color: #071823;
+	background-image: url('/Images/portalbg.webp');
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	background-size: cover;
+	background-position: center center;
+}
+
+/* Mobile browsers handle fixed attachment poorly (repaint jank, iOS ignores
+   it): let the image scroll with the page and cover the wrapper. */
+@media (max-width: 991px) {
+	.mc-page-bg {
+		background-attachment: scroll;
+		background-position: center top;
+	}
+}
+
+/* ==========================================================================
+   SECTION 1 — MISSION CONTROL HERO
+   ========================================================================== */
+.mc-hero {
+	position: relative;
+	overflow: hidden;
+	padding: 140px 0 90px;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-hero-copy {
+	position: relative;
+	z-index: 1;
+}
+
+/* Extra breathing room from the visual — added ON TOP of Bootstrap's gutter
+   padding (24px), never replacing it: the .row negative margins depend on the
+   column keeping that padding, or the content overflows the container. */
+@media (min-width: 992px) {
+	.mc-hero-copy {
+		padding-right: 54px;
+	}
+}
+
+.mc-hero-eyebrow {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 2.5px;
+	text-transform: uppercase;
+	color: #22d3ee;
+	margin-bottom: 20px;
+}
+
+/* ── Badge pill ───────────────────────────────── */
+.mc-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	background: linear-gradient(145deg, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0.04) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	border: none;
+	border-radius: 40px;
+	padding: 9px 20px;
+	margin-bottom: 28px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #dbe3ec;
+	position: relative;
+}
+
+/* Diagonal gradient glass border */
+.mc-hero-badge::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(145deg,
+		rgba(255, 255, 255, 0.55) 0%,
+		rgba(255, 255, 255, 0.04) 45%,
+		rgba(255, 255, 255, 0.04) 55%,
+		rgba(255, 255, 255, 0.55) 100%);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	        mask-composite: exclude;
+	pointer-events: none;
+}
+
+.mc-badge-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: #38bdf8;
+	flex-shrink: 0;
+	animation: mc-blink 1.5s infinite;
+	box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes mc-blink {
+	0%, 100% {
+		opacity: 1;
+		box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+	}
+	50% {
+		opacity: 0.6;
+		box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.08);
+	}
+}
+
+.mc-badge-text {
+	display: inline-block;
+	/* h1 element: neutralize default heading typography/margins so the badge is unchanged */
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.2;
+	letter-spacing: inherit;
+	color: inherit;
+	margin: 0;
+}
+
+.mc-hero-headline {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 400;
+	font-size: 58px;
+	line-height: 115%;
+	letter-spacing: -1.6px;
+	color: #f0f9ff;
+	margin-bottom: 26px;
+}
+
+.mc-hero-accent {
+	font-weight: 700;
+	color: #22d3ee;
+}
+
+.mc-hero-description {
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 175%;
+	color: #A4B6C4;
+	margin-bottom: 34px;
+	max-width: 560px;
+}
+
+/* ── CTA buttons ──────────────────────────────── */
+.mc-hero-buttons {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 0;
+}
+
+.mc-btn-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+	color: #ffffff;
+	border: none;
+	border-radius: 50px;
+	padding: 15px 30px;
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35);
+}
+
+.mc-btn-primary:hover,
+.mc-btn-primary:focus {
+	background: linear-gradient(135deg, #22b8e8 0%, #16c5d6 100%);
+	color: #ffffff;
+	box-shadow: 0 8px 28px rgba(14, 165, 233, 0.55);
+	transform: translateY(-2px);
+}
+
+.mc-btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.04);
+	color: #e2e8f0;
+	border: 1.5px solid rgba(148, 163, 184, 0.35);
+	border-radius: 50px;
+	padding: 15px 30px;
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.mc-btn-secondary:hover,
+.mc-btn-secondary:focus {
+	background-color: rgba(255, 255, 255, 0.09);
+	border-color: rgba(255, 255, 255, 0.6);
+	color: #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Agent org chart visual ───────────────────── */
+.mc-hero-visual {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-hero-image-wrap {
+	border-radius: 10px;
+	overflow: hidden;
+	/* border: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: 0 24px 60px rgba(2, 12, 18, 0.45); */
+	line-height: 0;
+}
+
+.mc-hero-image {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ==========================================================================
+   SECTION 2 — YOUR WORKFORCE, YOUR VIEW
+   ========================================================================== */
+.mc-views {
+	position: relative;
+	overflow: hidden;
+	padding: 40px 0;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-views-header {
+	position: relative;
+	z-index: 1;
+	margin-bottom: 44px;
+}
+
+.mc-views-eyebrow {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 2.5px;
+	text-transform: uppercase;
+	color: #22d3ee;
+	margin-bottom: 18px;
+}
+
+.mc-views-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 42px;
+	line-height: 120%;
+	letter-spacing: -1.2px;
+	color: #f0f9ff;
+	margin-bottom: 16px;
+}
+
+.mc-views-accent {
+	color: #22d3ee;
+}
+
+.mc-views-intro {
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 165%;
+	color: #A4B6C4;
+	margin-bottom: 0;
+	max-width: 620px;
+}
+
+/* ── View cards ───────────────────────────────── */
+.mc-views-list {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-view-card {
+	height: 100%;
+	padding: 32px 30px 38px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.01) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	box-shadow: 0 8px 28px rgba(2, 12, 18, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mc-view-visual {
+	margin-bottom: 26px;
+	padding: 8px 6px;
+	border-radius: 10px;
+	background: rgba(34, 211, 238, 0.05);
+	border: 1px solid rgba(34, 211, 238, 0.12);
+}
+
+.mc-view-visual svg {
+	display: block;
+	width: 100%;
+	height: 136px;
+}
+
+.mc-view-title {
+	font-family: "DM Sans", sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 130%;
+	color: #f0f9ff;
+	margin-bottom: 12px;
+}
+
+.mc-view-text {
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 165%;
+	color: #A4B6C4;
+	margin-bottom: 0;
+}
+
+/* ── Card illustrations ───────────────────────
+   Un-animated styles are what reduced-motion visitors see:
+   a fully connected chart and network, and the home screen. */
+.mcv-track { fill: none; stroke: rgba(34, 211, 238, 0.26); stroke-width: 1.6; stroke-linecap: round; }
+.mcv-line { fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.mcv-box { fill: #0b3442; stroke: rgba(34, 211, 238, 0.60); }
+.mcv-fill { fill: #22d3ee; }
+.mcv-glyph { fill: none; stroke: #67e8f9; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mcv-lead { fill: #0e4a5c; stroke: #22d3ee; stroke-width: 1.8; }
+.mcv-pulse { fill: none; stroke: #22d3ee; stroke-width: 1.5; opacity: 0; transform-origin: 140px 56px; }
+.mc-view-visual text { font-family: "DM Sans", sans-serif; font-weight: 700; fill: #f0f9ff; }
+.mc-view-visual .mcv-center { font-size: 13px; text-anchor: middle; }
+.mcv-signal { fill: none; stroke: #a5f3fc; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 14 120; opacity: 0; }
+.mcv-ripple { fill: none; stroke: #22d3ee; stroke-width: 1.4; opacity: 0; }
+.mcv-screen { fill: rgba(255, 255, 255, 0.03); stroke: rgba(34, 211, 238, 0.45); stroke-width: 1.4; }
+.mcv-handle { fill: none; stroke: rgba(164, 182, 196, 0.55); stroke-width: 3; stroke-linecap: round; }
+.mcv-app-target { transform-origin: 122px 30px; }
+.mcv-tap-ring { fill: none; stroke: #f0f9ff; stroke-width: 1.8; opacity: 0; transform-origin: 122px 30px; }
+.mcv-window { opacity: 0; transform-origin: 122px 30px; }
+.mcv-sheet { fill: #092c39; stroke: #22d3ee; stroke-width: 1.4; }
+.mcv-rule { stroke: rgba(34, 211, 238, 0.28); }
+.mcv-text-bar { fill: none; stroke: rgba(240, 249, 255, 0.65); stroke-width: 3; stroke-linecap: round; }
+.mcv-bubble { fill: rgba(34, 211, 238, 0.16); }
+.mcv-bubble-reply { fill: rgba(52, 211, 153, 0.20); }
+.mcv-done { fill: #34d399; }
+.mcv-done-tick { fill: none; stroke: #04202b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mc-view-visual .mcv-status { font-size: 10.5px; }
+.mcv-finger { opacity: 0; }
+.mcv-pointer { fill: #f0f9ff; stroke: #04202b; stroke-width: 1; stroke-linejoin: round; }
+
+/* Org Chart (8s): each manager reports in to the Director, one after another */
+.mc-view-card--org :is(.mcv-line, .mcv-manager, .mcv-pulse) {
+	animation: 8s ease-in-out infinite both;
+}
+.mc-view-card--org .mcv-report-1 { animation-name: mcv-report-1; }
+.mc-view-card--org .mcv-report-2 { animation-name: mcv-report-2; }
+.mc-view-card--org .mcv-report-3 { animation-name: mcv-report-3; }
+.mc-view-card--org .mcv-report-4 { animation-name: mcv-report-4; }
+.mc-view-card--org .mcv-manager-1 { animation-name: mcv-manager-1; }
+.mc-view-card--org .mcv-manager-2 { animation-name: mcv-manager-2; }
+.mc-view-card--org .mcv-manager-3 { animation-name: mcv-manager-3; }
+.mc-view-card--org .mcv-manager-4 { animation-name: mcv-manager-4; }
+.mc-view-card--org .mcv-pulse { animation-name: mcv-director; }
+@keyframes mcv-manager-1 { 0%, 4% { opacity: 0.35; } 8%, 90% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes mcv-report-1 { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 8.1% { opacity: 1; } 20%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mcv-manager-2 { 0%, 20% { opacity: 0.35; } 24%, 90% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes mcv-report-2 { 0%, 24% { stroke-dashoffset: 1; opacity: 0; } 24.1% { opacity: 1; } 36%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mcv-manager-3 { 0%, 36% { opacity: 0.35; } 40%, 90% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes mcv-report-3 { 0%, 40% { stroke-dashoffset: 1; opacity: 0; } 40.1% { opacity: 1; } 52%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mcv-manager-4 { 0%, 52% { opacity: 0.35; } 56%, 90% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes mcv-report-4 { 0%, 56% { stroke-dashoffset: 1; opacity: 0; } 56.1% { opacity: 1; } 68%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+/* the Director pulses as each report arrives */
+@keyframes mcv-director {
+	0%, 19% { transform: scale(1); opacity: 0; }
+	20% { transform: scale(1); opacity: 0.9; }
+	23% { transform: scale(1.22); opacity: 0; }
+	23.1%, 35.9% { transform: scale(1); opacity: 0; }
+	36% { transform: scale(1); opacity: 0.9; }
+	39% { transform: scale(1.22); opacity: 0; }
+	39.1%, 51.9% { transform: scale(1); opacity: 0; }
+	52% { transform: scale(1); opacity: 0.9; }
+	55% { transform: scale(1.22); opacity: 0; }
+	55.1%, 67.9% { transform: scale(1); opacity: 0; }
+	68% { transform: scale(1); opacity: 0.9; }
+	71% { transform: scale(1.22); opacity: 0; }
+	71.1%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* Network: signals keep moving between agents */
+.mcv-signal { animation: mcv-flow 3.2s linear infinite; }
+.mcv-signal-1 { animation-delay: 0s; }
+.mcv-signal-2 { animation-delay: 0.5s; }
+.mcv-signal-3 { animation-delay: 1.0s; }
+.mcv-signal-4 { animation-delay: 1.5s; }
+.mcv-signal-5 { animation-delay: 1.8s; }
+.mcv-signal-6 { animation-delay: 2.3s; }
+.mcv-signal-7 { animation-delay: 2.8s; }
+.mcv-signal-8 { animation-delay: 0.9s; }
+@keyframes mcv-flow {
+	0% { stroke-dashoffset: 14; opacity: 1; }
+	45% { stroke-dashoffset: -100; opacity: 1; }
+	46%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+.mcv-ripple { animation: mcv-ripple 3.2s ease-out infinite; }
+.mcv-ripple-1 { animation-delay: 0s; }
+.mcv-ripple-2 { animation-delay: 2.2s; }
+.mcv-ripple-3 { animation-delay: 0.5s; }
+.mcv-ripple-4 { animation-delay: 1.0s; }
+.mcv-ripple-5 { animation-delay: 1.5s; }
+.mcv-ripple-6 { animation-delay: 2.7s; }
+.mcv-ripple-7 { animation-delay: 1.9s; }
+@keyframes mcv-ripple {
+	0% { transform: scale(1); opacity: 0.8; }
+	35%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Groups (8s): tap an agent → it opens → it gets to work */
+.mc-view-card--groups :is(.mcv-finger, .mcv-app-target, .mcv-tap-ring, .mcv-window, .mcv-msg) {
+	animation: 8s ease-in-out infinite both;
+}
+.mc-view-card--groups .mcv-finger { animation-name: mcv-finger; }
+.mc-view-card--groups .mcv-app-target { animation-name: mcv-press; }
+.mc-view-card--groups .mcv-tap-ring { animation-name: mcv-tap; }
+.mc-view-card--groups .mcv-window { animation-name: mcv-open; }
+.mc-view-card--groups .mcv-msg-1 { animation-name: mcv-msg-1; }
+.mc-view-card--groups .mcv-msg-2 { animation-name: mcv-msg-2; }
+.mc-view-card--groups .mcv-msg-3 { animation-name: mcv-msg-3; }
+@keyframes mcv-finger {
+	0%, 8% { transform: translate(56px, 54px); opacity: 0; }
+	14% { opacity: 1; }
+	24%, 31% { transform: translate(0, 0); opacity: 1; }
+	36%, 100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes mcv-press { 0%, 24% { transform: scale(1); } 27% { transform: scale(0.84); } 31%, 100% { transform: scale(1); } }
+@keyframes mcv-tap { 0%, 25% { transform: scale(0.5); opacity: 0; } 27% { transform: scale(0.8); opacity: 1; } 35%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes mcv-open {
+	0%, 32% { transform: scale(0.18); opacity: 0; }
+	42%, 88% { transform: scale(1); opacity: 1; }
+	95%, 100% { transform: scale(0.18); opacity: 0; }
+}
+@keyframes mcv-msg-1 { 0%, 45% { opacity: 0; transform: translateY(5px); } 51%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes mcv-msg-2 { 0%, 55% { opacity: 0; transform: translateY(5px); } 61%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes mcv-msg-3 { 0%, 65% { opacity: 0; transform: translateY(5px); } 71%, 100% { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+	.mc-view-visual * {
+		animation: none !important;
+	}
+}
+html.tg-calm .mc-view-visual * {
+	animation: none !important;
+}
+
+/* ==========================================================================
+   SECTION 3 — CONVERSATIONAL
+   ========================================================================== */
+.mc-chat {
+	position: relative;
+	overflow: hidden;
+	padding: 80px 0;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-chat-copy {
+	position: relative;
+	z-index: 1;
+}
+
+/* Extra breathing room from the visual — added ON TOP of Bootstrap's gutter
+   padding, never replacing it (see .mc-hero-copy). */
+@media (min-width: 992px) {
+	.mc-chat-copy {
+		padding-right: 54px;
+	}
+}
+
+.mc-chat-eyebrow {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 2.5px;
+	text-transform: uppercase;
+	color: #22d3ee;
+	margin-bottom: 16px;
+}
+
+.mc-chat-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 42px;
+	line-height: 120%;
+	letter-spacing: -1.2px;
+	color: #f0f9ff;
+	margin-bottom: 20px;
+}
+
+.mc-chat-accent {
+	color: #22d3ee;
+}
+
+.mc-chat-text {
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 175%;
+	color: #A4B6C4;
+	margin-bottom: 26px;
+	max-width: 560px;
+}
+
+.mc-chat-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 16px;
+	font-weight: 700;
+	color: #22d3ee;
+	text-decoration: none;
+	transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.mc-chat-link:hover,
+.mc-chat-link:focus {
+	color: #67e8f9;
+	gap: 14px;
+}
+
+/* ── Agent Chat visual ────────────────────────── */
+.mc-chat-visual {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-chat-image-wrap {
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 24px 60px rgba(2, 12, 18, 0.45);
+	line-height: 0;
+}
+
+.mc-chat-image {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ==========================================================================
+   SECTION 4 — ONE DASHBOARD
+   ========================================================================== */
+.mc-command {
+	position: relative;
+	overflow: hidden;
+	padding: 40px 0;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-command-copy {
+	position: relative;
+	z-index: 1;
+}
+
+/* Extra breathing room from the pills — added ON TOP of Bootstrap's gutter
+   padding, never replacing it (see .mc-hero-copy). */
+@media (min-width: 992px) {
+	.mc-command-copy {
+		padding-right: 54px;
+	}
+}
+
+.mc-command-eyebrow {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 2.5px;
+	text-transform: uppercase;
+	color: #22d3ee;
+	margin-bottom: 16px;
+}
+
+.mc-command-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 42px;
+	line-height: 120%;
+	letter-spacing: -1.2px;
+	color: #f0f9ff;
+	margin-bottom: 20px;
+}
+
+.mc-command-accent {
+	color: #22d3ee;
+}
+
+.mc-command-text {
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 175%;
+	color: #A4B6C4;
+	margin-bottom: 0;
+	max-width: 560px;
+}
+
+/* ── Capability pills ─────────────────────────── */
+.mc-command-list {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-command-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 13px 24px;
+	border-radius: 50px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	color: #e2e8f0;
+	white-space: nowrap;
+}
+
+.mc-command-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: #22d3ee;
+	flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 4.5 — LATEST INSIGHTS / BLOG
+   ========================================================================== */
+.mc-blog {
+	position: relative;
+	overflow: hidden;
+	padding: 20px 0 80px;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-blog-header {
+	max-width: 640px;
+	margin: 0 auto 50px;
+	position: relative;
+	z-index: 1;
+}
+
+.mc-blog-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 36px;
+	line-height: 120%;
+	letter-spacing: -1px;
+	color: #f0f9ff;
+	margin-bottom: 14px;
+}
+
+.mc-blog-text {
+	font-size: 16.5px;
+	font-weight: 400;
+	line-height: 170%;
+	color: #A4B6C4;
+	margin-bottom: 0;
+}
+
+.mc-blog-grid {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-blog-card {
+	display: flex;
+	flex-direction: column;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.01) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	box-shadow: 0 8px 28px rgba(2, 12, 18, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	text-decoration: none;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+a.mc-blog-card:hover {
+	border-color: rgba(34, 211, 238, 0.35);
+	box-shadow: 0 12px 36px rgba(2, 12, 18, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mc-blog-img {
+	display: block;
+	width: 100%;
+	height: 260px;
+	object-fit: cover;
+}
+
+.mc-blog-body {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	padding: 24px 26px 26px;
+}
+
+.mc-blog-badge {
+	display: inline-flex;
+	align-self: flex-start;
+	background: rgba(34, 211, 238, 0.12);
+	border: 1px solid rgba(34, 211, 238, 0.30);
+	color: #22d3ee;
+	font-size: 0.875rem;
+	font-weight: 500;
+	padding: 6px 12px;
+	border-radius: 24px;
+	margin-bottom: 14px;
+}
+
+.mc-blog-title {
+	font-size: 1.2rem;
+	font-weight: 700;
+	line-height: 150%;
+	color: #f0f9ff;
+	margin-bottom: 0;
+}
+
+.mc-blog-featured .mc-blog-title {
+	font-size: 1.35rem;
+}
+
+.mc-blog-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	align-self: flex-start;
+	font-weight: 700;
+	font-size: 0.90rem;
+	color: #22d3ee;
+	margin-top: auto;
+	padding-top: 18px;
+	transition: color 0.25s ease, gap 0.25s ease;
+}
+
+a.mc-blog-card:hover .mc-blog-link {
+	color: #67e8f9;
+	gap: 12px;
+}
+
+.mc-blog-side {
+	gap: 1.25rem;
+}
+
+.mc-blog-compact {
+	flex: 1 1 0;
+	justify-content: center;
+}
+
+.mc-blog-compact .mc-blog-body {
+	justify-content: center;
+	padding: 24px 26px;
+}
+
+.mc-blog-compact .mc-blog-title {
+	font-size: 1.05rem;
+	padding-bottom: 4px;
+}
+
+@media (max-width: 991px) {
+	.mc-blog-img {
+		height: 220px;
+	}
+	.mc-blog-compact {
+		flex: 0 0 auto;
+	}
+	.mc-blog-heading {
+		font-size: 30px;
+	}
+}
+
+/* ==========================================================================
+   SECTION 4.6 — CASE STUDIES
+   ========================================================================== */
+.mc-proof {
+	position: relative;
+	overflow: hidden;
+	padding: 20px 0 80px;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-proof-header {
+	max-width: 640px;
+	margin: 0 auto 50px;
+	position: relative;
+	z-index: 1;
+}
+
+.mc-proof-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 700;
+	font-size: 36px;
+	line-height: 120%;
+	letter-spacing: -1px;
+	color: #f0f9ff;
+	margin-bottom: 14px;
+}
+
+.mc-proof-text {
+	font-size: 16.5px;
+	font-weight: 400;
+	line-height: 170%;
+	color: #A4B6C4;
+	margin-bottom: 0;
+}
+
+.mc-proof-grid {
+	position: relative;
+	z-index: 1;
+}
+
+.mc-proof-card {
+	display: flex;
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.01) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	box-shadow: 0 8px 28px rgba(2, 12, 18, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	text-decoration: none;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+a.mc-proof-card:hover {
+	border-color: rgba(34, 211, 238, 0.35);
+	box-shadow: 0 12px 36px rgba(2, 12, 18, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mc-proof-card-horizontal {
+	flex-direction: row;
+	align-items: stretch;
+}
+
+.mc-proof-card-horizontal .mc-proof-media {
+	flex: 0 0 38%;
+	max-width: 38%;
+}
+
+.mc-proof-card-horizontal .mc-proof-body {
+	flex: 1;
+	padding: 22px 24px;
+}
+
+.mc-proof-card-featured {
+	flex-direction: column;
+}
+
+.mc-proof-card-featured .mc-proof-media-featured {
+	width: 100%;
+	height: 240px;
+}
+
+.mc-proof-card-featured .mc-proof-body {
+	padding: 26px 28px 28px;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.mc-proof-media {
+	position: relative;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.mc-proof-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.mc-proof-body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.mc-proof-title {
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 140%;
+	color: #f0f9ff;
+	margin-bottom: 10px;
+}
+
+.mc-proof-card-featured .mc-proof-title {
+	font-size: 1.35rem;
+}
+
+.mc-proof-desc {
+	font-size: 0.92rem;
+	font-weight: 400;
+	line-height: 1.6;
+	color: #A4B6C4;
+	margin-bottom: 14px;
+}
+
+.mc-proof-link {
+	display: inline-flex;
+	align-self: flex-start;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	font-size: 0.90rem;
+	color: #22d3ee;
+	margin-top: auto;
+	transition: color 0.25s ease, gap 0.25s ease;
+}
+
+a.mc-proof-card:hover .mc-proof-link {
+	color: #67e8f9;
+	gap: 12px;
+}
+
+.mc-proof-cta .mc-proof-cta-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #0C6983 !important;
+	border: none;
+	color: #fff !important;
+	font-weight: 600;
+	font-size: 1rem;
+	padding: 14px 28px !important;
+	border-radius: 8px !important;
+	text-decoration: none;
+	transition: background-color 0.25s ease;
+}
+
+.mc-proof-cta .mc-proof-cta-btn:hover {
+	background-color: #0a5b71 !important;
+}
+
+@media (max-width: 767px) {
+	.mc-proof-card-horizontal {
+		flex-direction: column;
+	}
+	.mc-proof-card-horizontal .mc-proof-media {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 991px) {
+	.mc-proof-heading {
+		font-size: 30px;
+	}
+}
+
+/* ==========================================================================
+   SECTION 5 — CLOSING CTA
+   ========================================================================== */
+.mc-cta {
+	position: relative;
+	overflow: hidden;
+	padding: 40px 0 90px;
+	background: transparent;
+	font-family: "DM Sans", sans-serif;
+}
+
+.mc-cta-card {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding: 62px 40px 66px;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.01) 100%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	        backdrop-filter: blur(12px) saturate(140%);
+	box-shadow: 0 8px 28px rgba(2, 12, 18, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mc-cta-heading {
+	font-family: "DM Sans", sans-serif;
+	font-weight: 400;
+	font-size: 44px;
+	line-height: 125%;
+	letter-spacing: -1.2px;
+	color: #f0f9ff;
+	margin-bottom: 16px;
+}
+
+.mc-cta-accent {
+	font-weight: 700;
+	color: #22d3ee;
+}
+
+.mc-cta-text {
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 165%;
+	color: #A4B6C4;
+	margin: 0 auto 30px;
+	max-width: 640px;
+}
+
+.mc-cta-buttons {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1399px) {
+	.mc-hero-headline {
+		font-size: 52px;
+	}
+}
+
+@media (max-width: 1199px) {
+	.mc-hero-headline {
+		font-size: 44px;
+		letter-spacing: -1.2px;
+	}
+
+	.mc-hero-description {
+		max-width: 100%;
+	}
+
+	.mc-views-heading {
+		font-size: 36px;
+	}
+
+	.mc-chat-heading {
+		font-size: 36px;
+	}
+
+	.mc-command-heading {
+		font-size: 36px;
+	}
+
+	.mc-cta-heading {
+		font-size: 38px;
+	}
+
+	.mc-command-pill {
+		padding: 11px 18px;
+		font-size: 14px;
+	}
+
+	.mc-view-card {
+		padding: 26px 22px 30px;
+	}
+}
+
+@media (max-width: 991px) {
+	.mc-hero {
+		padding: 120px 0 70px;
+	}
+
+	.mc-hero-headline {
+		font-size: 40px;
+		letter-spacing: -1px;
+	}
+
+	.mc-views {
+		padding: 65px 0;
+	}
+
+	.mc-views-heading {
+		font-size: 32px;
+		letter-spacing: -0.8px;
+	}
+
+	.mc-views-header {
+		margin-bottom: 34px;
+	}
+
+	.mc-chat {
+		padding: 65px 0;
+	}
+
+	.mc-chat-heading {
+		font-size: 32px;
+		letter-spacing: -0.8px;
+	}
+
+	.mc-chat-text {
+		max-width: 100%;
+	}
+
+	.mc-command {
+		padding: 65px 0;
+	}
+
+	.mc-command-heading {
+		font-size: 32px;
+		letter-spacing: -0.8px;
+	}
+
+	.mc-cta {
+		padding: 30px 0 70px;
+	}
+
+	.mc-cta-card {
+		padding: 48px 30px 52px;
+	}
+
+	.mc-cta-heading {
+		font-size: 32px;
+		letter-spacing: -0.8px;
+	}
+
+	.mc-command-text {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 767px) {
+	.mc-hero {
+		padding: 105px 0 55px;
+	}
+
+	.mc-hero-eyebrow {
+		font-size: 12px;
+		letter-spacing: 2px;
+		margin-bottom: 16px;
+	}
+
+	.mc-hero-badge {
+		font-size: 13px;
+		padding: 8px 16px;
+		margin-bottom: 22px;
+	}
+
+	.mc-hero-headline {
+		font-size: 32px;
+		letter-spacing: -0.6px;
+		margin-bottom: 20px;
+	}
+
+	.mc-hero-description {
+		font-size: 16px;
+		margin-bottom: 28px;
+	}
+
+	.mc-hero-buttons {
+		gap: 12px;
+	}
+
+	.mc-btn-primary,
+	.mc-btn-secondary {
+		padding: 13px 24px;
+		font-size: 14px;
+	}
+
+	.mc-views {
+		padding: 50px 0;
+	}
+
+	.mc-views-eyebrow {
+		font-size: 12px;
+		letter-spacing: 2px;
+		margin-bottom: 14px;
+	}
+
+	.mc-views-heading {
+		font-size: 28px;
+		letter-spacing: -0.5px;
+	}
+
+	.mc-views-intro {
+		font-size: 16px;
+	}
+
+	.mc-view-visual {
+		margin-bottom: 20px;
+	}
+
+	.mc-chat {
+		padding: 50px 0;
+	}
+
+	.mc-chat-eyebrow {
+		font-size: 12px;
+		letter-spacing: 2px;
+		margin-bottom: 14px;
+	}
+
+	.mc-chat-heading {
+		font-size: 28px;
+		letter-spacing: -0.5px;
+	}
+
+	.mc-chat-text {
+		font-size: 16px;
+		margin-bottom: 22px;
+	}
+
+	.mc-command {
+		padding: 50px 0;
+	}
+
+	.mc-command-eyebrow {
+		font-size: 12px;
+		letter-spacing: 2px;
+		margin-bottom: 14px;
+	}
+
+	.mc-command-heading {
+		font-size: 28px;
+		letter-spacing: -0.5px;
+	}
+
+	.mc-command-text {
+		font-size: 16px;
+	}
+
+	.mc-command-pill {
+		padding: 10px 16px;
+		font-size: 14px;
+		white-space: normal;
+	}
+
+	.mc-cta {
+		padding: 20px 0 55px;
+	}
+
+	.mc-cta-card {
+		padding: 36px 20px 40px;
+	}
+
+	.mc-cta-heading {
+		font-size: 26px;
+		letter-spacing: -0.5px;
+	}
+
+	.mc-cta-text {
+		font-size: 15px;
+		margin-bottom: 24px;
+	}
+
+	.mc-cta-buttons {
+		gap: 12px;
+	}
+}
+
+@media (max-width: 575px) {
+	.mc-hero-headline {
+		font-size: 28px;
+	}
+
+	.mc-hero-buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.mc-btn-primary,
+	.mc-btn-secondary {
+		width: 100%;
+		justify-content: center;
+	}
+}

@@ -1,0 +1,81 @@
+/*
+ * "How Scout EIS Works": five steps beside a picture that stays in view. Only the pictures move, and only the one
+ * showing, while on screen (data-play). Steps you are not reading are dimmed on computers.
+ */
+.ew.ew { overflow: clip; padding: 0; }
+.ew-play { padding: 88px 0 96px; }
+.ew-defs { position: absolute; }
+.ew.ew :is(h2, h3, p, ol) { margin: 0; padding: 0; font-family: var(--sc-text); }
+.ew-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 80px; }
+.ew-head { margin-bottom: 30px; }
+.ew.ew .ew-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; padding: 9px 17px; border: 1px solid rgba(139, 233, 251, 0.28); border-radius: 99px; background: rgba(56, 213, 245, 0.1); color: #8be9fb; font-size: 14px; font-weight: 500; line-height: 1.64; }
+.ew.ew h2 { color: #fff !important; font-size: clamp(30px, 3.1vw, 44px) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: -0.03em !important; }
+.ew.ew .ew-lead { margin-top: 16px; color: #c8d7df; font-size: 18px; line-height: 1.6; }
+
+.ew-steps { list-style: none; }
+.ew-steps li { display: flex; flex-direction: column; justify-content: center; min-height: 430px; border-top: 1px solid rgba(139, 233, 251, 0.18); opacity: 0.5; transition: opacity 0.4s; }
+.ew-steps .is-current { opacity: 1; }
+.ew.ew .ew-number { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; color: #8be9fb; font-size: 15px; font-weight: 600; }
+.ew-number span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(150deg, #23a0bf, #0c6983); color: #fff; font-size: 20px; }
+.ew.ew h3 { color: #fff; font-size: 30px; font-weight: 600 !important; line-height: 1.26; letter-spacing: -0.034em; }
+.ew.ew .ew-text { max-width: 54ch; margin-top: 10px; color: #c8d7df; font-size: 17px; line-height: 1.64; text-wrap: pretty; }
+
+.ew-screen { position: sticky; top: 110px; height: min(600px, 100vh - 140px); border-radius: 36px; background: linear-gradient(150deg, #15566c, #0b2f3f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 50px 80px -46px #000; }
+.ew-frame { position: absolute; inset: 24px 24px 62px; padding: 44px; border-radius: 24px; background: #0a2836; opacity: 0; transition: opacity 0.5s; }
+.ew-frame.is-current { opacity: 1; }
+.ew-progress { position: absolute; right: 24px; bottom: 27px; left: 24px; display: flex; gap: 8px; }
+.ew-progress i { flex: 1; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.16); transition: background-color 0.4s; }
+.ew-progress .is-done { background: #38d5f5; }
+.ew-inline { display: none; }
+
+.ew-picture { display: block; width: 100%; height: 100%; overflow: visible; }
+.ew-lt { fill: #e4f1f6; font: 600 15px var(--sc-text); }
+.ew-lg { fill: #fff; font-size: 17px; }
+.ew-hv { fill: #ffd9cf; font-size: 16px; }
+.ew-co { fill: #ffb3a2; }
+.ew-dk { fill: #3a2a02; }
+.ew-run { stroke-linecap: round; stroke-dasharray: 9 300; stroke-dashoffset: 10; opacity: 0; }
+.ew-pu, .ew-bl, .ew-al, .ew-ga, .ew-in { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.ew-run { animation: ew-run 6s linear infinite; }
+	.ew-pu { animation: ew-pulse 3s ease-in-out infinite; }
+	.ew-in { animation: ew-in 6s var(--sc-ease) infinite backwards; }
+	.ew-ga { animation: ew-gather 7s var(--sc-ease) infinite backwards; }
+	.ew-bl { animation: ew-blast 4s ease-out infinite; }
+	.ew-fo { stroke-dasharray: 100; animation: ew-forecast 7s var(--sc-ease) infinite; }
+	.ew-bd { animation: ew-band 7s infinite; }
+	.ew-al { animation: ew-alert 7s infinite; }
+	.ew-rk { animation: ew-rank 8s var(--sc-ease) infinite; }
+	.ew-play:not([data-play]) *, .ew-frame:not(.is-current) * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) { .ew :is(li, .ew-frame, i) { transition: none; } }
+@keyframes ew-run { 0% { stroke-dashoffset: 9; opacity: 0; } 3%, 34% { opacity: 1; } 38%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes ew-pulse { 50% { transform: scale(1.08); } }
+@keyframes ew-in { 0%, 30%, 100% { opacity: 0.25; } 44%, 92% { opacity: 1; } }
+@keyframes ew-gather { 0%, 100% { transform: translate(var(--dx), var(--dy)); } 28%, 88% { transform: none; } }
+@keyframes ew-blast { 0% { transform: scale(0.7); } 60%, 100% { transform: none; } }
+@keyframes ew-forecast { 0%, 12% { stroke-dashoffset: 100; } 46%, 100% { stroke-dashoffset: 0; } }
+@keyframes ew-band { 0%, 20% { opacity: 0; } 50%, 100% { opacity: 0.2; } }
+@keyframes ew-alert { 0%, 38% { opacity: 0; } 48%, 100% { opacity: 1; } }
+@keyframes ew-rank { 0%, 14%, 100% { transform: translateY(var(--fy)); } 32%, 92% { transform: none; } }
+
+@media (max-width: 1180px) { .ew-split { gap: 44px; } }
+@media (max-width: 991px) {
+	.ew-play { padding: 72px 0; }
+	.ew-split { display: block; }
+	.ew-side { display: none; }
+	.ew-head { text-align: center; }
+	.ew-steps li { min-height: 0; padding: 36px 0; opacity: 1; }
+	.ew-steps li:last-child { padding-bottom: 0; }
+	.ew.ew h3 { font-size: 26px; }
+	.ew-inline { display: block; height: 330px; margin-top: 24px; padding: 26px; border-radius: 24px; background: #0a2836; }
+}
+@media (max-width: 680px) {
+	.ew-play { padding: 56px 0; }
+	.ew.ew h3 { font-size: 23px; }
+	.ew.ew .ew-text { font-size: 16.5px; }
+	.ew-inline { height: auto; padding: 18px 12px; }
+	.ew-lt { font-size: 16.5px; }
+	.ew-lg { font-size: 19px; }
+}

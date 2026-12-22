@@ -1,0 +1,47 @@
+/*
+ * Agent Studio "Governed by default": the control check. Scoped to .gc (avoid "panel" and "card" in
+ * class names: old page rules target them); the doubled .gc.gc and the few !important rules are there
+ * to win over the older page stylesheets.
+ */
+.gc.gc { container-type: inline-size; padding: 96px 0 !important; }
+.gc.gc :is(h2, p, ul, li) { margin: 0; padding: 0; }
+.gc.gc ul { list-style: none; }
+.gc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+
+.gc-check { padding: 14px 40px 34px; border: 1px solid rgba(139, 233, 251, 0.3); border-radius: 36px; background: radial-gradient(70% 45% at 50% 14%, rgba(56, 213, 245, 0.42), transparent 75%), linear-gradient(165deg, #10465b, #081f2c); box-shadow: 0 50px 90px -40px #000; }
+.gc-art { height: 270px; }
+.gc-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gc.gc .gc-controls li { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 0; color: var(--sc-ink); font-size: 18px; font-weight: 600; line-height: 1.4; }
+.gc.gc .gc-controls li + li { border-top: 1px solid var(--sc-line); }
+.gc-tick { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sc-teal); color: #04202b; }
+.gc-tick svg { width: 20px; height: 20px; stroke-width: 2.6; }
+
+.gc.gc .gc-eyebrow { margin-bottom: 14px; color: var(--sc-teal); font-size: 15px; font-weight: 600; }
+.gc.gc h2 { color: var(--sc-ink) !important; font: 600 clamp(30px, 3.7vw, 54px)/1.16 var(--sc-display) !important; letter-spacing: -0.035em !important; text-wrap: balance; }
+.gc.gc h2 span { color: var(--sc-teal); }
+.gc.gc .gc-lead { max-width: 56ch; margin-top: 18px; color: var(--sc-body); font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+.gc.gc .gc-numbers { margin-top: 34px; }
+.gc.gc .gc-numbers li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 0; color: #d3e2ea; font-size: 18px; line-height: 1.45; }
+.gc.gc .gc-numbers li + li { border-top: 1px solid var(--sc-line); }
+.gc-numbers b { color: var(--sc-teal); font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -0.055em; }
+
+@container (max-width: 1080px) {
+	.gc-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.gc-copy { order: -1; }
+}
+@container (max-width: 680px) {
+	.gc-layout { gap: 28px; }
+	.gc-check { padding: 6px 20px 18px; border-radius: 26px; }
+	.gc-art { height: 200px; }
+	.gc.gc .gc-controls li { font-size: 16.8px; }
+	.gc.gc .gc-lead { margin-top: 14px; font-size: 16.8px; }
+	.gc.gc .gc-numbers { margin-top: 20px; }
+	.gc.gc .gc-numbers li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 14px 0; font-size: 16.5px; }
+	.gc-numbers b { font-size: 48px; }
+}
+@media (max-width: 767px) { .gc.gc { padding: 64px 0 !important; } }
+@media (prefers-reduced-motion: no-preference) {
+	.is-waiting .gc-tick { transform: scale(0.72); background: #24495a; color: #7d94a3; }
+	.is-ticking .gc-tick { animation: gc-tick 0.5s var(--sc-ease) both; }
+	@keyframes gc-tick { from { transform: scale(0.72); background: #24495a; color: #7d94a3; } 60% { transform: scale(1.14); } }
+}
