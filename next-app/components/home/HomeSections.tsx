@@ -28,40 +28,36 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 export function Hero() {
   return (
     <section className="h-hero" id="main-content">
-      <div className="sc-wrap h-hero-grid">
-        <div className="h-hero-copy">
-          <h1 className="sc-kicker">Governing AI agents responsibly</h1>
-          <h2 className="h-hero-title">Build, Deploy &amp; Command AI Agents <span className="sc-tint">With Confidence</span></h2>
-          <p className="sc-lead">
-            Scout is a governed AI platform for <strong>governing AI agents responsibly</strong>, helping organizations confidently build, deploy, and command AI agents from a centralized Mission Control. Whether you&apos;re identifying your first AI use case, building intelligent agents, or transforming operational data into action, Scout provides the <strong>governance, visibility, and control</strong> to make AI work — responsibly.
-          </p>
-          <div className="h-hero-cta">
-            <DemoButton>Schedule a Demo<Icon name="arrow" /></DemoButton>
-            <TrialButton>Explore the Platform</TrialButton>
-          </div>
-          <ul className="h-hero-points">
-            <li><Icon name="check" />Explainable AI</li>
-            <li><Icon name="shield" />Enterprise-grade security</li>
-            <li><Icon name="eye" />Full auditability</li>
-          </ul>
+      <video className="h-hero-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+        <source src="/Images/Home-Hero.webm" type="video/webm" />
+      </video>
+      <div className="h-hero-shade" aria-hidden="true" />
+      <div className="sc-wrap h-hero-copy">
+        <div className="h-hero-badge"><h1>Governing AI agents responsibly</h1></div>
+        <h2 className="h-hero-title">Build, Deploy &amp;<br />Command AI Agents <span>With Confidence</span></h2>
+        <p className="h-hero-desc">
+          Scout is a governed AI platform for <strong>governing AI agents responsibly</strong>, helping organizations confidently build, deploy, and command AI agents from a centralized Mission Control.
+        </p>
+        <div className="h-hero-cta">
+          <DemoButton className="h-hero-btn h-hero-btn-primary">Schedule a Demo<Icon name="arrow" /></DemoButton>
+          <TrialButton className="h-hero-btn h-hero-btn-ghost">Explore the Platform</TrialButton>
         </div>
-        <div className="h-hero-art">
-          <Crosshair />
-          <img src="/Images/gartner-badge.webp" alt="Scout recognized as a Cool Vendor by Gartner in the “Coolest Vendor Innovations in AI for IT Operations, 2026” report" width={590} height={471} fetchPriority="high" />
-        </div>
-      </div>
-      <div className="sc-wrap h-trust">
-        <div className="h-trust-head">
-          <p>Trusted by teams adopting AI across enterprises, SaaS, and cloud-first organizations.</p>
-          <p>Trusted and certified</p>
-        </div>
-        <ul>
-          {trust.map((t) => {
-            const body = <><img src={t.image} alt="" width={56} height={44} /><span><strong>{t.title}</strong>{t.text}</span></>;
-            return <li key={t.title}>{t.href ? <a href={t.href} target="_blank" rel="noopener">{body}</a> : <div>{body}</div>}</li>;
-          })}
+        <ul className="h-hero-points">
+          <li><span><Icon name="check" /></span>Explainable AI</li>
+          <li><span><Icon name="shield" /></span>Enterprise-grade security</li>
+          <li><span><Icon name="eye" /></span>Full auditability</li>
         </ul>
+        <div className="h-hero-gartner">
+          <div className="h-hero-gartner-mark"><strong>Gartner<sup>.</sup></strong><span>COOL<br />VENDOR</span><em>2026</em></div>
+          <p>Scout recognized as a <strong>Cool Vendor by Gartner</strong> in &ldquo;Coolest Vendor Innovations in AI for IT Operations, 2026&rdquo; report</p>
+        </div>
       </div>
+      <ul className="sc-wrap h-trust" aria-label="Trusted and certified">
+        {trust.map((t) => {
+          const body = <><strong>{t.title}</strong> <span>{t.text}</span></>;
+          return <li key={t.title}>{t.href ? <a href={t.href} target="_blank" rel="noopener">{body}</a> : body}</li>;
+        })}
+      </ul>
     </section>
   );
 }
