@@ -39,6 +39,3 @@ $(document).ready(function () {
             $("#ai-description").html(slideContents[currentSlide].description);
           });
         });
-  $slider.on('afterChange', function() {
-    $slider.slick('slickPlay');
-  });

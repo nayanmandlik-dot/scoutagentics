@@ -1,4 +1,5 @@
-document.getElementById("viewMoreBtn").addEventListener("click", function(e) 
+// The button is not on every page that loads this script.
+document.getElementById("viewMoreBtn")?.addEventListener("click", function(e) 
    {
   e.preventDefault();
   const extraBlogs = document.querySelectorAll(".extra-blog");

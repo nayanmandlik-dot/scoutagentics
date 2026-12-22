@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function() {
     var carouselElement = document.getElementById('testimonialCarousel');
+    if (!carouselElement) return; // not every page with this script has the carousel
     var carouselInstance = null;
 
     function toggleCarousel() {

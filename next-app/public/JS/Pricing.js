@@ -11,5 +11,8 @@ function updatePrices() {
     });
   }
   
-  document.getElementById('priceToggle').addEventListener('change', updatePrices);
-  updatePrices();
+  // The monthly/yearly switch is not on the current pricing page.
+  if (document.getElementById('priceToggle')) {
+    document.getElementById('priceToggle').addEventListener('change', updatePrices);
+    updatePrices();
+  }
