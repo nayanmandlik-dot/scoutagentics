@@ -1,0 +1,9 @@
+/* Moving parts of the 3D scenes. They run only inside a PlayInView that is on screen (data-play). */
+.scene-run { stroke-linecap: round; stroke-dasharray: 10 300; stroke-dashoffset: 11; }
+@media (prefers-reduced-motion: no-preference) {
+	.scene-run { animation: scene-run 4s linear infinite paused; }
+	.scene-bob { animation: scene-bob 6s ease-in-out infinite paused; }
+	[data-play] :is(.scene-run, .scene-bob) { animation-play-state: running; }
+}
+@keyframes scene-run { to { stroke-dashoffset: -102; } }
+@keyframes scene-bob { 50% { transform: translateY(-7px); } }

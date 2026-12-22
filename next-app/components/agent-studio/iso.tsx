@@ -9,6 +9,15 @@ const COLORS = {
   ghost: { top: 'rgba(56,213,245,.05)', left: 'rgba(56,213,245,.03)', right: 'rgba(56,213,245,.03)', edge: 'rgba(139,233,251,.55)' },
   plan: { top: 'rgba(56,213,245,.16)', left: 'rgba(56,213,245,.09)', right: 'rgba(56,213,245,.09)', edge: 'rgba(166,239,252,.95)' },
   dome: { top: 'rgba(166,239,252,.22)', left: 'rgba(56,213,245,.1)', right: 'rgba(56,213,245,.17)', edge: 'rgba(166,239,252,.9)' },
+  pane: { top: 'rgba(166,239,252,.38)', left: 'rgba(56,213,245,.16)', right: 'rgba(56,213,245,.24)', edge: 'rgba(166,239,252,.7)' },
+  incident: { top: '#ffd0c4', left: '#ff8f78', right: '#c9543d', edge: 'none' },
+  forecast: { top: 'rgba(251,191,36,.35)', left: 'rgba(251,191,36,.16)', right: 'rgba(251,191,36,.24)', edge: 'rgba(253,214,110,.9)' },
+  pale: { top: '#f3fcfe', left: '#c9e9f1', right: '#8dbccb', edge: 'none' },
+  mid: { top: '#2b8aa6', left: '#1b657d', right: '#114a5e', edge: 'none' },
+  amber: { top: '#ffe08a', left: '#fbbf24', right: '#b9820f', edge: 'none' },
+  green: { top: '#d6ffe3', left: '#86ecaa', right: '#3c9f64', edge: 'none' },
+  violet: { top: '#e6d2ff', left: '#bd92f5', right: '#7a52b3', edge: 'none' },
+  pink: { top: '#ffd3f8', left: '#f592e4', right: '#b0529f', edge: 'none' },
   glass: { top: 'rgba(166,239,252,.55)', left: 'rgba(56,213,245,.16)', right: 'rgba(56,213,245,.24)', edge: 'rgba(166,239,252,.7)' },
 };
 export type Look = keyof typeof COLORS;
@@ -20,7 +29,7 @@ export function Box({ x, y, z = 0, w, d, h, look }: { x: number; y: number; z?: 
   const c = COLORS[look];
   const [X, Y, Z] = [x + w, y + d, z + h];
   return (
-    <g stroke={c.edge} strokeWidth={1.2} strokeLinejoin="round" strokeDasharray={look === 'ghost' ? '4 4' : undefined}>
+    <g stroke={c.edge} strokeWidth={1.2} strokeLinejoin="round" strokeDasharray={look === 'ghost' || look === 'forecast' ? '4 4' : undefined}>
       <polygon points={points([at(x, Y, Z), at(X, Y, Z), at(X, Y, z), at(x, Y, z)])} fill={c.left} />
       <polygon points={points([at(X, y, Z), at(X, Y, Z), at(X, Y, z), at(X, y, z)])} fill={c.right} />
       <polygon points={points([at(x, y, Z), at(X, y, Z), at(X, Y, Z), at(x, Y, Z)])} fill={c.top} />
