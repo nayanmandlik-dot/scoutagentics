@@ -4,7 +4,7 @@ import { RevealOnScroll } from '../../../../components/ds/Motion';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import ContactModal from '../../../../components/modals/ContactModal';
 import SiteFooter from '../../../../components/site/SiteFooter';
-import PolicyBanner from '../../../../components/sections/PolicyBanner';
+import { LegalCard, LegalHero, LegalStack } from '../../../../components/sections/LegalDoc';
 import { SCRIPTS } from '../../../../lib/site-scripts';
 import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
@@ -40,15 +40,10 @@ export default function Page() {
         <SiteHeader />
       </div>
       <main className="pg pg-article" id="pg-legalnotice">
-      <div className="policy-bg-wrap">
-        <PolicyBanner title={'Intellectual Property & Rights Notice'} />
-        <section className="privacy-policy">
-          <div className="container">
-            <div className="alldata">
-              <ol type="1" className="pt-4">
-                <li className="main-title pb-2">
-                  Ownership of Content
-                </li>
+        <div className="policy-bg-wrap ldoc">
+          <LegalHero title={'Intellectual Property & Rights Notice'} meta="Last updated: November 2026" />
+          <LegalStack>
+              <LegalCard id="ownership" num={1} title="Ownership of Content">
                 <p>
                   {"All content associated with Scout— including software, algorithms, scoring systems, documentation, designs, workflows, brand assets, agent personas, naming conventions, training materials, and visual depictions — is the exclusive property of A&I Solutions, Inc. unless explicitly stated otherwise."}
                 </p>
@@ -58,16 +53,15 @@ export default function Page() {
                 <p>
                   Unauthorized reproduction, distribution, modification, or creation of derivative works is strictly prohibited.
                 </p>
-                <li className="main-title pb-2">
-                  {"Trademarks & Service Marks"}
-                </li>
+              </LegalCard>
+              <LegalCard id="trademarks" num={2} title={"Trademarks & Service Marks"}>
                 <p>
                   {"The following names, marks, and brand identities are trademarks or service marks of "}
                   <b>
                     {"A&I Solutions, Inc.:"}
                   </b>
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     Scout™
                   </li>
@@ -90,9 +84,8 @@ export default function Page() {
                 <p>
                   {"Use of A&I Solutions trademarks without written authorization is prohibited and may constitute infringement and unfair competition."}
                 </p>
-                <li className="main-title pb-2">
-                  {"Proprietary Agent Personas & Family Series Marks"}
-                </li>
+              </LegalCard>
+              <LegalCard id="agent-personas" num={3} title={"Proprietary Agent Personas & Family Series Marks"}>
                 <p>
                   {"Scout’s agents — including their names, lore, design identities, graphical representations, and textual personalities — are protected under a "}
                   <strong>
@@ -106,7 +99,7 @@ export default function Page() {
                 <p>
                   No third party may:
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     Create derivative agents
                   </li>
@@ -120,13 +113,12 @@ export default function Page() {
                     Reskin or white-label Scout agents without written authorization
                   </li>
                 </ul>
-                <li className="main-title pb-2">
-                  Trade Secrets
-                </li>
+              </LegalCard>
+              <LegalCard id="trade-secrets" num={4} title="Trade Secrets">
                 <p>
                   The following categories are protected as trade secrets under applicable U.S. and international law:
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     The logic, mathematics, and factors used in the AI² scoring system
                   </li>
@@ -146,22 +138,20 @@ export default function Page() {
                 <p>
                   Reverse engineering or attempting to recreate these systems from observed output is strictly prohibited.
                 </p>
-                <li className="main-title pb-2">
-                  Copyright
-                </li>
+              </LegalCard>
+              <LegalCard id="copyright" num={5} title="Copyright">
                 <p>
                   All narratives, training materials, specifications, presentations, screenshots, UI mockups, reports, documentation, and illustrations related to Scout — whether printed, digital, spoken, video, or visual — are protected under U.S. and international copyright law
                 </p>
                 <p>
                   No portion may be copied or reused without explicit permission.
                 </p>
-                <li className="main-title pb-2">
-                  Patents
-                </li>
+              </LegalCard>
+              <LegalCard id="patents" num={6} title="Patents">
                 <p>
                   Scout technology is protected by one or more U.S. patent filings.Current active filing:
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     U.S. Patent Application Pending: 66890549
                   </li>
@@ -169,13 +159,12 @@ export default function Page() {
                 <p>
                   Additional filings may exist that are not publicly disclosed.
                 </p>
-                <li className="main-title pb-2">
-                  Permitted Use
-                </li>
+              </LegalCard>
+              <LegalCard id="permitted-use" num={7} title="Permitted Use">
                 <p>
                   You may:
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     View and share publicly published marketing materials without modification
                   </li>
@@ -189,7 +178,7 @@ export default function Page() {
                 <p>
                   You may not:
                 </p>
-                <ul className="mb-3" style={{"listStyleType":"disc","marginLeft":"10px"}}>
+                <ul>
                   <li>
                     Resell, redistribute, or modify Scout content
                   </li>
@@ -203,18 +192,16 @@ export default function Page() {
                     Incorporate Scout technologies in other products without written consent
                   </li>
                 </ul>
-                <li className="main-title pb-2">
-                  Partner Use
-                </li>
+              </LegalCard>
+              <LegalCard id="partner-use" num={8} title="Partner Use">
                 <p>
                   Authorized partners (including AWS, SI/VAR partners, OEM distributors, and aZiliate licensors) may use approved brand and product assets only according to written agreements on file.
                 </p>
                 <p>
                   Any use of assets outside the scope of partnership agreements violates this policy and may result in immediate termination of all licenses and privileges.
                 </p>
-                <li className="main-title pb-2">
-                  Reporting Violations
-                </li>
+              </LegalCard>
+              <LegalCard id="reporting-violations" num={9} title="Reporting Violations">
                 <p>
                   {"Suspected misuse of Scout intellectual property can be reported to: "}
                   <a href="mailto:legal@scoutagentics.com">
@@ -224,20 +211,14 @@ export default function Page() {
                 <p>
                   {"A&I Solutions responds to all infringement reports and reserves the right to pursue civil and criminal remedies."}
                 </p>
-                <li className="main-title pb-2">
-                  Reservation of Rights
-                </li>
+              </LegalCard>
+              <LegalCard id="reservation-of-rights" num={10} title="Reservation of Rights">
                 <p>
                   {"A&I Solutions reserves all intellectual property rights not expressly granted in writing. No waiver of rights may be inferred from lack of enforcement."}
                 </p>
-              </ol>
-            </div>
-            <span style={{"fontSize":"18px","color":"rgb(61, 61, 61)"}}>
-              Last updated: November 2026
-            </span>
-          </div>
-        </section>
-      </div>
+              </LegalCard>
+          </LegalStack>
+        </div>
       </main>
       <SiteFooter />
       <div className="sticky-contact-button">
