@@ -154,6 +154,8 @@ The first section is `components/rpi/ScoreHero.tsx`: the score, the three points
 
 "What is RI²?" is `components/rpi/WhatIsRi2.tsx`: the three points and their small moving pictures are in that file.
 
+"Calculate your RI² Impact" is `components/sections/RpiCalculator.tsx`: factors, the four figures and the length of the count-up (`COUNT_MS`) are at the top of the file. The score and the figures count up from 0 once, when they come into view; the four figures are fixed and do not follow the sliders.
+
 ### Mission Control hero animation
 
 `components/mission-control/WorkforceHero.tsx` is the first section: words and buttons styled like the homepage hero, next to the homepage's circle of agents (names and roles come from `agents` in `data/home.ts`, so a change there shows on both pages). A light runs from the Director to one agent every two seconds; speed and strength are in the keyframes of `workforce-hero.css`. It is off for visitors who ask for reduced motion.

@@ -1,0 +1,48 @@
+/*
+ * RI² page, "Calculate your RI² Impact" (RpiCalculator.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ * --lv is the colour of the score (green, orange, red); --loss marks what is taken off it.
+ */
+.irc.irc { --loss: #fbc65a; --lv: #4ade80; position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; } .irc.irc[data-level="orange"] { --lv: #fbae4a; } .irc.irc[data-level="red"] { --lv: #ff7f76; }
+.irc-head { text-align: center; }
+.pg .irc.irc .irc-tag { display: flex; justify-content: center; align-items: center; gap: 9px; margin: 0 0 14px; font-size: 16px; font-weight: 600; color: #38d5f5; } .irc-tag svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.pg .irc.irc h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; } .pg .irc.irc h2 span { color: #38d5f5; }
+.pg .irc.irc .irc-lead { max-width: 1000px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: balance; }
+.irc-num { font-family: var(--sc-display); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Results */
+.irc-top { margin-top: 48px; padding: 30px 38px 26px; border-radius: 28px; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); }
+.irc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; margin-top: 18px; }
+.irc-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; text-align: left; } .pg .irc.irc h3 { margin: 0; font-family: var(--sc-display); font-size: 20px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -0.015em !important; color: #f4fbff; text-wrap: balance; }
+.irc-live { flex: none; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; white-space: nowrap; color: #7ff0aa; } .irc-live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; }
+.irc-dial { container-type: inline-size; position: relative; width: 270px; margin: 0 auto; } .irc-dial::before { content: ""; position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lv) 24%, transparent), transparent); }
+.irc-dial svg { position: relative; display: block; width: 100%; overflow: visible; fill: none; stroke-linecap: round; } .irc-mark { stroke: rgba(200, 235, 245, .26); stroke-width: 2; } .irc-rest { stroke: rgba(130, 205, 224, .2); stroke-width: 12; transition: stroke .4s; } .irc-dial[data-less] .irc-rest { stroke: rgba(251, 198, 90, .34); } .irc-arc { stroke: var(--lv); stroke-width: 14; transition: stroke .4s; } .irc-run { stroke: #f2fff7; stroke-width: 6; stroke-dasharray: 5 200; opacity: 0; }
+.irc-dial > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; } .irc-dial .irc-num { font-size: 15cqw; color: var(--lv); transition: color .4s; } .irc-dial span { margin-top: 10px; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; color: #d6e8ee; }
+.pg .irc.irc .irc-delta { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--lv); transition: color .4s; } .irc-delta svg { width: 20px; margin-right: 8px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.irc-figs { text-align: center; } .irc-figs > div { padding: 24px 0; } .irc-figs > div + div { border-top: 1px solid rgba(160, 215, 230, .18); } .irc-figs .irc-num { display: block; font-size: clamp(32px, 3vw, 42px); color: #5fe2fb; } .irc-figs span { display: block; margin-top: 9px; font-size: 15.5px; line-height: 1.45; color: #c6d5de; text-wrap: balance; }
+.irc-foot { position: relative; display: flex; justify-content: center; align-items: center; min-height: 40px; margin-top: 22px; }
+
+/* Sliders: the amber part is what is taken off the score. */
+.pg .irc.irc ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.pg .irc.irc li { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; margin: 0; padding: 17px 24px 13px; border-radius: 18px; background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); transition: background .3s; } .pg .irc.irc li:nth-child(n + 10) { grid-column: span 3; } .pg .irc.irc li:hover { background: rgba(255, 255, 255, .09); }
+.pg .irc.irc label { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: #eef9fd; } .irc li .irc-num { font-size: 19px; letter-spacing: -.02em; text-align: right; color: #8fe9fb; } .irc li[data-set] .irc-num { color: var(--loss); }
+.pg .irc.irc input { --track: linear-gradient(90deg, var(--loss) calc(12px + (100% - 24px) * var(--at)), rgba(130, 205, 224, .22) 0); grid-column: 1 / -1; display: block; width: 100%; height: 32px; margin: 4px 0 0; padding: 0; border: 0; background: none; appearance: none; cursor: grab; touch-action: pan-y; } .pg .irc.irc input:active { cursor: grabbing; } .pg .irc.irc input:focus { outline: 0; } .pg .irc.irc :is(input, button):focus-visible { outline: 3px solid #8be9fb; outline-offset: 2px; border-radius: 9px; }
+.irc input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: var(--track); } .irc input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border: 3px solid #5fe2fb; border-radius: 50%; background: #0d4358; box-shadow: 0 6px 16px rgba(0, 8, 16, .6); appearance: none; transition: box-shadow .25s, border-color .25s; } .irc input:hover::-webkit-slider-thumb { box-shadow: 0 0 0 8px rgba(56, 213, 245, .2); } .irc li[data-set] input::-webkit-slider-thumb { border-color: var(--loss); }
+.irc input::-moz-range-track { height: 6px; border-radius: 9px; background: var(--track); } .irc input::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid #5fe2fb; border-radius: 50%; background: #0d4358; } .irc li[data-set] input::-moz-range-thumb { border-color: var(--loss); }
+.pg .irc.irc .irc-reset { position: absolute; right: 0; margin: 0; padding: 9px 22px; border: 0; border-radius: 99px; background: none; box-shadow: inset 0 0 0 1.5px rgba(148, 200, 214, .45); font: 600 15px/1.3 var(--sc-text); color: #e6f4f8; cursor: pointer; transition: opacity .3s, background .3s; } .pg .irc.irc .irc-reset:hover { background: rgba(56, 213, 245, .16); } .pg .irc.irc .irc-reset:disabled { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.irc-play:not([data-play]) *, .irc-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.irc-live::before { animation: irc-live 2.4s ease-in-out infinite; } @keyframes irc-live { 0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .5); } 60% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); } }
+	.irc-dial::before { animation: irc-glow 5s ease-in-out infinite; } @keyframes irc-glow { 50% { opacity: .5; } } .irc-dial[data-done] .irc-run { animation: irc-run 6s linear infinite; } @keyframes irc-run { 0% { stroke-dashoffset: 0; opacity: 0; } 12%, 80% { opacity: .85; } 94%, 100% { stroke-dashoffset: -95; opacity: 0; } }
+	.irc li[data-hint] input::-webkit-slider-thumb { animation: irc-hint 2.4s ease-in-out infinite; } @keyframes irc-hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(95, 226, 251, .5); } 60% { box-shadow: 0 0 0 14px rgba(95, 226, 251, 0); } }
+}
+@media (prefers-reduced-motion: reduce) { .irc * { transition: none !important; } }
+@media (max-width: 899px) { .pg .irc.irc ul { grid-template-columns: 1fr 1fr; } .pg .irc.irc li:nth-child(n) { grid-column: auto; } .pg .irc.irc li:nth-child(13) { grid-column: 1 / -1; } }
+@media (max-width: 799px) {
+	.irc-top { margin-top: 34px; padding: 24px 20px 20px; border-radius: 24px; } .irc-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } .irc-dial { order: -1; width: 230px; margin-block: 14px 12px; }
+	.irc-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .irc-figs > div { padding: 14px 0; } .irc-figs > div + div { border: 0; }
+	.irc-foot { flex-direction: column; gap: 12px; } .pg .irc.irc .irc-reset { position: static; } .pg .irc.irc .irc-reset:disabled { display: none; }
+}
+@media (max-width: 599px) { .pg .irc.irc .irc-lead { font-size: 17px; } .pg .irc.irc ul { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+@media (max-width: 399px) { .irc-live { gap: 7px; font-size: 14px; } .pg .irc.irc h3 { font-size: 17.5px !important; } }
