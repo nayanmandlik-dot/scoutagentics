@@ -1,4 +1,4 @@
-import { pageUrl } from '@/lib/blog';
+import { pageUrl } from '@/lib/wordpress';
 import Icon from '../ds/Icon';
 
 const WINDOW = 5;

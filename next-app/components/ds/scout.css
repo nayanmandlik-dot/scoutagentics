@@ -26,9 +26,8 @@
 	--sc-shadow-up: 0 26px 54px -18px rgba(0, 0, 0, 0.75);
 	color: var(--sc-body);
 }
-/* Light areas: the blog, landing pages, dialogs, and the white sections of product pages */
+/* Light areas: landing pages, dialogs, and the white sections of product pages (the blog is dark) */
 :root,
-.sc .b-main,
 .sc .sc-dialog {
 	--sc-ink: #12252f;
 	--sc-body: #465b66;
@@ -70,7 +69,6 @@
 }
 html:has(.sc) { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body:has(.sc) { margin: 0; background: #071823; }
-body:has(.b-main) { background: #fff; }
 
 .sc {
 	font: 400 16.8px/1.7 var(--sc-text);
@@ -310,5 +308,5 @@ body:has(.sc-sheet[open], .sc-dialog[open]) { overflow: hidden; }
 .pg.pg.pg.pg.pg.pg > :is(.fsplit, .hcb, .hcp):nth-child(even of section) { background: var(--sc-sweep-back) !important; }
 /* no plain strips between the bands */
 :is(.pg.pg-landing, .pg.pg-page) > section.mt-5 { margin-top: 0 !important; padding-top: 48px; }
-.b-main.b-main { background: var(--sc-day); }
-.b-main > section.b-related { background: var(--sc-day-back); }
+.b-main.b-main { background: var(--sc-sweep); }
+.b-main > section.b-related { background: var(--sc-sweep-back); }

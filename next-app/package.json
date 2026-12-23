@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild.mjs",
-    "preview": "node scripts/serve.mjs",
+    "build": "next build",
+    "start": "next start",
     "blog:import": "node scripts/import-blog.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."

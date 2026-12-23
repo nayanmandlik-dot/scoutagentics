@@ -8,9 +8,8 @@ import SiteHeader from '../ds/SiteHeader';
 import { SCRIPTS } from '../../lib/site-scripts';
 import SiteScripts from '../runtime/SiteScripts';
 
-
 /** Header, footer and page furniture around every blog page. */
-export default function BlogShell({ children }: { children: React.ReactNode }) {
+export default async function BlogShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com" />

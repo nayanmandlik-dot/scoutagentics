@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 // Local review page: http://localhost:3000/dev-alias/why-scout-final
 // The homepage with the proposed "Why Scout" section in place. The analytics scripts are left out here,
-// and scripts/postbuild.mjs removes /dev-alias from the published site.
+// and proxy.ts hides these previews on the live site.
 import '../../../../components/ds/scout.css';
 import '../../../../components/home/home.css';
 import Icon from '../../../../components/ds/Icon';

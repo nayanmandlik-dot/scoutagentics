@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 // Local review pages: http://localhost:3000/dev-alias/why-scout-versions (all five) and /1 to /5 (one each).
-// Nothing on the real site imports this folder, and scripts/postbuild.mjs removes /dev-alias from the published site.
+// Nothing on the real site imports this folder, and proxy.ts hides these previews on the live site.
 import '../../../../components/ds/scout.css';
 import Shell from './Shell';
 
