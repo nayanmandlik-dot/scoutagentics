@@ -1692,3 +1692,8 @@ li {
 	border-left-color: rgba(255, 255, 255, 0.28);
 	border-bottom-color: rgba(255, 255, 255, 0.28);
 }
+
+/* One continuous background for the hero and the sitemap list. The site-wide rule in scout.css gives
+   each section of a page its own sweep, alternating direction, which left a visible seam between them. */
+#pg-SiteMap > .sm-page-bg { background: var(--sc-sweep) !important; }
+#pg-SiteMap > .sm-page-bg > section { background: none !important; }
