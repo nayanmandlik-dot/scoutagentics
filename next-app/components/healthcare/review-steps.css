@@ -1,0 +1,25 @@
+/* Healthcare page, governance card: joining line, icons and movement. The card itself is styled by hc-flow-* in healthcare-ai-agent.css. */
+.hcr .hc-flow-step { --c: var(--sc-teal); }
+.hcr .hc-flow-step:nth-child(2) { --c: #fbbf24; }
+.hcr-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-left: auto; color: var(--c); }
+.hcr-icon .sc-icon { width: 20px; height: 20px; }
+.hcr .hc-flow-step:last-child .hcr-icon { border-radius: 50%; background: var(--sc-teal); color: #04202b; }
+.hcr .hc-flow-step:last-child .sc-icon { width: 17px; height: 17px; stroke-width: 2.6; }
+.hcr-light { position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); opacity: 0; pointer-events: none; }
+.hcr :is(.hc-flow-num, .hc-flow-text, .hcr-icon) { position: relative; }
+/* The line between two numbers: down from one row (after), then into the next (before). Rows can be any height. */
+.hcr .hc-flow-step:not(:last-child)::after, .hcr .hc-flow-step + .hc-flow-step::before { content: ""; position: absolute; left: 36px; width: 2px; background: var(--sc-teal); opacity: 0.45; transform-origin: top; }
+.hcr .hc-flow-step:not(:last-child)::after { top: calc(50% + 17px); bottom: -1px; }
+.hcr .hc-flow-step + .hc-flow-step::before { top: -15px; height: calc(50% - 2px); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hcr-light { animation: hcr-light 10s ease-out calc(0.2s + var(--n) * 2s) infinite; }
+	.hcr .hc-flow-step:not(:last-child)::after { animation: hcr-line 10s linear calc(1.4s + var(--n) * 2s) infinite; }
+	.hcr .hc-flow-step + .hc-flow-step::before { animation: hcr-line 10s linear calc(-0.25s + var(--n) * 2s) infinite; }
+	.hcr .hc-flow-step:last-child .hcr-icon { animation: hcr-ok 10s ease-out 6.4s infinite; }
+	.hcr:not([data-play]) *, .hcr:not([data-play]) *::before, .hcr:not([data-play]) *::after { animation-play-state: paused !important; }
+	@keyframes hcr-light { 0% { opacity: 0; } 2% { opacity: 1; } 24%, 100% { opacity: 0; } }
+	@keyframes hcr-line { 0% { scale: 1 0; opacity: 1; } 3.5% { scale: 1 1; opacity: 1; } 24%, 100% { scale: 1 1; opacity: 0.45; } }
+	@keyframes hcr-ok { 0% { scale: 0.5; box-shadow: 0 0 0 0 rgba(56, 213, 245, 0.7); } 4% { scale: 1.2; } 12%, 100% { scale: 1; box-shadow: 0 0 0 18px rgba(56, 213, 245, 0); } }
+}
+@media (max-width: 575px) { .hcr .hc-flow-step:not(:last-child)::after, .hcr .hc-flow-step + .hc-flow-step::before { left: 30px; } }

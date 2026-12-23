@@ -1,0 +1,34 @@
+/*
+ * Promise Theory page, "What is Promise Theory?" (WhatIsPromise.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.wpt.wpt { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; }
+.wpt-head { text-align: center; }
+.pg .wpt.wpt .wpt-kicker { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #38d5f5; }
+.pg .wpt.wpt h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; } .pg .wpt.wpt h2 span { color: #38d5f5; }
+.pg .wpt.wpt .wpt-lead { max-width: 1000px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: pretty; }
+.wpt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; margin-top: 48px; }
+.pg .wpt.wpt h3 { margin: 0; font-size: clamp(21px, 1.8vw, 26px) !important; font-weight: 600 !important; line-height: 1.36 !important; letter-spacing: -0.02em !important; color: #f4fbff; text-wrap: pretty; }
+.pg .wpt.wpt .wpt-text { margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #c6d5de; text-wrap: pretty; }
+
+.wpt-pair { display: block; width: 100%; margin-top: 34px; overflow: visible; }
+.wpt-pair text { font-family: var(--sc-display); font-weight: 600; fill: #f4fbff; text-anchor: middle; } .wpt-pair .wpt-soft { fill: #b5d3de; font-weight: 500; }
+.wpt-agent { fill: #0a3345; stroke: #45cfe8; stroke-width: 2.5; }
+.wpt-seal { filter: drop-shadow(0 0 12px rgba(56, 213, 245, .8)); } .wpt-wave { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+.pg .wpt.wpt ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.pg .wpt.wpt li { position: relative; overflow: hidden; display: flex; gap: 22px; align-items: center; margin: 0; padding: 28px 30px; border-radius: 22px; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); }
+.wpt li > * { position: relative; flex: none; } .wpt li > div { flex: 1; min-width: 0; } .wpt li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(56, 213, 245, .24), transparent 80%); opacity: 0; }
+.wpt-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0b3a4c; box-shadow: inset 0 0 0 1.5px rgba(120, 220, 240, .55); color: #8ff0ff; } .wpt-ico svg { width: 25px; height: 25px; }
+.pg .wpt.wpt h4 { margin: 0; font-family: var(--sc-display); font-size: 20px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -0.015em !important; color: #f4fbff; }
+.pg .wpt.wpt li p { margin: 7px 0 0; font-size: 16.5px; line-height: 1.6; color: #c6d5de; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.wpt-play:not([data-play]) *, .wpt-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.wpt-seal { animation: wpt-go 4s cubic-bezier(.5, 0, .3, 1) infinite; } @keyframes wpt-go { 0%, 6% { translate: -126px 0; opacity: 0; } 14% { opacity: 1; } 56% { translate: 126px 0; opacity: 1; } 66%, 100% { translate: 126px 0; opacity: 0; } }
+	.wpt-wave { animation: wpt-wave 4s ease-out infinite; } @keyframes wpt-wave { 0%, 55% { opacity: 0; scale: 1; } 60% { opacity: 1; } 92%, 100% { opacity: 0; scale: 1.18; } }
+	.wpt li::before { animation: wpt-lit 12s ease-in-out calc(var(--i) * 4s) infinite backwards; } @keyframes wpt-lit { 0% { opacity: 0; } 6%, 26% { opacity: 1; } 36%, 100% { opacity: 0; } }
+	.wpt-ico { animation: wpt-ico 12s ease-in-out calc(var(--i) * 4s) infinite backwards; } @keyframes wpt-ico { 0% { background: #0b3a4c; color: #8ff0ff; } 6%, 26% { background: #38d5f5; color: #04202b; } 36%, 100% { background: #0b3a4c; color: #8ff0ff; } }
+}
+@media (max-width: 999px) { .wpt-two { grid-template-columns: minmax(0, 1fr); } .wpt-pair { max-width: 560px; margin-inline: auto; } }
+@media (max-width: 599px) { .pg .wpt.wpt .wpt-lead { font-size: 17px; } .wpt-pair text { font-size: 29px; } .wpt-two { margin-top: 34px; } .pg .wpt.wpt li { gap: 16px; align-items: flex-start; padding: 22px 20px; } }

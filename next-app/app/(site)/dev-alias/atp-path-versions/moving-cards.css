@@ -1,0 +1,32 @@
+.sc .p1-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 48px 0 0; padding: 0; list-style: none; }
+.p1-item { position: relative; padding: 18px 24px 28px; border-radius: 20px; background: linear-gradient(160deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .02) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 40px -18px rgba(0, 8, 14, .7); }
+.p1-item::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px #38d5f5, 0 0 44px -4px rgba(56, 213, 245, .4); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.p1-item:hover::before { opacity: 1 !important; animation: none !important; }
+.p1-art { margin: 0 -8px 18px; } .p1-art svg { display: block; width: 100%; overflow: visible; }
+.p1-item .pv-num { font-size: 14px; } .sc .p1-item h3 { margin: 6px 0 10px; font-size: 19.5px; } .p1-item p { font-size: 16px; line-height: 1.6; }
+.p1-link { position: absolute; top: 50%; right: -32px; width: 32px; height: 2px; background: rgba(148, 200, 215, .35); overflow: hidden; }
+.p1-link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #a9f1ff); translate: -105% 0; }
+.p1-lens { transform: translate(50px, 14px); } .p1-day { transform: translateX(176px); }
+.p1-agent:nth-of-type(1) { transform: translateX(52px); } .p1-agent:nth-of-type(2) { transform: translateX(222px); } .p1-agent:nth-of-type(3) { transform: translateX(266px); }
+.p1-ok { opacity: 1; } .p1-agent:nth-of-type(1) .p1-ok { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+	.p1-item::before { animation: p1-lit 12s ease-in-out calc(var(--i) * 3s - 0.4s) infinite backwards; }
+	.p1-link::after { animation: p1-pass 12s linear calc(var(--i) * 3s + 2s) infinite backwards; }
+	.p1-lens { animation: p1-look 12s ease-in-out infinite; }
+	.p1-zone { transform-box: fill-box; transform-origin: center; animation: p1-zone 3s ease-in-out calc(var(--z) * -1s) infinite alternate; }
+	.p1-bar { transform-box: fill-box; transform-origin: 0 50%; animation: p1-grow 8s var(--sc-ease) calc(var(--z) * 0.55s) infinite backwards; }
+	.p1-day { animation: p1-day 8s cubic-bezier(.4, 0, .4, 1) infinite; }
+	.p1-agent { animation: p1-go 7.5s linear calc(var(--z) * -2.5s) infinite; transform: none; } .p1-ok, .p1-agent:nth-of-type(1) .p1-ok { animation: p1-ok 7.5s linear calc(var(--z) * -2.5s) infinite; }
+	.p1-ring { transform-box: view-box; transform-origin: 150px 66px; animation: p1-out 7s var(--sc-ease) calc(var(--z) * 0.5s) infinite backwards; }
+	@keyframes p1-lit { 0% { opacity: 0; } 5%, 22% { opacity: 1; } 29%, 100% { opacity: 0; } }
+	@keyframes p1-pass { 0% { translate: -105% 0; } 8%, 100% { translate: 105% 0; } }
+	@keyframes p1-look { 0%, 100% { transform: translate(-54px, -14px); } 33% { transform: translate(50px, 14px); } 62% { transform: translate(104px, -40px); } }
+	@keyframes p1-zone { from { transform: scale(.55); opacity: .4; } }
+	@keyframes p1-grow { 0% { transform: scaleX(0); } 14%, 90% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+	@keyframes p1-day { 0% { transform: none; opacity: 0; } 6% { opacity: 1; } 78%, 90% { transform: translateX(268px); opacity: 1; } 96%, 100% { transform: translateX(268px); opacity: 0; } }
+	@keyframes p1-go { 0% { transform: translateX(14px); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateX(286px); opacity: 0; } }
+	@keyframes p1-ok { 0%, 49% { opacity: 0; } 51%, 100% { opacity: 1; } }
+	@keyframes p1-out { 0% { transform: scale(.15); opacity: 0; } 18%, 88% { transform: none; opacity: 1; } 97%, 100% { transform: scale(1.06); opacity: 0; } }
+}
+@media (max-width: 1099px) { .sc .p1-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .p1-item:nth-child(2) .p1-link { display: none; } }
+@media (max-width: 699px) { .sc .p1-row { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 36px; } .p1-item:nth-child(n) .p1-link { display: block; top: auto; bottom: -26px; right: 50%; width: 2px; height: 26px; } .p1-link::after { background: linear-gradient(transparent, #a9f1ff); translate: 0 -105%; animation-name: p1-down !important; } @keyframes p1-down { 0% { translate: 0 -105%; } 8%, 100% { translate: 0 105%; } } }

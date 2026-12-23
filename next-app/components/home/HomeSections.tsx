@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { agents, capabilities, caseStudies, posts, trust } from '../../data/home';
+import { agents, capabilities, trust } from '../../data/home';
+import { CASES } from '../../data/case-stories';
+import BlogCards from '../sections/BlogCards';
+import LiveProof from '../sections/LiveProof';
 import DemoButton from '../ds/DemoButton';
 import Icon from '../ds/Icon';
 import TrialButton from '../ds/TrialButton';
@@ -11,9 +14,6 @@ import BuilderArt from './BuilderArt';
 export { default as Challenge } from './Challenge';
 export { default as Faq } from './HomeFaq';
 export { default as PromiseTheory } from './PromiseTheory';
-
-/** Position in a group: later items reveal slightly later. */
-const step = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /** The crosshair from the Scout logo, used as the page's decorative motif. */
 function Crosshair({ className = '' }: { className?: string }) {
@@ -152,56 +152,23 @@ export function Pillars() {
   );
 }
 
-export function Proof() {
-  const [lead, ...rest] = caseStudies;
-  return (
-    <section className="sc-sec h-proof">
-      <div className="sc-wrap">
-        <div className="h-proof-head" data-reveal="">
-          <div>
-            <h2>Proof that <span className="sc-tint">governed AI</span> works</h2>
-            <p className="sc-lead">See how teams run AI agents with confidence, clarity, and control using Scout.</p>
-          </div>
-        </div>
-        <div className="h-cases">
-          {[lead, ...rest].map((c, i) => (
-            <a key={c.href} href={c.href} className="sc-card h-case" data-reveal="" style={step(i)}>
-              <span className="h-media"><img src={c.image} alt="" loading="lazy" /></span>
-              <span className="h-case-copy"><h3>{c.title}</h3><p>{c.text}</p><span className="sc-link">Read the full story<Icon name="arrow" /></span></span>
-            </a>
-          ))}
-        </div>
-        <p className="h-more"><a className="sc-btn sc-btn-quiet" href="/Case-Studies.html">Read more case studies<Icon name="arrow" /></a></p>
-      </div>
-    </section>
-  );
-}
+export const Proof = () => (
+  <LiveProof
+    title={<>Proof that <span>governed AI</span> works</>}
+    lead="See how teams run AI agents with confidence, clarity, and control using Scout."
+    stories={[CASES.fortune200, CASES.downtime, CASES.ecommerce]}
+  />
+);
 
-export function Insights() {
-  const [lead, ...rest] = posts;
-  return (
-    <section className="sc-sec">
-      <div className="sc-wrap">
-        <div className="h-ins-head" data-reveal="">
-          <h2>Latest insights from scout</h2>
-          <p className="sc-lead">Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies.</p>
-        </div>
-        <div className="h-posts">
-          <a href={lead.href} className="sc-card h-post-lead" data-reveal="">
-            <span className="h-media"><img src={lead.image} alt="" width={1200} height={630} loading="lazy" /></span>
-            <span className="h-post-copy"><span className="sc-tag">{lead.category}</span><h3>{lead.title}</h3><small>{lead.date}</small><span className="sc-link">Read blog<Icon name="arrow" /></span></span>
-          </a>
-          {rest.map((p, i) => (
-            <a key={p.href} href={p.href} className="sc-card h-post" data-reveal="" style={step(i + 1)}>
-              <span className="sc-tag">{p.category}</span><h3>{p.title}</h3><span className="sc-link">Read blog<Icon name="arrow" /></span>
-            </a>
-          ))}
-          <a className="sc-btn sc-btn-quiet" href="/blog/">View more blogs<Icon name="arrow" /></a>
-        </div>
-      </div>
-    </section>
-  );
-}
+export const Insights = () => (
+  <BlogCards
+    title="Latest insights from scout"
+    lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
+    slugs={['complete-guide-to-ai-powered-network-monitoring', 'network-observability-vs-traditional-monitoring-2025-comparison', '10-signs-your-network-monitoring-needs-an-upgrade']}
+    ratio="16 / 9"
+    more
+  />
+);
 
 export function Closing() {
   return (

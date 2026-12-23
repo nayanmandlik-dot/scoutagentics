@@ -1,0 +1,18 @@
+.d2-two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
+.d2-fan { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; }
+.d2-fan b { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #7deafd, #25bfe4 70%); box-shadow: 0 0 0 10px rgba(56, 213, 245, .12), 0 0 70px 6px rgba(56, 213, 245, .45); font-size: 19px; font-weight: 700; color: #04202b; }
+.d2-fan svg { display: block; width: 100%; height: 520px; overflow: visible; }
+.d2-spark { stroke: #d9faff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 300; stroke-dashoffset: 10; opacity: 0; }
+.d2-fan li { display: flex; align-items: center; gap: 15px; height: 52px; font-size: 19px; font-weight: 500; color: #cfe0e8; white-space: nowrap; transition: color .3s; } .d2-fan li:hover { color: #fff; } .d2-fan li:last-child { color: #a9c1cc; }
+.d2-fan li i { width: 9px; height: 9px; border-radius: 50%; background: #5fb4c9; }
+@media (prefers-reduced-motion: no-preference) {
+	.d2-spark { animation: d2-go 10s cubic-bezier(.45, .1, .5, 1) calc(var(--i) * 1s) infinite backwards; }
+	.d2-fan li span { animation: d2-name 10s linear calc(var(--i) * 1s) infinite backwards; } .d2-fan li i { animation: d2-dot 10s ease-out calc(var(--i) * 1s) infinite backwards; }
+	.d2-fan b { animation: d2-beat 1s ease-in-out infinite alternate; }
+	@keyframes d2-go { 0% { stroke-dashoffset: 10; opacity: 1; } 15% { opacity: 1; } 17%, 100% { stroke-dashoffset: -99; opacity: 0; } }
+	@keyframes d2-name { 0%, 14% { color: inherit; text-shadow: none; } 17%, 25% { color: #fff; text-shadow: 0 0 22px rgba(56, 213, 245, .9); } 36%, 100% { color: inherit; text-shadow: none; } }
+	@keyframes d2-dot { 0%, 14% { background: #5fb4c9; box-shadow: 0 0 0 0 rgba(56, 213, 245, .55); } 17% { background: #f0fdff; } 34%, 100% { background: #5fb4c9; box-shadow: 0 0 0 15px rgba(56, 213, 245, 0); } }
+	@keyframes d2-beat { to { box-shadow: 0 0 0 14px rgba(56, 213, 245, .09), 0 0 84px 12px rgba(56, 213, 245, .5); } }
+}
+@media (max-width: 999px) { .d2-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .d2-fan { grid-template-columns: 58px minmax(0, 1fr) auto; } .d2-fan b { width: 58px; height: 58px; font-size: 16px; } .d2-fan li { gap: 11px; font-size: 16.5px; } }

@@ -1,6 +1,6 @@
 import ControlCheck from '../agent-studio/ControlCheck';
 import FirstAgent from '../agent-studio/FirstAgent';
-import Insights from '../agent-studio/Insights';
+import BlogCards from '../sections/BlogCards';
 
 /*
  * Mission Control sections that use the same designs as Agent Studio. Only the words live here; the
@@ -18,10 +18,11 @@ export const OneDashboard = () => (
 );
 
 export const WorkforceInsights = () => (
-  <Insights
+  <BlogCards
     title={<>Latest insights on <span>governed AI workforces</span></>}
     lead="Explore expert perspectives on coordinating, governing, and scaling AI agents in the enterprise."
     slugs={['promise-theory-benefits-for-a-reliable-agentic-workforce', 'how-to-combine-promise-theory-with-swarm-intelligence-agents', 'ai-agent-governance-enterprise-framework']}
+    more
   />
 );
 

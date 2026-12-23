@@ -3,6 +3,8 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { CASE_STUDIES } from '../../data/case-studies';
 import { useHydrated } from '../../lib/use-hydrated';
+import Icon from '../ds/Icon';
+import './blog-cards.css';
 
 const PER_PAGE = 9;
 
@@ -54,21 +56,17 @@ export function CaseStudyList() {
 
   return (
     <div className="container my-5 common-casestudies">
-      <div id="caseStudiesContainer">
-        <div className="row gy-3">
+      <div id="caseStudiesContainer" className="hcb hcb-list">
+        <div className="hcb-grid">
           {CASE_STUDIES.map((study) => (
-            <div key={study.href} className="col-lg-4 col-md-6 mb-3 case-study-card" style={visible.has(study) ? undefined : { display: 'none' }}>
-              <div className="card">
-                <img src={study.image} className="card-img-top" alt={study.imageAlt} style={{ padding: '10px' }} loading="lazy" />
-                <div className="card-body">
-                  <p className="card-title">{study.title}</p>
-                  <div className="case-study-card-footer">
-                    <a href={study.href} className="btn btn-outline-primary" target="_blank">View Case Study &ensp;<i className="fa-solid fa-arrow-up-right-from-square"></i></a>{' '}
-                    <span className="case-study-date">{study.date}</span>
-                  </div>
-                </div>
+            <article key={study.href} className="hcb-card" style={visible.has(study) ? undefined : { display: 'none' }}>
+              <div className="hcb-media"><img src={study.image} alt={study.imageAlt} loading="lazy" /></div>
+              <h3><a href={study.href} target="_blank">{study.title}</a></h3>
+              <div className="hcb-foot">
+                <p className="hcb-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3" /><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4" /></svg>{study.date}</span></p>
+                <span className="hcb-more" aria-hidden="true">View Case Study<Icon name="arrow" /></span>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

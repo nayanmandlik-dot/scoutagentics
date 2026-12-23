@@ -1,0 +1,19 @@
+.w3-top { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 84px); } .w3-top > :last-child { padding-top: 38px; }
+.w3-both { display: grid; grid-template-columns: 1fr 1fr; margin: 34px 0 38px; border-radius: 28px; background: linear-gradient(90deg, rgba(4, 22, 33, .5), rgba(56, 213, 245, .13)); }
+.w3 figure { margin: 0; padding: 26px 24px 24px; text-align: center; } .w3 figure + figure { border-left: 1px solid rgba(148, 205, 220, .2); } .w3 figure svg { width: min(100%, 340px); overflow: visible; }
+.w3 figcaption { margin-top: 14px; line-height: 1.45; } .w3 figcaption b { display: block; font-size: 20px; font-weight: 600; color: #f4fbff; } .w3 figcaption span { font-size: 16.5px; } .w3-old figcaption span { color: #fbd488; } .w3-new figcaption span { color: #8ff0ff; }
+.w3-link { stroke: #45cfe8; stroke-opacity: .5; stroke-width: 2; } .w3-dot, .w3-brain { fill: #0d4358; stroke: #45cfe8; stroke-width: 2.5; } .w3-brain { fill: #125a72; } .w3-ok { stroke: #8ff0ff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.w3-run { stroke: #e2fbff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 12 300; stroke-dashoffset: 13; opacity: 0; }
+/* the still picture shows the moment after something stopped */
+.w3-old .w3-brain { fill: #4a3413; stroke: #fbc65a; } .w3-old .w3-dot, .w3-new [data-off] .w3-dot { fill: #0b2431; stroke: #4c6b78; } .w3-old .w3-link, .w3-new [data-off] .w3-link { stroke: #4c6b78; stroke-dasharray: 4 7; } .w3-new [data-off] .w3-ok { opacity: 0; }
+.sc .w3 ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); } .w3 li { display: flex; gap: 18px; } .w3 li .pv-ico { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+	.w3-old .w3-brain { animation: w3-brain 9s infinite; } @keyframes w3-brain { 0%, 44%, 96%, 100% { fill: #125a72; stroke: #45cfe8; } 50%, 90% { fill: #4a3413; stroke: #fbc65a; } }
+	.w3-old .w3-dot { animation: w3-off 9s calc(var(--i) * .07s) infinite; } .w3-new [data-off] .w3-dot { animation: w3-off 9s infinite; } @keyframes w3-off { 0%, 47%, 96%, 100% { fill: #0d4358; stroke: #45cfe8; } 54%, 90% { fill: #0b2431; stroke: #4c6b78; } }
+	.w3-old .w3-link, .w3-new [data-off] .w3-link { animation: w3-cut 9s infinite; } @keyframes w3-cut { 0%, 46%, 97%, 100% { stroke: #45cfe8; stroke-dasharray: 4 0; } 52%, 90% { stroke: #4c6b78; stroke-dasharray: 4 7; } }
+	.w3-new [data-off] .w3-ok { animation: w3-ok 9s infinite; } @keyframes w3-ok { 0%, 46%, 97%, 100% { opacity: 1; } 50%, 92% { opacity: 0; } }
+	.w3-old .w3-run, .w3-new [data-off] .w3-run { animation: w3-early 9s linear calc(var(--i) * .22s) infinite backwards; } @keyframes w3-early { 0% { stroke-dashoffset: 13; opacity: 1; } 11% { stroke-dashoffset: -100; opacity: 1; } 12%, 18% { stroke-dashoffset: 13; opacity: 0; } 19% { stroke-dashoffset: 13; opacity: 1; } 30% { stroke-dashoffset: -100; opacity: 1; } 31%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+	.w3-new :not([data-off]) > .w3-run { animation: w3-always 3s linear calc(var(--i) * .33s) infinite backwards; } @keyframes w3-always { 0% { stroke-dashoffset: 13; opacity: 1; } 34% { stroke-dashoffset: -100; opacity: 1; } 35%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+}
+@media (max-width: 999px) { .w3-top { grid-template-columns: minmax(0, 1fr); } .w3-top > :last-child { padding-top: 0; } .sc .w3 ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .w3-both { grid-template-columns: minmax(0, 1fr); } .w3 figure { padding: 26px 16px; } .w3 figure + figure { border-left: 0; border-top: 1px solid rgba(148, 205, 220, .2); } }

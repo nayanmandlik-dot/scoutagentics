@@ -7,9 +7,7 @@ import BuildProblem from '../../../../components/agent-studio/BuildProblem';
 import ConnectedCanvas from '../../../../components/agent-studio/ConnectedCanvas';
 import ControlCheck from '../../../../components/agent-studio/ControlCheck';
 import FirstAgent from '../../../../components/agent-studio/FirstAgent';
-import Insights from '../../../../components/agent-studio/Insights';
 import Lifecycle from '../../../../components/agent-studio/Lifecycle';
-import Proof from '../../../../components/agent-studio/Proof';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import ContactModal from '../../../../components/modals/ContactModal';
 import SiteFooter from '../../../../components/site/SiteFooter';
@@ -18,6 +16,9 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import BlogCards from '../../../../components/sections/BlogCards';
+import LiveProof from '../../../../components/sections/LiveProof';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'Agent Studio Build & Govern AI Agents | Scout',
@@ -370,8 +371,19 @@ export default function Page() {
         <Lifecycle />
         <ConnectedCanvas />
         <ControlCheck />
-        <Insights />
-        <Proof />
+        <BlogCards
+          title={<>Latest insights on <span>agent governance</span></>}
+          lead="Explore expert perspectives on building, securing, and governing AI agents in the enterprise."
+          slugs={['ai-agent-governance-enterprise-framework', 'trusted-ai-agents-framework-enterprise-teams', 'ai-agent-security-enterprise-trust-gap']}
+          ratio="16 / 9"
+          more
+        />
+        <LiveProof
+          title={<>Proof that <span>governed agents</span> work</>}
+          lead="See how teams use Scout's Promise Engine to build, coordinate, and govern autonomous AI agents."
+          stories={[CASES.multiAgents, CASES.agentDrift, CASES.swarm]}
+          ratio="1.86"
+        />
         <FirstAgent />
       </div>
       </main>

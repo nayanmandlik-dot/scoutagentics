@@ -1,0 +1,24 @@
+/* Review pages only: four candidate designs for "How RI² Works". */
+.pv-main { padding-top: 96px; }
+.pv-bar { position: fixed; z-index: 90; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 2px; max-width: calc(100vw - 20px); padding: 5px; border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 99px; background: #04111a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.sc .pv-bar a { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #dbe9ef; }
+.sc .pv-bar a:hover { background: rgba(56, 213, 245, 0.14); } .sc .pv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .pv-title { padding: 14px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+@media (max-width: 899px) { .pv-bar span { display: none; } }
+
+.pv { position: relative; overflow: clip; isolation: isolate; padding-block: clamp(64px, 6vw, 92px); background: var(--sc-sweep); color: #c6d5de; --teal: #38d5f5; }
+.sc .pv h2 { max-width: 920px; color: #f0f9ff; font-weight: 500; line-height: 1.22; } .sc .pv h2 span { color: var(--teal); }
+.pv .sc-lead { max-width: 1000px; margin-top: 16px; }
+.sc .pv ul { margin: 0; padding: 0; list-style: none; }
+.pv button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .pv-play:not([data-play]) *, .pv-play:not([data-play]) *::before, .pv-play:not([data-play]) *::after { animation-play-state: paused !important; } }
+@media (prefers-reduced-motion: reduce) { .pv * { transition: none !important; } }
+.sc .pv h3 { margin: 0; font: 600 20px/1.35 var(--sc-display); letter-spacing: -0.015em; color: #f4fbff; text-wrap: balance; } .pv-say { margin-top: 10px; font-size: 16.5px; line-height: 1.62; text-wrap: pretty; }
+.pv-mid { text-align: center; } .sc .pv .pv-mid > * { margin-inline: auto; } .pv-mid .sc-lead { text-wrap: balance; }
+
+.sc .pv :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.pv-glass { background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); }
+.pv-num { font-family: var(--sc-display); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: #f4fdff; }
+/* one tint for each factor */
+[data-f="0"] { --tint: #38d5f5; } [data-f="1"] { --tint: #8ff0ff; } [data-f="2"] { --tint: #1fa9cb; } [data-f="3"] { --tint: #cdf8ff; }
+.ring { display: block; width: 100%; overflow: visible; } .ring circle { fill: none; stroke: var(--tint); stroke-width: 20; stroke-linecap: round; transition: stroke-width .5s, opacity .5s, stroke-dasharray .25s, stroke-dashoffset .25s; }

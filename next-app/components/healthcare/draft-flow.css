@@ -1,0 +1,48 @@
+/* Healthcare page, first section: words on the left, the drafts-to-sign-off picture on the right. */
+.hcf-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 5.5vw, 88px); align-items: center; }
+.hcf-layout .hc-hero-copy { padding-right: 0; }
+.hcf-layout .hc-hero-accent { display: block; font-weight: 600; }
+.hcf-layout .hc-hero-trust li { gap: 9px; }
+.hcf-layout .hc-hero-trust .sc-icon { width: 18px; height: 18px; color: var(--sc-teal); }
+
+.hcf { display: grid; grid-template-columns: auto minmax(60px, 1fr) 160px; column-gap: 18px; align-items: center; }
+.pg .hcf-label { grid-column: 1 / -1; margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sc-body); }
+.pg .hcf ul { margin: 0; padding: 0; list-style: none; }
+.pg .hcf li { display: flex; align-items: center; gap: 18px; height: 100px; margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--sc-body); }
+.hcf li svg { flex: none; width: 34px; height: 34px; }
+.pg .hcf li strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--sc-ink); }
+.hcf-lines { position: relative; height: 400px; margin-right: -46px; } /* runs in behind the person */
+.hcf-lines :is(div, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hcf-lines path { vector-effect: non-scaling-stroke; stroke-width: 1.5; stroke-opacity: 0.36; }
+.hcf-light { filter: brightness(1.25); mask: linear-gradient(90deg, transparent, #000 60%, #000 85%, transparent) no-repeat -30% 0 / 24% 100%; }
+.hcf-light path { stroke-width: 2.6; stroke-opacity: 1; }
+.hcf-person { position: relative; color: #bff1fd; filter: drop-shadow(0 0 34px rgba(56, 213, 245, 0.34)); }
+.hcf-person > svg { display: block; width: 100%; overflow: visible; }
+.hcf-disc { fill: #0a3a52; stroke: var(--sc-teal); }
+.hcf-turn { transform-origin: 80px 80px; }
+.hcf-person b { position: absolute; right: 13%; bottom: 13%; display: grid; place-items: center; width: 25%; aspect-ratio: 1; border-radius: 50%; background: var(--sc-teal); color: #04202b; }
+.hcf-person b .sc-icon { width: 62%; height: 62%; stroke-width: 2.6; }
+.pg .hcf-note { grid-column: 1 / -1; margin: 14px 0 0; padding-top: 20px; border-top: 1px solid var(--sc-line); font-size: 16px; line-height: 1.5; color: var(--sc-ink); text-wrap: balance; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hcf { animation: hcf-in 1s var(--sc-ease) 0.2s backwards; }
+	.hcf-light { animation: hcf-send 6s linear calc(1s + var(--n) * 1.5s) infinite; }
+	.hcf-turn { animation: hcf-turn 40s linear infinite; }
+	.hcf-person b { animation: hcf-ok 1.5s ease-out 2.4s infinite; } /* in step with each draft arriving */
+	.hcf:not([data-play]) * { animation-play-state: paused; }
+	@keyframes hcf-in { from { opacity: 0; translate: 0 18px; } }
+	@keyframes hcf-send { 0% { mask-position: -30% 0; } 27%, 100% { mask-position: 130% 0; } }
+	@keyframes hcf-turn { to { rotate: 1turn; } }
+	@keyframes hcf-ok { 0% { box-shadow: 0 0 0 0 rgba(56, 213, 245, 0.6); scale: 1.14; } 60%, 100% { box-shadow: 0 0 0 20px rgba(56, 213, 245, 0); scale: 1; } }
+}
+@media (max-width: 1099px) {
+	.hcf-layout { grid-template-columns: minmax(0, 1fr); }
+	.hcf { width: 100%; max-width: 680px; margin-inline: auto; }
+}
+@media (max-width: 599px) {
+	.hcf { grid-template-columns: minmax(0, 1fr) 44px 92px; column-gap: 8px; }
+	.hcf-lines { margin-right: -24px; }
+	.pg .hcf li { gap: 12px; font-size: 14.5px; }
+	.pg .hcf li strong { font-size: 16.5px; }
+	.hcf li svg { width: 28px; height: 28px; }
+}

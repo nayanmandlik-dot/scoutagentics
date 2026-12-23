@@ -9,7 +9,7 @@ import { AdoptScene, GovernanceScene, MissionScene, ReadyMadeScene } from './hom
 const SCENES = [UnifiedScene, IntelligenceScene, AdoptScene, ReportingScene, MissionScene, GovernanceScene, IntegrationsScene, ReadyMadeScene, GetStartedScene, SecurityScene];
 const ITEMS = faqs.map((faq, i) => ({ ...faq, Scene: SCENES[i % SCENES.length] }));
 
-/** Homepage FAQ: the homepage's questions in the Event Intelligence page's FAQ design. */
+/** Homepage and healthcare page FAQ: the same questions, in the Event Intelligence page's FAQ design. */
 export default function HomeFaq() {
   return <FaqSplit items={ITEMS} lead="Get answers to common questions about Scout, our AI agents, and the agentic transformation platform." />;
 }

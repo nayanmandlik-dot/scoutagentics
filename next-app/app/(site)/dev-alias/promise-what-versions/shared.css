@@ -1,0 +1,19 @@
+/* Review pages only: four candidate designs for "What is Promise Theory?". */
+.pv-main { padding-top: 96px; }
+.pv-bar { position: fixed; z-index: 90; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 2px; max-width: calc(100vw - 20px); padding: 5px; border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 99px; background: #04111a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.sc .pv-bar a { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #dbe9ef; }
+.sc .pv-bar a:hover { background: rgba(56, 213, 245, 0.14); } .sc .pv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .pv-title { padding: 14px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+@media (max-width: 899px) { .pv-bar span { display: none; } }
+
+.pv { position: relative; overflow: clip; isolation: isolate; padding-block: clamp(64px, 6vw, 92px); background: var(--sc-sweep-back); color: #c6d5de; --teal: #38d5f5; }
+.sc .pv h2 { max-width: 920px; color: #f0f9ff; font-weight: 500; line-height: 1.22; } .sc .pv h2 span { color: var(--teal); }
+.pv .sc-lead { max-width: 1000px; margin-top: 16px; }
+.sc .pv ul { margin: 0; padding: 0; list-style: none; }
+.pv button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .pv-play:not([data-play]) *, .pv-play:not([data-play]) *::before, .pv-play:not([data-play]) *::after { animation-play-state: paused !important; } }
+@media (prefers-reduced-motion: reduce) { .pv * { transition: none !important; } }
+.sc .pv h3 { color: #f4fbff; font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.36; text-wrap: pretty; } .pv-text { margin-top: 14px; font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+.sc .pv h4 { margin: 0; font: 600 20px/1.35 var(--sc-display); letter-spacing: -0.015em; color: #f4fbff; } .pv-point p { margin-top: 7px; font-size: 16.5px; line-height: 1.6; }
+.pv-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0b3a4c; box-shadow: inset 0 0 0 1.5px rgba(120, 220, 240, .55); color: #8ff0ff; } .pv-ico svg { width: 25px; height: 25px; }
+.pv-agent { fill: #0a3345; stroke: #45cfe8; stroke-width: 2.5; } .pv svg text { font-family: var(--sc-display); font-weight: 600; fill: #f4fbff; text-anchor: middle; } .pv svg .pv-soft { fill: #b5d3de; font-weight: 500; }

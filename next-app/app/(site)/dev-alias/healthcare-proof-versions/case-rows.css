@@ -1,0 +1,79 @@
+/* Review page only: version 5, "Case Study 1, 2, 3". Every row has the same parts in the same places. */
+@property --cr-count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+.cr { padding-block: clamp(56px, 5.4vw, 80px); background: var(--sc-sweep); }
+.cr-head { max-width: 680px; margin: 0 auto clamp(40px, 4vw, 60px); text-align: center; }
+.sc .cr-head h2 { font-size: clamp(27px, 2.9vw, 40px); }
+.cr-head h2 span { color: var(--sc-teal); }
+.cr-head p { margin-top: 14px; font-size: 17px; line-height: 1.65; text-wrap: balance; }
+
+.cr-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.cr-row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 420px) minmax(0, 1fr) 186px; gap: clamp(28px, 3.4vw, 52px); align-items: center; padding-bottom: clamp(36px, 3.6vw, 52px); }
+li:last-child > .cr-row { padding-bottom: 0; }
+/* numbered line */
+.cr-node { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0b3a4d; box-shadow: inset 0 0 0 2px #38d5f5, 0 0 0 9px rgba(56, 213, 245, 0.1); color: #fff; font: 600 22px/1 var(--sc-display); transition: background 0.35s, color 0.35s; }
+.cr-row::before { content: ""; position: absolute; left: 27px; top: 0; bottom: 0; width: 2px; background: #38d5f5; opacity: 0.4; }
+li:first-child > .cr-row::before { top: calc(50% - clamp(18px, 1.8vw, 26px)); }
+li:last-child > .cr-row::before { bottom: 50%; }
+
+.cr-pic { overflow: hidden; aspect-ratio: 3 / 2; border-radius: 22px; box-shadow: 0 30px 50px -26px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.cr-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--sc-ease); }
+.sc .cr-label { width: fit-content; padding: 6px 15px; border-radius: 99px; background: rgba(56, 213, 245, 0.15); color: #8be9fb; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.sc .cr-words h3 { margin-top: 14px; font-size: clamp(22px, 1.95vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; }
+.sc .cr-words h3 a { color: #fff; }
+.cr-words h3 a::after { content: ""; position: absolute; z-index: 2; inset: 0 0 clamp(36px, 3.6vw, 52px); border-radius: 22px; } /* the whole row is the link */
+li:last-child .cr-words h3 a::after { bottom: 0; }
+.cr-words h3 a:focus-visible { outline: 0; } .cr-words h3 a:focus-visible::after { outline: 3px solid #8be9fb; outline-offset: 6px; }
+.cr-words > p:not(.cr-label) { margin: 12px 0 16px; font-size: 16.5px; line-height: 1.62; text-wrap: pretty; }
+.cr-more { display: inline-flex; align-items: center; gap: 9px; color: var(--sc-teal); font-size: 16px; font-weight: 600; }
+.cr-more svg { width: 19px; height: 19px; transition: translate 0.35s var(--sc-ease); }
+
+.cr-ring { position: relative; }
+.cr-ring svg { display: block; width: 100%; overflow: visible; rotate: -90deg; }
+.cr-track { stroke: rgba(139, 233, 251, 0.14); stroke-width: 8; }
+.cr-arc { stroke: #38d5f5; stroke-width: 8; stroke-linecap: round; stroke-dasharray: var(--len) 200; }
+.cr-soft { stroke: #2a86a0; }
+.cr-ring p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-inline: 15%; text-align: center; }
+.cr-ring b { color: #fff; font: 600 46px/1 var(--sc-display); letter-spacing: -0.045em; white-space: nowrap; }
+.cr-ring .cr-range { font-size: 35px; }
+.cr-ring i { font-style: normal; --cr-count: var(--to); counter-reset: n var(--cr-count); } .cr-ring i::before { content: counter(n); }
+.cr-ring span:not(.cr-read) { margin-top: 7px; font-size: 14.5px; font-weight: 500; line-height: 1.35; color: #cfe3eb; }
+.cr-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cr-all { margin-top: clamp(40px, 4vw, 56px); text-align: center; }
+
+@media (hover: hover) {
+	.cr-row:hover .cr-pic img { scale: 1.05; } .cr-row:hover .cr-more svg { translate: 5px 0; }
+	.cr-row:hover .cr-node { background: #38d5f5; color: #04202b; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.cr-row > :not(.cr-node) { animation: cr-up 0.9s var(--sc-ease) backwards; }
+	.cr-words { animation-delay: 0.1s !important; } .cr-ring { animation-delay: 0.2s !important; }
+	.cr-arc { animation: cr-draw 1.6s cubic-bezier(0.3, 0, 0.1, 1) 0.35s backwards; }
+	.cr-ring i { animation: cr-count 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) 0.35s backwards; }
+	.cr-row:not([data-play]) * { animation-play-state: paused !important; } /* each row starts when it is reached */
+	@keyframes cr-up { from { opacity: 0; translate: 0 30px; } }
+	@keyframes cr-draw { from { stroke-dasharray: 0 200; } }
+	@keyframes cr-count { from { --cr-count: 0; } to { --cr-count: var(--to); } }
+}
+@media (prefers-reduced-motion: reduce) { .cr * { transition: none !important; } }
+
+@media (max-width: 1199px) {
+	.cr-row { grid-template-columns: 48px minmax(0, 0.8fr) minmax(0, 1fr) 150px; gap: 28px; }
+	.cr-node { width: 48px; height: 48px; font-size: 19px; } .cr-row::before { left: 23px; }
+	.cr-ring b { font-size: 37px; } .cr-ring .cr-range { font-size: 28px; } .cr-ring span:not(.cr-read) { margin-top: 5px; font-size: 13px; }
+}
+/* Tablets and phones: the ring moves onto the corner of the picture */
+@media (max-width: 999px) {
+	.cr-row { grid-template-columns: 48px minmax(0, 0.82fr) minmax(0, 1fr); gap: 26px; }
+	.cr-pic { grid-area: 1 / 2; } .cr-words { grid-area: 1 / 3; }
+	.cr-ring { grid-area: 1 / 2; align-self: end; justify-self: end; width: 116px; margin: 0 -10px -22px 0; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #14536b, #071f2e 72%); box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.7); }
+	.cr-ring svg { scale: 0.9; }
+	.cr-ring b { font-size: 27px; } .cr-ring .cr-range { font-size: 21px; } .cr-ring span:not(.cr-read) { margin-top: 3px; font-size: 12px; line-height: 1.25; }
+}
+@media (max-width: 699px) {
+	.cr-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.cr-row::before, .cr-node { display: none; } /* the label already says the number */
+	.cr-pic { grid-area: 1 / 1; border-radius: 18px; } .cr-words { grid-area: 2 / 1; margin-top: 24px; }
+	.cr-ring { grid-area: 1 / 1; align-self: end; width: 124px; margin: 0 10px -34px 0; translate: none; }
+	.cr-ring b { font-size: 29px; } .cr-ring .cr-range { font-size: 23px; }
+}

@@ -15,6 +15,9 @@ import RecodeItCapabilities from '../../../../components/recodeit/RecodeItCapabi
 import '../../../../components/recodeit/recodeit-capabilities.css';
 import '../../../../components/recodeit/recodeit-approach.css';
 import RecodeItFaq from '../../../../components/recodeit/RecodeItFaq';
+import BlogCards from '../../../../components/sections/BlogCards';
+import LiveProof from '../../../../components/sections/LiveProof';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'RecodeIT — Legacy Application Modernization | Scout',
@@ -168,156 +171,17 @@ export default function Page() {
             </div>
           </div>
         </section>
-        <section className="md-blog">
-          <div className="container">
-            <div className="text-center md-blog-header">
-              <h2 className="md-blog-heading">
-                {"Latest insights on "}
-                <span className="md-blog-accent">
-                  legacy applications
-                </span>
-              </h2>
-              <p className="md-blog-text">
-                Explore expert perspectives on hybrid environments, dependency visibility, and modernizing with less risk.
-              </p>
-            </div>
-            <div className="row g-4 align-items-stretch md-blog-grid">
-              <div className="col-md-7">
-                <a href="/blog/event-intelligence-system-for-hybrid-cloud-monitoring/" className="md-blog-card md-blog-featured h-100">
-                  {" "}
-                  <img src="/blog/wp-content/uploads/2026/04/metaimageeis_5-1024x538.jpg" className="md-blog-img" alt="Secure hybrid network for multi-cloud services" loading="lazy" />
-                  <div className="md-blog-body">
-                    <span className="md-blog-badge">
-                      Event Intelligence System
-                    </span>
-                    <h3 className="md-blog-title">
-                      Event Intelligence System for Hybrid Cloud Monitoring
-                    </h3>
-                    <span className="md-blog-link">
-                      {"Read blog "}
-                      <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                    </span>
-                  </div>
-                </a>
-              </div>
-              <div className="col-md-5">
-                <div className="d-flex flex-column h-100 gap-4 md-blog-side">
-                  <a href="/blog/bridging-the-gap-between-it-metrics-and-business-outcomes/" className="md-blog-card md-blog-compact">
-                    <div className="md-blog-body">
-                      <span className="md-blog-badge">
-                        Reliability Intelligence Index (RI²)
-                      </span>
-                      <h3 className="md-blog-title">
-                        Bridging the Gap Between IT Metrics and Business Outcomes
-                      </h3>
-                      <span className="md-blog-link">
-                        {"Read blog "}
-                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                  {" "}
-                  <a href="/blog/ai-agent-governance-enterprise-framework/" className="md-blog-card md-blog-compact">
-                    <div className="md-blog-body">
-                      <span className="md-blog-badge">
-                        Agent Studio
-                      </span>
-                      <h3 className="md-blog-title">
-                        Agent Governance Explained: An Enterprise Framework for AI Agents
-                      </h3>
-                      <span className="md-blog-link">
-                        {"Read blog "}
-                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="md-proof">
-          <div className="container">
-            <div className="text-center md-proof-header">
-              <h2 className="md-proof-heading">
-                {"Real-world results "}
-                <span className="md-blog-accent">
-                  with RecodeIT
-                </span>
-              </h2>
-              <p className="md-proof-text">
-                Discover how teams use RecodeIT to understand legacy applications, identify performance improvement opportunities, and make informed decisions about their mainframe environments.
-              </p>
-            </div>
-            <div className="row g-4 md-proof-grid">
-              <div className="col-lg-6 col-12">
-                <div className="d-flex flex-column h-100 gap-4">
-                  <a href="/unifiedobservabilityplatformcasestudy.html" className="md-proof-card md-proof-card-horizontal">
-                    <div className="md-proof-media">
-                      <img src="/Images/case-studies/metaimagecasestudy4RPI.jpg" alt="Cut Monitoring Costs 30% with Scout Observability" loading="lazy" />
-                    </div>
-                    <div className="md-proof-body">
-                      <h3 className="md-proof-title">
-                        Cut Monitoring Costs 30% with Scout Observability
-                      </h3>
-                      <p className="md-proof-desc">
-                        {"An enterprise cut monitoring spend by 30% and improved IT service reliability using Scout's RI² score, AI RCA, and forecasting."}
-                      </p>
-                      <span className="md-proof-link">
-                        {"Read the full story "}
-                        <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                  {" "}
-                  <a href="/HybridReliabilityCaseStudy.html" className="md-proof-card md-proof-card-horizontal">
-                    <div className="md-proof-media">
-                      <img src="/Images/case-studies/Case-study-5-meta.jpg" alt="Hybrid Reliability Monitoring Case Study" loading="lazy" />
-                    </div>
-                    <div className="md-proof-body">
-                      <h3 className="md-proof-title">
-                        Hybrid Reliability Monitoring Case Study
-                      </h3>
-                      <p className="md-proof-desc">
-                        {"Combining Broadcom DX Operational Intelligence with Scout's RI², the enterprise standardized service-level reliability across hybrid environments."}
-                      </p>
-                      <span className="md-proof-link">
-                        {"Read the full story "}
-                        <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div className="col-lg-6 col-12">
-                <a href="/cloudmigrationcasestudy.html" className="md-proof-card md-proof-card-featured h-100">
-                  <div className="md-proof-media md-proof-media-featured">
-                    <img src="/Images/case-studies/meta-image-rpi-case-study-8.jpg" alt="Cloud Migration Reliability with Scout" loading="lazy" />
-                  </div>
-                  <div className="md-proof-body">
-                    <h3 className="md-proof-title">
-                      Cloud Migration Reliability with Scout
-                    </h3>
-                    <p className="md-proof-desc">
-                      {"A large-scale enterprise used Scout's RI² score plus predictive reliability forecasting to smooth out their cloud migration."}
-                    </p>
-                    <span className="md-proof-link">
-                      {"Read the full story "}
-                      <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="text-center mt-4 md-proof-cta">
-              <a href="/Case-Studies.html" className="btn md-proof-cta-btn">
-                {" Read more case studies  "}
-                <i className="fa-solid fa-arrow-right"></i>
-                {" "}
-              </a>
-            </div>
-          </div>
-        </section>
+        <BlogCards
+          title={<>Latest insights on <span>legacy applications</span></>}
+          lead="Explore expert perspectives on hybrid environments, dependency visibility, and modernizing with less risk."
+          slugs={['event-intelligence-system-for-hybrid-cloud-monitoring', 'bridging-the-gap-between-it-metrics-and-business-outcomes', 'ai-agent-governance-enterprise-framework']}
+          ratio="16 / 9"
+        />
+        <LiveProof
+          title={<>Real-world results <span>with RecodeIT</span></>}
+          lead="Discover how teams use RecodeIT to understand legacy applications, identify performance improvement opportunities, and make informed decisions about their mainframe environments."
+          stories={[CASES.monitoringCosts, CASES.hybrid, CASES.migration]}
+        />
         <section className="mit-cta">
           <div className="container">
             <div className="mit-cta-card">

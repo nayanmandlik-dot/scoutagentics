@@ -1,0 +1,44 @@
+/*
+ * Agentic Transformation Platform, closing section (AgenticFuture.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.afc.afc { position: relative; overflow: clip; isolation: isolate; padding: clamp(84px, 9vw, 150px) 0; color: #d3e3eb; }
+/* the two large round shapes in the corners */
+.afc::before, .afc::after { content: ""; position: absolute; z-index: -1; width: var(--d); aspect-ratio: 1; border-radius: 50%; --d: clamp(190px, 29vw, 460px); }
+.afc::before { left: calc(var(--d) * -.6); top: calc(var(--d) * -.55); background: radial-gradient(circle at 92% 62%, rgba(24, 176, 204, .75), rgba(12, 116, 142, .5) 45%, transparent 80%); }
+.afc::after { right: calc(var(--d) * -.52); bottom: calc(var(--d) * -.58); background: radial-gradient(circle at 14% 30%, rgba(24, 176, 204, .7), rgba(12, 116, 142, .45) 42%, transparent 78%); }
+
+.afc-box { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: clamp(28px, 2.5vw, 40px) clamp(20px, 2vw, 30px) clamp(28px, 2.5vw, 40px) clamp(24px, 5.2vw, 80px); border-radius: 28px; background: radial-gradient(60% 90% at 0 100%, rgba(0, 132, 156, .75), transparent), radial-gradient(40% 80% at 100% 0, rgba(3, 92, 128, .8), transparent), linear-gradient(100deg, #035066, #02283d 42%, #02263a 68%, #033e59); box-shadow: 0 30px 80px -20px rgba(0, 8, 16, .75); }
+.afc-box::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: linear-gradient(120deg, rgba(120, 226, 244, .75), rgba(70, 180, 205, .5) 45%, rgba(110, 226, 246, .85)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.afc-light-shapes { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+
+.pg .afc.afc h2 { margin: 0; font-size: clamp(30px, 3.95vw, 58px) !important; font-weight: 600 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #fff; }
+.pg .afc.afc h2 span { display: block; color: #22d8f7; }
+.pg .afc.afc .afc-copy p { max-width: 600px; margin: 20px 0 30px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.6; color: #d3e3eb; text-wrap: pretty; }
+.afc-acts { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.pg .afc.afc .afc-act { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 12px 28px; border: 1.5px solid transparent; border-radius: 99px; font-size: 17px; font-weight: 600; line-height: 1.3; text-decoration: none; cursor: pointer; transition: background-color .25s, box-shadow .25s, border-color .25s; }
+.pg .afc.afc .afc-act-main { background: #1fd9fb; color: #032231; box-shadow: 0 10px 34px -8px rgba(31, 217, 251, .6); } .pg .afc.afc .afc-act-main:hover { background: #6be8ff; box-shadow: 0 12px 42px -6px rgba(31, 217, 251, .8); }
+.pg .afc.afc .afc-act-line { border-color: #3fcfe6; background: rgba(2, 30, 46, .35); color: #fff; } .pg .afc.afc .afc-act-line:hover { border-color: #a4f1ff; background: rgba(56, 213, 245, .16); }
+.afc-act svg { width: 20px; } .afc-act:focus-visible { outline: 3px solid #b5f4ff; outline-offset: 4px; }
+
+.afc-scene { display: block; width: 100%; font-family: var(--sc-display); }
+.afc-wire { stroke: #4fdcf5; stroke-width: 2.6; } .afc-run { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 16 300; stroke-dashoffset: 17; opacity: 0; }
+.afc-hit { opacity: 0; } .afc-trend { stroke: #8ff0ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; } .afc-ring { stroke-dasharray: 68 100; }
+.afc-light { stroke: #5fe3fb; stroke-width: 8.5; stroke-linecap: round; stroke-dasharray: .01 100; stroke-dashoffset: var(--from); }
+
+/* Everything below only moves while the section is on screen; without motion the finished picture stays. */
+@media (prefers-reduced-motion: no-preference) {
+	.afc-play:not([data-play]) * { animation-play-state: paused !important; }
+	.afc-light { animation: afc-round var(--turn) linear infinite; } @keyframes afc-round { to { stroke-dashoffset: calc(var(--from) - 100); } }
+	.afc-run { animation: afc-run 8s cubic-bezier(.45, .1, .5, 1) calc(var(--i) * 1.6s) infinite backwards; } @keyframes afc-run { 0% { stroke-dashoffset: 17; opacity: 1; } 11% { opacity: 1; } 13%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+	.afc-hit { transform-box: fill-box; transform-origin: center; animation: afc-hit 8s ease-out calc(var(--i) * 1.6s) infinite backwards; } @keyframes afc-hit { 0%, 10% { opacity: 0; scale: .8; } 14% { opacity: .5; } 32%, 100% { opacity: 0; scale: 1.2; } }
+	.afc-halo { transform-box: fill-box; transform-origin: center; animation: afc-breathe 3.2s ease-in-out infinite alternate; } @keyframes afc-breathe { from { scale: .94; opacity: .8; } to { scale: 1.07; } }
+	/* the line and the ring draw again each time the light reaches the screen (fifth stop of the 8s round) */
+	.afc-trend { animation: afc-trend 8s var(--sc-ease) 6.4s infinite; } @keyframes afc-trend { 0%, 8% { stroke-dashoffset: 0; } 9% { stroke-dashoffset: 100; } 32%, 100% { stroke-dashoffset: 0; } }
+	.afc-ring { animation: afc-ring 8s var(--sc-ease) 6.4s infinite; } @keyframes afc-ring { 0%, 8% { stroke-dasharray: 68 100; } 9% { stroke-dasharray: 2 100; } 34%, 100% { stroke-dasharray: 68 100; } }
+	.afc-dot { transform-box: fill-box; transform-origin: center; animation: afc-dot 8s var(--sc-ease) calc(6.4s + var(--i) * .16s) infinite; } @keyframes afc-dot { 0%, 7% { scale: 1; } 9% { scale: 0; } 17% { scale: 1.5; } 24%, 100% { scale: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .afc * { transition: none !important; } }
+@media (max-width: 1199px) { .afc-acts { gap: 12px; } .pg .afc.afc .afc-act { padding: 12px 21px; font-size: 16.5px; } }
+@media (max-width: 899px) { .afc-light-shapes { top: auto; height: 300px; } .afc-light-shapes > path:first-of-type { display: none; } .afc-box { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 40px clamp(20px, 5vw, 44px) 30px; } .afc-scene { max-width: 620px; margin-inline: auto; } }
+@media (max-width: 599px) { .afc-box { border-radius: 22px; padding-top: 32px; } .pg .afc.afc .afc-act { width: 100%; } .pg .afc.afc .afc-copy p { margin: 16px 0 24px; } }

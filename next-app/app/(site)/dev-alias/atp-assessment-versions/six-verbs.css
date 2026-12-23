@@ -1,0 +1,10 @@
+.a3-two { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
+.sc .pv .a3-sub { margin-bottom: 14px; padding-left: 28px; font-size: 18px; color: #38d5f5; }
+.a3-list { --h: 86px; position: relative; }
+.a3-list > i { position: absolute; left: 0; top: 0; width: 100%; height: var(--h); translate: 0 calc(var(--on) * var(--h)); background: radial-gradient(70% 100% at 0 50%, rgba(56, 213, 245, .24), transparent); transition: translate .9s var(--sc-ease); }
+.a3-list > i::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #38d5f5; box-shadow: 0 0 22px 3px rgba(56, 213, 245, .7); }
+.a3-list li { position: relative; display: grid; grid-template-columns: clamp(170px, 16.5vw, 236px) minmax(0, 1fr); align-items: center; gap: 20px; height: var(--h); padding-left: 28px; }
+.a3-list b { font: 500 clamp(32px, 3.3vw, 47px)/1.1 var(--sc-display); letter-spacing: -.04em; color: #86a6b3; transition: color .6s, translate .9s var(--sc-ease); } .a3-list span { font-size: 16.5px; line-height: 1.5; color: #a4bac5; transition: color .6s; }
+.a3-list [data-on] b { color: #fff; translate: 6px 0; } .a3-list [data-on] span { color: #e6f3f8; }
+@media (max-width: 999px) { .a3-two { grid-template-columns: minmax(0, 1fr); } .a3-list li { grid-template-columns: 200px minmax(0, 1fr); } }
+@media (max-width: 599px) { .a3-list { --h: 104px; } .sc .pv .a3-sub { padding-left: 20px; } .a3-list li { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 4px; padding-left: 20px; } .a3-list b { font-size: 31px; } }

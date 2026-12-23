@@ -1,0 +1,18 @@
+.a2-path { position: relative; margin-top: 60px; --stop: calc(100% / 6); } .sc .a2-path ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.a2-path li { position: relative; padding-inline: 8px; text-align: center; } .a2-path li + li::before { content: ""; position: absolute; right: 50%; top: 31px; width: 100%; height: 2px; background: rgba(120, 205, 225, .42); }
+.a2-path li > i { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; background: #0c3c4f; box-shadow: inset 0 0 0 2px #45cfe8; color: #a4f1ff; } .a2-path li > i svg { width: 28px; }
+.a2-path b { display: block; font: 600 18px/1.35 var(--sc-display); color: #f4fbff; overflow-wrap: anywhere; } .a2-path span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.5; color: #8fe6f7; overflow-wrap: anywhere; } .a2-path small { display: block; font-size: 15px; color: #b5ccd6; }
+.a2-light { position: absolute; z-index: 0; top: 2px; left: calc(var(--stop) * .5); width: 140px; height: 60px; margin-left: -20px; border-radius: 99px; background: radial-gradient(closest-side at 50% 50%, rgba(170, 245, 255, .95), rgba(56, 213, 245, .4) 40%, transparent); opacity: 0; }
+.a2-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(36px, 5vw, 84px); margin-top: 64px; padding-top: 48px; border-top: 1px solid rgba(160, 215, 230, .18); } .sc .a2-words ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; } .a2-words .pv-ico { margin-bottom: 18px; }
+/* 10s: from the last stop back to the first in 6s; each stop lights up as the light passes. */
+@media (prefers-reduced-motion: no-preference) {
+	.a2-light { animation: a2-back 10s linear infinite; } @keyframes a2-back { 0%, 4% { left: calc(var(--stop) * 5.5); opacity: 0; } 7% { left: calc(var(--stop) * 5.35); opacity: 1; } 57% { left: calc(var(--stop) * .7); opacity: 1; } 61%, 100% { left: calc(var(--stop) * .5); opacity: 0; } }
+	.a2-path li > i { animation: a2-stop 10s ease-out calc(.4s + var(--back) * 1.1s) infinite backwards; } @keyframes a2-stop { 0% { background: #0c3c4f; color: #a4f1ff; box-shadow: inset 0 0 0 2px #45cfe8, 0 0 0 0 rgba(56, 213, 245, .5); } 3%, 30% { background: #38d5f5; color: #04202b; } 12%, 30% { box-shadow: inset 0 0 0 2px #45cfe8, 0 0 0 14px rgba(56, 213, 245, 0); } 42%, 100% { background: #0c3c4f; color: #a4f1ff; box-shadow: inset 0 0 0 2px #45cfe8, 0 0 0 0 rgba(56, 213, 245, 0); } }
+}
+@media (max-width: 1199px) { .a2-path li { padding-inline: 2px; } .a2-path b { font-size: 16px; } }
+@media (max-width: 1099px) { .a2-words { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 999px) {
+	.a2-path { margin-top: 38px; } .sc .a2-path ol { grid-template-columns: minmax(0, 1fr); gap: 22px; width: fit-content; max-width: 100%; margin-inline: auto; } .a2-light { display: none; }
+	.a2-path li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; min-height: 52px; padding: 0; text-align: left; } .a2-path li > i { grid-row: 1 / 3; width: 48px; height: 48px; margin: 0; } .a2-path li > i svg { width: 22px; } .a2-path span { margin-top: 1px; } .a2-path small { display: inline; margin-left: 7px; }
+	.a2-path li + li::before { left: 23px; right: auto; top: calc(-100% + 24px); width: 2px; height: 100%; } .sc .a2-words ul { grid-template-columns: minmax(0, 1fr); gap: 26px; } .a2-words li { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; } .a2-words .pv-ico { grid-row: 1 / 3; margin: 0; } .a2-words li .pv-say { margin-top: 5px; } .a2-words { margin-top: 42px; padding-top: 36px; }
+}

@@ -1,0 +1,14 @@
+.sc .p4 { padding: 0; }
+.p4-two { display: grid; grid-template-columns: minmax(0, 1fr) calc(clamp(330px, 30vw, 470px) + max(var(--sc-gutter), 50vw - var(--sc-width) / 2)); min-height: min(860px, 60vw); }
+.p4-left { position: relative; display: flex; align-items: center; padding: 124px clamp(30px, 4vw, 70px) 64px max(var(--sc-gutter), calc(50vw - var(--sc-width) / 2)); }
+.p4-net { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; mask: radial-gradient(62% 48% at 38% 54%, rgba(0, 0, 0, .12) 55%, #000 100%); }
+.p4-words { max-width: 700px; }
+.p4-panel { display: flex; align-items: center; padding: 124px max(var(--sc-gutter), calc(50vw - var(--sc-width) / 2)) 64px clamp(28px, 3.4vw, 56px); border-left: 1px solid rgba(140, 226, 244, .32); } .p4-panel form { width: 100%; }
+.sc .p4 .ph-form h3 { font-size: 29px; } .p4 .ph-fields { margin-top: 14px; }
+.p4-run { stroke: var(--teal); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; opacity: .55; } .p4-end { fill: #8ff0ff; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+	.p4-run { animation: p4-run 9s var(--sc-ease) calc(var(--i) * .75s) infinite backwards; } @keyframes p4-run { 0% { stroke-dashoffset: 100; opacity: 1; } 14%, 40% { stroke-dashoffset: 0; opacity: 1; } 62%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+	.p4-end { animation: p4-end 9s ease-out calc(var(--i) * .75s) infinite backwards; } .p4-late { animation-delay: calc(var(--i) * .75s + .9s); } @keyframes p4-end { 0% { opacity: 0; scale: .6; } 4% { opacity: 1; scale: 1.7; } 14%, 36% { opacity: 1; scale: 1; } 58%, 100% { opacity: 0; scale: 1; } }
+}
+@media (max-width: 999px) { .p4-two { grid-template-columns: minmax(0, 1fr); } .p4-left { padding: 120px var(--sc-gutter) 56px; } .p4-panel { padding: 44px var(--sc-gutter) 56px; border-left: 0; border-top: 1px solid rgba(140, 226, 244, .32); } }
+@media (min-width: 600px) and (max-width: 999px) { .p4 .ph-fields { grid-template-columns: 1fr 1fr; } }

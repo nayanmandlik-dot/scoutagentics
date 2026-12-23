@@ -1,0 +1,17 @@
+.sc .p5 { padding-bottom: clamp(48px, 4vw, 60px); }
+.p5-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
+.p5-form { padding: clamp(24px, 2.4vw, 34px); border-radius: 26px; } .p5 .ph-fields { grid-template-columns: 1fr 1fr; }
+.p5-wave { position: relative; left: 50%; width: max(100%, 1000px); margin-top: 18px; translate: -50% 0; } .p5-wave svg { display: block; width: 100%; overflow: visible; }
+.p5-real { stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; } .p5-head { stroke: #fff; stroke-width: 13; stroke-linecap: round; stroke-dasharray: .01 200; opacity: 0; }
+.p5-wave b { position: absolute; font-size: 16.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.p5-a { left: max(var(--sc-gutter), calc(50% - var(--sc-width) / 2)); top: 84%; color: #c9e3ec; } .p5-b { left: 47.6%; top: 7%; color: #fbd488; } .p5-c { display: flex; align-items: center; gap: 9px; right: max(var(--sc-gutter), calc(50% - var(--sc-width) / 2)); top: 84%; color: #8ff0ff; } .p5-c svg { width: 24px; }
+.sc .p5 .ph-points { margin-top: 34px; justify-content: center; }
+@media (prefers-reduced-motion: no-preference) {
+	.p5-real { animation: p5-draw 11s linear infinite; } .p5-head { animation: p5-head 11s linear infinite; } @keyframes p5-draw { 0% { stroke-dashoffset: 100; opacity: 1; } 68%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } } @keyframes p5-head { 0% { stroke-dashoffset: 0; opacity: 1; } 67% { opacity: 1; } 68% { stroke-dashoffset: -100; opacity: 0; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+	.p5-gap { animation: p5-gap 11s ease-out infinite; } @keyframes p5-gap { 0%, 36% { opacity: 0; } 46%, 92% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	.p5-seen { transform-box: fill-box; transform-origin: center; animation: p5-seen 11s ease-out infinite; } @keyframes p5-seen { 0%, 31% { opacity: 0; scale: .3; } 34% { opacity: 1; scale: 1.9; } 40%, 92% { opacity: 1; scale: 1; } 99%, 100% { opacity: 0; scale: 1; } }
+	.p5-b { animation: p5-word 11s ease-out infinite; } @keyframes p5-word { 0%, 31% { opacity: 0; translate: -8px 0; } 37%, 92% { opacity: 1; translate: none; } 99%, 100% { opacity: 0; } }
+	.p5-c { animation: p5-done 11s ease-out infinite; } @keyframes p5-done { 0%, 62% { opacity: .45; } 69%, 92% { opacity: 1; } 100% { opacity: .45; } } .p5-c path { animation: p5-tick 11s var(--sc-ease) infinite; } @keyframes p5-tick { 0%, 64% { stroke-dashoffset: 10; } 71%, 100% { stroke-dashoffset: 0; } }
+}
+@media (max-width: 999px) { .p5-two { grid-template-columns: minmax(0, 1fr); } .p5-a { left: calc(50% - 50vw + var(--sc-gutter)); } .p5-c { right: calc(50% - 50vw + var(--sc-gutter)); } }
+@media (max-width: 599px) { .p5 .ph-fields { grid-template-columns: 1fr; } .p5-wave { width: 760px; } .p5-wave b { font-size: 15px; } }

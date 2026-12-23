@@ -3,9 +3,8 @@ import '../../../../components/ds/scout.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import AgentChat from '../../../../components/mission-control/AgentChat';
-import AgentSignals from '../../../../components/mission-control/AgentSignals';
-import CaseCovers from '../../../../components/mission-control/CaseCovers';
 import { OneDashboard, SeeYourWorkforce, WorkforceInsights } from '../../../../components/mission-control/MissionControlSections';
+import WorkforceHero from '../../../../components/mission-control/WorkforceHero';
 import '../../../../components/mission-control/mission-control.css';
 import '../../../../components/agent-studio/fix-story.css';
 import ContactModal from '../../../../components/modals/ContactModal';
@@ -15,6 +14,8 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import LiveProof from '../../../../components/sections/LiveProof';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'Mission Control See Your Entire AI Workforce | Scout',
@@ -62,46 +63,7 @@ export default function Page() {
       </div>
       <main className="pg pg-page" id="pg-missioncontrol">
       <div className="mc-page-bg">
-        <section className="mc-hero" id="main-content">
-          <div className="container">
-            <div className="row align-items-center g-5">
-              <div className="col-lg-6 col-12 mc-hero-copy">
-                <div className="mc-hero-badge">
-                  <span className="mc-badge-dot" aria-hidden="true"></span>
-                  <h1 className="mc-badge-text">
-                    Mission Control, AI Workforce Hub
-                  </h1>
-                </div>
-                <h2 className="mc-hero-headline">
-                  {"See Your "}
-                  <span className="mc-hero-accent">
-                    Entire AI Workforce
-                  </span>
-                  {" in Action"}
-                </h2>
-                <p className="mc-hero-description">
-                  Mission Control is the operational hub for your entire AI. It provides a live organizational view of every AI agent, showing how agents are structured across teams, departments, and business functions, and how they collaborate to support your organization. From a single dashboard, maintain complete visibility into your growing AI workforce — and simply click any agent to begin chatting.
-                </p>
-                <div className="mc-hero-buttons">
-                  <BookDemoButton type="button" className="btn mc-btn-primary" title="Book a 30-min Call">
-                    {"Schedule a Demo "}
-                    <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                  </BookDemoButton>
-                  {" "}
-                  <button type="button" className="btn mc-btn-secondary" title="Start your 7-Day Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                    Explore the Platform
-                  </button>
-                </div>
-              </div>
-              <div className="col-lg-6 col-12 mc-hero-visual">
-                <div className="mc-hero-image-wrap">
-                  <AgentSignals />
-                  <img src="/Images/nav-icons/missioncontrolagents.webp" alt="Mission Control organizational view of Scout AI agents, with The Director at the centre surrounded by department agents" className="mc-hero-image" fetchPriority="high" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <WorkforceHero />
         <section className="mc-views ags-fix ags-story">
           <div className="container">
             <div className="mc-views-header ags-fix-header">
@@ -287,7 +249,11 @@ export default function Page() {
         <AgentChat />
         <OneDashboard />
         <WorkforceInsights />
-        <CaseCovers />
+        <LiveProof
+          title={<>Proof that <span>one dashboard</span> works</>}
+          lead="See how teams get complete visibility and control over their AI workforce and IT operations using Scout."
+          stories={[CASES.fortune200, CASES.logistics, CASES.retailer]}
+        />
         <SeeYourWorkforce />
       </div>
       </main>

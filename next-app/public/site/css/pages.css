@@ -274,10 +274,10 @@ body:has(.pg-landing) .navbar .logo { width: 120px; height: auto; mix-blend-mode
 
 /* Text on the lighter side of the section backgrounds: a little stronger, so it stays easy to read */
 .pg :is([class*="-why-card-description"], [class*="-matters-card-description"], .rpi-slider-label, .rpi-feature-text, .mit-flow-num),
-.pg .hc-page-bg section p { color: #d3e2ea !important; }
+.pg .hc-page-bg section:where(:not(.fsplit)) p { color: #d3e2ea !important; }
 .pg .assessment-bg-wrap .read-link, .pg .hg-page-bg section a:not([class]) { color: #8be9fb !important; }
 .pg :is(.app-uptime-badge, .app-metric-value) { color: #a7f3d0 !important; }
-.pg [class*="-dark-wrap"] ~ section :is(p, .success-section-description):not([class*="badge"], [class*="title"], [class*="value"], [class*="number"]),
+.pg [class*="-dark-wrap"] ~ section:where(:not(.fsplit, .hcb, .hcp)) :is(p, .success-section-description):not([class*="badge"], [class*="title"], [class*="value"], [class*="number"]),
 #pg-integration-internal-link .helpguides-section p, .pg .trial-note { color: #40545f !important; }
 
 

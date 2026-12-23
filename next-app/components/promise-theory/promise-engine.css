@@ -1,0 +1,50 @@
+/*
+ * Promise Theory page, "How Scout Uses Promise Theory" (PromiseEngine.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.hsu.hsu { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; }
+.hsu-head { text-align: center; }
+.pg .hsu.hsu .hsu-kicker { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #38d5f5; }
+.pg .hsu.hsu h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; text-wrap: balance; } .pg .hsu.hsu h2 span { color: #38d5f5; }
+.pg .hsu.hsu .hsu-lead { max-width: 1000px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: balance; } .pg .hsu.hsu .hsu-lead strong { font-weight: 600; color: #f4fbff; }
+.hsu-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; margin-top: 48px; }
+.pg .hsu.hsu h3 { margin: 0; font-size: clamp(21px, 1.8vw, 26px) !important; font-weight: 600 !important; line-height: 1.36 !important; letter-spacing: -0.02em !important; color: #f4fbff; }
+.pg .hsu.hsu .hsu-text { margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #c6d5de; text-wrap: pretty; }
+.pg .hsu.hsu :is(ul, ol) { margin: 0; padding: 0; list-style: none; } .pg .hsu.hsu li { margin: 0; }
+.pg .hsu.hsu .hsu-ticks { display: grid; gap: 14px; margin-top: 24px; } .pg .hsu.hsu .hsu-ticks li { display: flex; align-items: center; gap: 13px; padding: 0; font-size: 17px; color: #e6f2f7; } .hsu-ticks svg { flex: none; width: 24px; }
+
+.pg .hsu.hsu .hsu-four { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.hsu-four li, .hsu-screen { background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); }
+.pg .hsu.hsu .hsu-four li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 15px; padding: 18px 20px; border-radius: 18px; } .hsu-four li > * { position: relative; }
+.hsu-four li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(56, 213, 245, .28), transparent 85%); opacity: 0; }
+.hsu-ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #0b3a4c; box-shadow: inset 0 0 0 1.5px rgba(120, 220, 240, .55); color: #8ff0ff; } .hsu-ico svg { width: 22px; height: 25px; }
+.pg .hsu.hsu .hsu-four small { display: block; font-size: 14px; line-height: 1.4; color: #a9c3ce; } .pg .hsu.hsu .hsu-four b { display: block; font: 600 18px/1.35 var(--sc-display); color: #f4fbff; }
+
+.hsu-screen { position: relative; padding: clamp(28px, 3vw, 44px); border-radius: 30px; }
+.pg .hsu.hsu .hsu-screen em { position: absolute; right: 26px; top: 24px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(56, 213, 245, .16); font: 700 16px/1 var(--sc-display); color: #8ff0ff; }
+.pg .hsu.hsu ol { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; padding: 66px 0 48px; } .pg .hsu.hsu .hsu-screen li { position: relative; padding: 0; text-align: center; }
+.hsu-screen li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 26px; background: #0c3c4f; box-shadow: inset 0 0 0 1.5px rgba(120, 220, 240, .5); color: #a4f1ff; } .hsu-screen li > span svg { width: 40px; height: 40px; }
+.hsu-screen [data-main] > span { width: 122px; height: 122px; margin-top: -15px; border-radius: 34px; background: linear-gradient(145deg, #38d5f5, #128fb3); box-shadow: 0 0 60px rgba(56, 213, 245, .45); color: #04202b; } .hsu-screen [data-main] > span svg { width: 58px; height: 58px; }
+.pg .hsu.hsu .hsu-screen li > b { display: block; font: 600 19px/1.35 var(--sc-display); color: #f4fbff; } .pg .hsu.hsu .hsu-screen li > small { font-size: 15.5px; color: #b5ccd6; }
+.hsu-screen li > i { position: absolute; left: 50%; right: -50%; top: 45px; height: 2px; background: repeating-linear-gradient(90deg, rgba(143, 215, 230, .7) 0 4px, transparent 4px 11px); }
+.hsu-screen li > i i { position: absolute; top: -7px; left: 78%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #e9fdff; box-shadow: 0 0 0 4px rgba(56, 213, 245, .4), 0 0 26px 6px rgba(56, 213, 245, .7); opacity: 0; }
+.pg .hsu.hsu dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px 28px; margin: 0; padding-top: 24px; border-top: 1px solid rgba(160, 215, 230, .2); }
+.pg .hsu.hsu dt { font-size: 14.5px; font-weight: 400; color: #a9c3ce; } .pg .hsu.hsu dd { margin: 3px 0 0; font: 600 20px/1.3 var(--sc-display); font-variant-numeric: tabular-nums; color: #f0fbff; white-space: nowrap; }
+
+/* One round takes 9s: in (0-1.3s), four promises (1.3-5.5s), out (5.6-6.9s), verified. */
+@media (prefers-reduced-motion: no-preference) {
+	.hsu-play:not([data-play]) *, .hsu-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.hsu-screen li > i i { animation: hsu-go 9s cubic-bezier(.5, 0, .4, 1) calc(var(--i) * 5.6s) infinite backwards; } @keyframes hsu-go { 0% { left: 14%; opacity: 0; } 2% { opacity: 1; } 13% { left: 84%; opacity: 1; } 15%, 100% { left: 84%; opacity: 0; } }
+	.hsu-four li::before { animation: hsu-lit 9s ease-out calc(1.3s + var(--i) * 1.05s) infinite backwards; } @keyframes hsu-lit { 0% { opacity: 0; } 4%, 13% { opacity: 1; } 24%, 100% { opacity: 0; } }
+	.hsu-ico { animation: hsu-ico 9s ease-out calc(1.3s + var(--i) * 1.05s) infinite backwards; } @keyframes hsu-ico { 0% { background: #0b3a4c; color: #8ff0ff; } 4%, 13% { background: #38d5f5; color: #04202b; } 24%, 100% { background: #0b3a4c; color: #8ff0ff; } }
+	.hsu-screen [data-main] > span { animation: hsu-work 9s ease-in-out infinite; } @keyframes hsu-work { 0%, 12%, 66%, 100% { box-shadow: 0 0 60px rgba(56, 213, 245, .4); } 18%, 58% { box-shadow: 0 0 0 12px rgba(56, 213, 245, .16), 0 0 96px rgba(56, 213, 245, .75); } }
+	.hsu-screen li:last-child > span { animation: hsu-done 9s ease-out infinite; } @keyframes hsu-done { 0%, 75%, 100% { background: #0c3c4f; color: #a4f1ff; } 79%, 93% { background: #38d5f5; color: #04202b; } }
+}
+@media (max-width: 999px) { .hsu-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+	.pg .hsu.hsu .hsu-lead { font-size: 17px; }
+	.pg .hsu.hsu .hsu-four { gap: 12px; } .pg .hsu.hsu .hsu-four li { flex-direction: column; align-items: flex-start; gap: 11px; padding: 16px; } .pg .hsu.hsu .hsu-four b { font-size: 16.5px; }
+	.hsu-screen { padding: 24px 16px; border-radius: 24px; } .pg .hsu.hsu ol { padding: 70px 0 34px; } .hsu-screen li > i { top: 32px; }
+	.hsu-screen li > span { width: 66px; height: 66px; border-radius: 20px; } .hsu-screen li > span svg { width: 30px; height: 30px; } .hsu-screen [data-main] > span { width: 84px; height: 84px; margin-top: -9px; border-radius: 25px; } .hsu-screen [data-main] > span svg { width: 42px; height: 42px; }
+	.pg .hsu.hsu .hsu-screen li > b { font-size: 16px; } .pg .hsu.hsu .hsu-screen li > small { display: block; font-size: 14px; } .pg .hsu.hsu dl { gap: 12px; } .pg .hsu.hsu dd { font-size: 17px; }
+}

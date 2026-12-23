@@ -1,0 +1,43 @@
+/*
+ * Promise Theory page, "AI² Model + ISO Alignment" (IsoAlignment.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.aia.aia { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; }
+.aia-head { text-align: center; }
+.pg .aia.aia .aia-kicker { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #38d5f5; }
+.pg .aia.aia h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; text-wrap: balance; } .pg .aia.aia h2 span { color: #38d5f5; }
+.pg .aia.aia .aia-lead { max-width: 1000px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: balance; }
+.aia-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; margin-top: 48px; }
+.pg .aia.aia h3 { margin: 0; font-size: clamp(21px, 1.8vw, 26px) !important; font-weight: 600 !important; line-height: 1.36 !important; letter-spacing: -0.02em !important; color: #f4fbff; }
+.pg .aia.aia .aia-text { margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #c6d5de; text-wrap: pretty; }
+.pg .aia.aia :is(ul, ol) { margin: 0; padding: 0; list-style: none; } .pg .aia.aia li { margin: 0; }
+
+/* the log window */
+.aia-log { overflow: hidden; border-radius: 26px; background: rgba(3, 14, 22, .82); box-shadow: inset 0 0 0 1px rgba(143, 215, 230, .24), 0 40px 80px -40px rgba(0, 6, 12, .95); }
+.pg .aia.aia .aia-log :is(p, li, b, span, em) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important; }
+.pg .aia.aia .aia-log > p { display: flex; align-items: center; gap: 9px; margin: 0; padding: 19px 26px; border-bottom: 1px solid rgba(143, 215, 230, .16); background: rgba(255, 255, 255, .045); font-size: 14.5px; line-height: 1.7; color: #a3bfca; } .aia-log > p i { width: 12px; height: 12px; border-radius: 50%; background: #38d5f5; } .aia-log > p i:nth-child(2) { opacity: .55; } .aia-log > p i:nth-child(3) { opacity: .28; } .aia-log > p span { margin-left: auto; }
+.pg .aia.aia .aia-log ol { padding: 26px 14px 28px; }
+.pg .aia.aia .aia-log li { position: relative; display: flex; gap: 16px; padding: 14px; border-radius: 12px; font-size: 16.5px; line-height: 1.5; color: #d5e5ec; } .aia-log li > * { position: relative; } .aia-log li::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(56, 213, 245, .18); opacity: 0; }
+.aia-log li b { flex: none; width: 74px; font-weight: 600; color: #58bfd6; } .aia-log em { font-style: normal; font-weight: 700; color: #5fe3c0; } .aia-log [data-tag="WARN"] :is(b, em) { color: #fbc65a; } .aia-log li:nth-child(5) em { color: #8ff0ff; } .aia-log li:last-child em { font-weight: 400; color: inherit; }
+.pg .aia.aia .aia-log li:last-child { margin-top: 14px; } .aia-log li:last-child::after { content: ""; position: absolute; left: 14px; right: 14px; top: -7px; height: 1px; background: rgba(143, 215, 230, .2); }
+
+/* the three cards */
+.pg .aia.aia ul { display: grid; gap: 16px; margin-top: 28px; }
+.pg .aia.aia ul li { position: relative; overflow: hidden; display: flex; gap: 20px; align-items: center; padding: 22px 26px; border-radius: 22px; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); } .aia ul li > * { position: relative; } .aia ul li > div { min-width: 0; }
+.aia ul li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(56, 213, 245, .26), transparent 85%); opacity: 0; }
+.aia-ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0b3a4c; box-shadow: inset 0 0 0 1.5px rgba(120, 220, 240, .55); color: #8ff0ff; } .aia-ico svg { width: 25px; height: 25px; }
+.pg .aia.aia h4 { margin: 0; font-family: var(--sc-display); font-size: 20px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -0.015em !important; color: #f4fbff; }
+.pg .aia.aia ul p { margin: 5px 0 0; font-size: 16.5px; line-height: 1.6; color: #c6d5de; text-wrap: pretty; }
+
+/* One round takes 16s: the log writes (0-4.5s), then card 1, 2 and 3 light up with their lines (5s, 8.4s, 11.8s). */
+@media (prefers-reduced-motion: no-preference) {
+	.aia-play:not([data-play]) *, .aia-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.aia-log li > * { animation: aia-write 16s ease-out calc(var(--i) * .7s) infinite backwards; } @keyframes aia-write { 0% { opacity: 0; translate: 0 8px; } 3%, 100% { opacity: 1; translate: none; } }
+	.aia-log li::before, .aia ul li::before { animation: aia-lit 16s ease-in-out calc(5s + var(--g) * 3.4s) infinite backwards; } @keyframes aia-lit { 0% { opacity: 0; } 3%, 18% { opacity: 1; } 22%, 100% { opacity: 0; } }
+	.aia-ico { animation: aia-ico 16s ease-in-out calc(5s + var(--g) * 3.4s) infinite backwards; } @keyframes aia-ico { 0% { background: #0b3a4c; color: #8ff0ff; } 3%, 18% { background: #38d5f5; color: #04202b; } 22%, 100% { background: #0b3a4c; color: #8ff0ff; } }
+}
+@media (max-width: 999px) { .aia-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+	.pg .aia.aia .aia-lead { font-size: 17px; } .aia-two { margin-top: 34px; } .aia-log { border-radius: 20px; } .pg .aia.aia .aia-log > p { padding: 15px 18px; } .pg .aia.aia .aia-log ol { padding: 14px 6px 16px; }
+	.pg .aia.aia .aia-log li { gap: 10px; padding: 10px 12px; font-size: 14px; } .aia-log li b { width: 60px; } .aia-log li span { min-width: 0; overflow-wrap: anywhere; } .pg .aia.aia ul li { gap: 16px; align-items: flex-start; padding: 20px 18px; }
+}

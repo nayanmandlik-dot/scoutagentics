@@ -1,0 +1,6 @@
+/** Titles, texts and links are the healthcare page's. `result` and `label` (version 3 only) come from the case study each story links to. */
+export const STORIES = [
+  { href: '/Fortune200Reliability.html', image: '/Images/case-studies/cover-fortune-200-reliability.webp', title: 'Fortune 200 Reliability with Scout + Broadcom NetOps', text: 'Delivering executive-ready reliability at a Fortune 200 manufacturer with Scout and Broadcom NetOps — one command hub for the whole operation.', result: '41%', label: 'lower MTTR' },
+  { href: '/GlobalLogisticCaseStudy.html', image: '/Images/case-studies/cover-global-logistics.webp', title: 'Global Logistics Incident Response Automation', text: 'Scout and AppNeta gave a global logistics team real-time visibility, AI-driven monitoring, and faster MTTR to prevent delays and improve delivery reliability.', result: '40–60%', label: 'lower MTTR' },
+  { href: '/MultiCloudVisibilityCaseStudy.html', image: '/Images/case-studies/cover-multi-cloud-retailer.webp', title: 'Multi-Cloud Visibility for a Global Retailer', text: 'A global retailer uses Scout to unify multi-cloud observability into a single reliability score with predictive insights, reducing noise and speeding incident resolution.', result: '1 score', label: 'across clouds and tools' },
+];

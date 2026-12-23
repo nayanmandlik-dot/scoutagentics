@@ -1,0 +1,78 @@
+/*
+ * Mission Control first section. The words follow .h-hero and the circle follows .h-org in components/home/home.css.
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.wh.wh { position: relative; overflow: hidden; padding: clamp(110px, 8vw, 124px) 0 clamp(56px, 4.5vw, 72px); color: #b9cdd6; }
+.wh::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(4, 13, 22, .9), rgba(4, 13, 22, .6) 32%, transparent 60%); }
+.wh-grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 4vw, 64px); align-items: center; min-height: min(100vh - 196px, 800px); }
+
+.wh-copy > * { max-width: 640px; }
+.wh-badge { position: relative; display: inline-flex; margin-bottom: 20px; padding: 7px 16px; border-radius: 40px; background: linear-gradient(145deg, rgba(148, 163, 184, .14), rgba(148, 163, 184, .04)); }
+.wh-badge::before {
+	content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+	background: linear-gradient(145deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .04) 45%, rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .55));
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+}
+.pg .wh.wh h1 { margin: 0; font: 500 16px/1.7 var(--sc-text) !important; letter-spacing: 0 !important; color: #dbe3ec; }
+.pg .wh.wh h2 { margin: 0 0 20px; font-size: clamp(36px, 4.2vw, 58px) !important; line-height: 1.05 !important; letter-spacing: -0.035em !important; color: #f0f9ff; }
+.pg .wh.wh h2 span { display: block; color: #22d3ee; }
+.wh .wh-text { max-width: 580px; margin: 0 0 28px; font-size: 17px; line-height: 1.65; color: #a4b6c4; text-wrap: pretty; }
+.wh-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.wh .wh-act { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border: 0; border-radius: 50px; font: 600 15px/1.2 var(--sc-text); cursor: pointer; transition: background .2s, box-shadow .2s, border-color .2s; }
+.wh-act .sc-icon { width: 16px; height: 16px; }
+.wh .wh-act-main { color: #fff; background: linear-gradient(135deg, #0ea5e9, #06b6d4); box-shadow: 0 4px 20px rgba(14, 165, 233, .35); }
+.wh .wh-act-main:hover { background: linear-gradient(135deg, #22b8e8, #16c5d6); box-shadow: 0 8px 28px rgba(14, 165, 233, .55); }
+.wh .wh-act-ghost { color: #e2e8f0; background: transparent; border: 1.5px solid rgba(148, 163, 184, .4); }
+.wh .wh-act-ghost:hover { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .7); }
+.wh-act:focus-visible { outline: 3px solid #8be9fb; outline-offset: 3px; }
+
+/* The Director in the middle, twelve agents around */
+.wh-org { position: relative; container-type: inline-size; aspect-ratio: 1; width: 100%; max-width: 700px; margin-inline: auto; font-size: 13.5px; line-height: 1.3; text-align: center; }
+.wh-org::before, .wh-org::after { content: ""; position: absolute; inset: 10%; border-radius: 50%; border: 1px dashed rgba(159, 224, 234, 0.3); }
+.wh-org::after { inset: 27%; border-style: solid; border-color: rgba(159, 224, 234, 0.16); }
+.wh-org ul { margin: 0; padding: 0; list-style: none; }
+.wh-org strong { display: block; font-size: 15px; font-weight: 600; color: #fff; }
+.wh-org img { position: relative; display: block; margin-inline: auto; border-radius: 50%; background: #fff; }
+.wh-lead { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -62px; width: 170px; }
+.wh-lead img { width: 124px; height: 124px; margin-bottom: 8px; box-shadow: 0 0 0 4px #2bb3cf, 0 0 60px rgba(43, 179, 207, 0.55); }
+.wh-org li { --face: min(66px, 9.4cqw); position: absolute; left: 50%; top: 50%; }
+.wh-org li > i { position: absolute; left: 0; top: 0; width: 40cqw; height: 1px; transform-origin: 0 50%; transform: rotate(var(--a)); background: linear-gradient(90deg, transparent 30%, rgba(159, 224, 234, 0.5) 30%, rgba(159, 224, 234, 0.5) 58%, transparent 74%); }
+/* The line down to Wendy starts below the Director's name */
+.wh-org li:nth-child(7) > i { background: linear-gradient(90deg, transparent 46%, rgba(159, 224, 234, 0.5) 46%, rgba(159, 224, 234, 0.5) 62%, transparent 78%); }
+/* and the two beside it start past her name */
+.wh-org li:is(:nth-child(6), :nth-child(8)) > i { background: linear-gradient(90deg, transparent 41%, rgba(159, 224, 234, 0.5) 41%, rgba(159, 224, 234, 0.5) 60%, transparent 76%); }
+.wh-org li > i::after { content: ""; position: absolute; top: -1px; left: 7cqw; width: 9cqw; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #6fe6fb); opacity: 0; }
+.wh-org li:is(:nth-child(6), :nth-child(7), :nth-child(8)) > i::after { left: 17cqw; width: 7cqw; }
+.wh-org li > div { position: absolute; width: 128px; left: calc(cos(var(--a)) * 40cqw); top: calc(sin(var(--a)) * 40cqw); translate: -50% calc(var(--face) / -2); }
+.wh-org li > div::before { content: ""; position: absolute; left: 50%; top: calc(var(--face) / 2); width: calc(var(--face) * 1.85); height: calc(var(--face) * 1.85); translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(56, 213, 245, .85) 54%, transparent); opacity: 0; }
+.wh-org li img { width: var(--face); height: var(--face); margin-bottom: 6px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), 0 10px 24px -8px rgba(0, 0, 0, 0.6); transition: box-shadow 0.3s, transform 0.4s var(--sc-ease); }
+.wh-org li > div > :is(strong, span) { position: relative; }
+.wh-org li > div:hover img { transform: scale(1.14); box-shadow: 0 0 0 3px var(--sc-teal), 0 14px 30px -8px rgba(0, 0, 0, 0.7); }
+
+/* Every two seconds the Director sends a light down one line and that agent glows; a full round takes 24s */
+@media (prefers-reduced-motion: no-preference) {
+	.wh-copy > * { animation: sc-rise 0.9s var(--sc-ease) backwards; }
+	.wh-copy > :nth-child(2) { animation-delay: 60ms; } .wh-copy > :nth-child(3) { animation-delay: 130ms; } .wh-copy > :nth-child(4) { animation-delay: 200ms; }
+	.wh-lead { animation: sc-rise 0.8s var(--sc-ease) 150ms backwards; }
+	.wh-org li > div { animation: sc-rise 0.6s var(--sc-ease) calc(300ms + var(--i) * 70ms) backwards; }
+	.wh-org li > i::after { animation: wh-light 24s linear var(--d) infinite; }
+	.wh-org li > div::before { animation: wh-glow 24s ease-in-out var(--d) infinite; }
+	@keyframes wh-light { 0% { translate: 0; opacity: 0; } 2% { opacity: 1; } 6% { opacity: 1; } 8%, 100% { translate: 12cqw; opacity: 0; } }
+	@keyframes wh-glow { 0%, 6% { opacity: 0; } 11% { opacity: 0.42; } 20%, 100% { opacity: 0; } }
+}
+
+@media (min-width: 1200px) and (max-width: 1365px) { .wh-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.08fr); gap: 28px; } }
+@media (max-width: 1199px) {
+	.wh-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; }
+}
+@media (max-width: 699px) {
+	/* The circle becomes a grid of portraits, as on the homepage */
+	.wh-org { container-type: normal; aspect-ratio: auto; }
+	.wh-org::before, .wh-org::after, .wh-org li > i { display: none; }
+	.wh-org li { --face: 66px; }
+	.wh-lead, .wh-org li { position: static; translate: none; width: auto; }
+	.wh-org li > div { position: relative; left: auto; top: auto; translate: none; width: auto; }
+	.wh-org ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; margin-top: 32px; }
+}
+@media (max-width: 599px) { .wh .wh-act { width: 100%; justify-content: center; } }

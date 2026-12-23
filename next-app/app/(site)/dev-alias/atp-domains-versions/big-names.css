@@ -1,0 +1,11 @@
+.sc .d4 ul { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 0; margin-top: 46px; }
+.d4 li { display: flex; align-items: center; font-size: clamp(27px, 3.5vw, 50px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: #8fb0bd; }
+.d4 li:not(:last-child)::after { content: ""; flex: none; width: 7px; height: 7px; margin: .15em .55em 0; border-radius: 50%; background: var(--teal); opacity: .7; }
+.d4 li span { position: relative; transition: color .3s; } .d4 li span:hover { color: #fff; }
+.d4 li span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--teal), #b5f4ff); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+	.d4 li span { animation: d4-lit 15s ease-in-out calc(var(--i) * 1.5s) infinite backwards; } .d4 li span::after { animation: d4-line 15s var(--sc-ease) calc(var(--i) * 1.5s) infinite backwards; }
+	@keyframes d4-lit { 0% { color: #8fb0bd; text-shadow: 0 0 0 transparent; } 4%, 10% { color: #fff; text-shadow: 0 0 44px rgba(56, 213, 245, .75); } 17%, 100% { color: #8fb0bd; text-shadow: 0 0 0 transparent; } }
+	@keyframes d4-line { 0% { transform: scaleX(0); opacity: 1; } 9% { transform: none; opacity: 1; } 15% { transform: none; opacity: 0; } 100% { transform: none; opacity: 0; } }
+}
+@media (max-width: 599px) { .sc .d4 ul { gap: 9px 0; margin-top: 32px; } }

@@ -9,6 +9,16 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import Icon from '../../../../components/ds/Icon';
+import AgentTabs from '../../../../components/healthcare/AgentTabs';
+import { AssessLines, CloudArt, LockArt } from '../../../../components/healthcare/AssessArt';
+import BlogCards from '../../../../components/sections/BlogCards';
+import DraftFlow from '../../../../components/healthcare/DraftFlow';
+import LiveProof from '../../../../components/sections/LiveProof';
+import ReviewSteps from '../../../../components/healthcare/ReviewSteps';
+import StartPaths from '../../../../components/healthcare/StartPaths';
+import HomeFaq from '../../../../components/home/HomeFaq';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'Healthcare AI Agents Built for Human Oversight | Scout',
@@ -39,6 +49,14 @@ export const metadata: Metadata = {
   other: { title: 'Healthcare AI Agents Built for Human Oversight | Scout' },
 };
 
+/** Names above the agent cards, in the order of the cards. */
+const AGENTS = [
+  { id: 'aiscriber', name: 'AIScriber', color: '#a5b4fc' },
+  { id: 'aria', name: 'Aria', color: '#38d5f5' },
+  { id: 'wound-assessment', name: 'Wound Assessment Assistant', color: '#5eead4' },
+  { id: 'denial-management', name: 'Denial Management Agent', color: '#fbbf24' },
+];
+
 export default function Page() {
   return (
     <>
@@ -58,8 +76,8 @@ export default function Page() {
       <div className="hc-page-bg">
         <section className="hc-hero" id="main-content">
           <div className="container">
-            <div className="row align-items-center g-5">
-              <div className="col-lg-7 col-12 hc-hero-copy">
+            <div className="hcf-layout">
+              <div className="hc-hero-copy">
                 <div className="hc-hero-badge">
                   <span className="hc-badge-dot" aria-hidden="true"></span>
                   <h1 className="hc-badge-text">
@@ -93,109 +111,20 @@ export default function Page() {
                 </div>
                 <ul className="hc-hero-trust" aria-label="Key safeguards">
                   <li>
-                    <span className="hc-trust-icon" aria-hidden="true">
-                      <i className="fas fa-check"></i>
-                    </span>
+                    <Icon name="check" />
                     Drafts, not decisions
                   </li>
                   <li>
-                    <span className="hc-trust-icon" aria-hidden="true">
-                      <i className="fas fa-shield-halved"></i>
-                    </span>
+                    <Icon name="shield" />
                     HIPAA-aware deployment
                   </li>
                   <li>
-                    <span className="hc-trust-icon" aria-hidden="true">
-                      <i className="fas fa-eye"></i>
-                    </span>
+                    <Icon name="eye" />
                     Reviewable output
                   </li>
                 </ul>
               </div>
-              <div className="col-lg-5 col-12 hc-hero-visual">
-                <div className="hc-suite-card">
-                  <p className="hc-suite-label">
-                    The Healthcare Suite
-                  </p>
-                  <ul className="hc-suite-list">
-                    <li className="hc-suite-item">
-                      <span className="hc-suite-icon hc-suite-icon--indigo" aria-hidden="true">
-                        <i className="fa-regular fa-file-lines"></i>
-                      </span>
-                      {" "}
-                      <span className="hc-suite-text">
-                        {" "}
-                        <span className="hc-suite-name">
-                        AIScriber
-                        </span>
-                        {" "}
-                        <span className="hc-suite-desc">
-                        Clinical documentation
-                        </span>
-                        {" "}
-                      </span>
-                    </li>
-                    <li className="hc-suite-item">
-                      <span className="hc-suite-icon hc-suite-icon--cyan" aria-hidden="true">
-                        <i className="fas fa-database"></i>
-                      </span>
-                      {" "}
-                      <span className="hc-suite-text">
-                        {" "}
-                        <span className="hc-suite-name">
-                        Aria
-                        </span>
-                        {" "}
-                        <span className="hc-suite-desc">
-                        Clinical data questions
-                        </span>
-                        {" "}
-                      </span>
-                    </li>
-                    <li className="hc-suite-item">
-                      <span className="hc-suite-icon hc-suite-icon--teal" aria-hidden="true">
-                        <i className="fas fa-camera"></i>
-                      </span>
-                      {" "}
-                      <span className="hc-suite-text">
-                        {" "}
-                        <span className="hc-suite-name">
-                        Wound Assessment Assistant
-                        </span>
-                        {" "}
-                        <span className="hc-suite-desc">
-                        Structured wound documentation
-                        </span>
-                        {" "}
-                      </span>
-                    </li>
-                    <li className="hc-suite-item">
-                      <span className="hc-suite-icon hc-suite-icon--amber" aria-hidden="true">
-                        <i className="fas fa-chart-simple"></i>
-                      </span>
-                      {" "}
-                      <span className="hc-suite-text">
-                        {" "}
-                        <span className="hc-suite-name">
-                        Denial Management Agent
-                        </span>
-                        {" "}
-                        <span className="hc-suite-desc">
-                        Denied-claim review
-                        </span>
-                        {" "}
-                      </span>
-                    </li>
-                  </ul>
-                  <div className="hc-suite-note">
-                    <i className="fas fa-shield-halved" aria-hidden="true"></i>
-                    {" "}
-                    <span>
-                      Every output is reviewed by a qualified professional
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <DraftFlow />
             </div>
           </div>
         </section>
@@ -213,7 +142,7 @@ export default function Page() {
                 {" for healthcare teams"}
               </h2>
             </div>
-            <div className="hc-agents-list">
+            <AgentTabs agents={AGENTS}>
               <article className="hc-agent-card hc-agent--indigo" id="aiscriber">
                 <div className="row g-4 g-lg-5">
                   <div className="col-lg-6 col-12">
@@ -547,7 +476,7 @@ export default function Page() {
                   </div>
                 </div>
               </article>
-            </div>
+            </AgentTabs>
           </div>
         </section>
         <section className="hc-flow" id="healthcare-workflow" aria-labelledby="hc-flow-heading">
@@ -582,54 +511,13 @@ export default function Page() {
                 </p>
               </div>
               <div className="col-lg-6 col-12 hc-flow-visual">
-                <div className="hc-flow-card">
-                  <h3 className="hc-flow-label">
-                    How output moves through review
-                  </h3>
-                  <ol className="hc-flow-steps">
-                    <li className="hc-flow-step" tabIndex={0}>
-                      <span className="hc-flow-num" aria-hidden="true">
-                        1
-                      </span>
-                      {" "}
-                      <span className="hc-flow-text">
-                        Agent works from supplied or connected information
-                      </span>
-                    </li>
-                    <li className="hc-flow-step" tabIndex={0}>
-                      <span className="hc-flow-num" aria-hidden="true">
-                        2
-                      </span>
-                      {" "}
-                      <span className="hc-flow-text">
-                        Missing or uncertain details are flagged
-                      </span>
-                    </li>
-                    <li className="hc-flow-step" tabIndex={0}>
-                      <span className="hc-flow-num" aria-hidden="true">
-                        3
-                      </span>
-                      {" "}
-                      <span className="hc-flow-text">
-                        Output stays a draft, summary, or recommendation
-                      </span>
-                    </li>
-                    <li className="hc-flow-step" tabIndex={0}>
-                      <span className="hc-flow-num" aria-hidden="true">
-                        4
-                      </span>
-                      {" "}
-                      <span className="hc-flow-text">
-                        A clinician or billing professional makes the final decision
-                      </span>
-                    </li>
-                  </ol>
-                </div>
+                <ReviewSteps />
               </div>
             </div>
           </div>
         </section>
         <section className="hc-assess" id="healthcare-assess" aria-labelledby="hc-assess-heading">
+          <AssessLines />
           <div className="container">
             <div className="hc-assess-card">
               <span className="hc-assess-eyebrow">
@@ -657,49 +545,49 @@ export default function Page() {
             <div className="row g-4 g-lg-5">
               <div className="col-lg-6 col-12">
                 <article className="hc-secapp-card hc-secapp--cyan">
-                  <span className="hc-secapp-icon" aria-hidden="true">
-                    <i className="fas fa-cloud"></i>
-                  </span>
-                  <p className="hc-secapp-eyebrow">
-                    AWS
-                  </p>
-                  <h2 className="hc-secapp-heading">
-                    {"Align healthcare AI with your "}
-                    <span className="hc-hero-accent">
-                      AWS environment
-                    </span>
-                  </h2>
-                  <p>
-                    Scout offers AIScriber built around Amazon Bedrock for AWS-based organizations.
-                  </p>
-                  <p>
-                    Customers start with a defined workflow and confirm data connections, access requirements, and deployment architecture.
-                  </p>
-                  <p>
-                    AIScriber can work from transcripts produced by AWS Transcribe Medical.
-                  </p>
+                  <CloudArt />
+                  <div>
+                    <p className="hc-secapp-eyebrow">
+                      AWS
+                    </p>
+                    <h2 className="hc-secapp-heading">
+                      {"Align healthcare AI with your "}
+                      <span className="hc-hero-accent">
+                        AWS environment
+                      </span>
+                    </h2>
+                    <p>
+                      Scout offers AIScriber built around Amazon Bedrock for AWS-based organizations.
+                    </p>
+                    <p>
+                      Customers start with a defined workflow and confirm data connections, access requirements, and deployment architecture.
+                    </p>
+                    <p>
+                      AIScriber can work from transcripts produced by AWS Transcribe Medical.
+                    </p>
+                  </div>
                 </article>
               </div>
               <div className="col-lg-6 col-12">
                 <article className="hc-secapp-card hc-secapp--teal">
-                  <span className="hc-secapp-icon" aria-hidden="true">
-                    <i className="fas fa-lock"></i>
-                  </span>
-                  <p className="hc-secapp-eyebrow">
-                    Privacy and security
-                  </p>
-                  <h2 className="hc-secapp-heading">
-                    {"Plan for privacy, "}
-                    <span className="hc-hero-accent">
-                      security, and compliance
-                    </span>
-                  </h2>
-                  <p>
-                    Deployment requires attention to protected health information, access controls, data retention, and review responsibilities.
-                  </p>
-                  <p>
-                    {"Scout's security team helps evaluate controls, HIPAA requirements, hosting, and business associate agreement needs."}
-                  </p>
+                  <LockArt />
+                  <div>
+                    <p className="hc-secapp-eyebrow">
+                      Privacy and security
+                    </p>
+                    <h2 className="hc-secapp-heading">
+                      {"Plan for privacy, "}
+                      <span className="hc-hero-accent">
+                        security, and compliance
+                      </span>
+                    </h2>
+                    <p>
+                      Deployment requires attention to protected health information, access controls, data retention, and review responsibilities.
+                    </p>
+                    <p>
+                      {"Scout's security team helps evaluate controls, HIPAA requirements, hosting, and business associate agreement needs."}
+                    </p>
+                  </div>
                 </article>
               </div>
             </div>
@@ -718,419 +606,20 @@ export default function Page() {
                 </span>
               </h2>
             </div>
-            <div className="row g-4">
-              <div className="col-xl-3 col-md-6 col-12">
-                <article className="hc-start-card hc-agent--indigo">
-                  <span className="hc-suite-icon hc-suite-icon--indigo" aria-hidden="true">
-                    <i className="fa-regular fa-file-lines"></i>
-                  </span>
-                  <p className="hc-start-eyebrow">
-                    Medical groups
-                  </p>
-                  <h3 className="hc-start-title">
-                    Draft encounter notes for review
-                  </h3>
-                  <p className="hc-start-desc">
-                    Start with AIScriber.
-                  </p>
-                </article>
-              </div>
-              <div className="col-xl-3 col-md-6 col-12">
-                <article className="hc-start-card hc-agent--cyan">
-                  <span className="hc-suite-icon hc-suite-icon--cyan" aria-hidden="true">
-                    <i className="fas fa-database"></i>
-                  </span>
-                  <p className="hc-start-eyebrow">
-                    Care coordination and quality teams
-                  </p>
-                  <h3 className="hc-start-title">
-                    Query connected clinical data
-                  </h3>
-                  <p className="hc-start-desc">
-                    Start with Aria.
-                  </p>
-                </article>
-              </div>
-              <div className="col-xl-3 col-md-6 col-12">
-                <article className="hc-start-card hc-agent--teal">
-                  <span className="hc-suite-icon hc-suite-icon--teal" aria-hidden="true">
-                    <i className="fas fa-camera"></i>
-                  </span>
-                  <p className="hc-start-eyebrow">
-                    Telehealth, home health, post-acute
-                  </p>
-                  <h3 className="hc-start-title">
-                    Standardize wound documentation
-                  </h3>
-                  <p className="hc-start-desc">
-                    Start with the Wound Assessment Assistant.
-                  </p>
-                </article>
-              </div>
-              <div className="col-xl-3 col-md-6 col-12">
-                <article className="hc-start-card hc-agent--amber">
-                  <span className="hc-suite-icon hc-suite-icon--amber" aria-hidden="true">
-                    <i className="fas fa-chart-simple"></i>
-                  </span>
-                  <p className="hc-start-eyebrow">
-                    Revenue cycle and billing
-                  </p>
-                  <h3 className="hc-start-title">
-                    Organize denied-claim review
-                  </h3>
-                  <p className="hc-start-desc">
-                    Start with the Denial Management Agent.
-                  </p>
-                </article>
-              </div>
-            </div>
-            <div className="hc-pilot">
-              <span className="hc-pilot-icon" aria-hidden="true">
-                <i className="fas fa-flask"></i>
-              </span>
-              <p>
-                <strong>
-                  Pilot guidance:
-                </strong>
-                {" Evaluate the chosen agent with representative, de-identified inputs and agreed review criteria before expanding use."}
-              </p>
-            </div>
+            <StartPaths />
           </div>
         </section>
-        <section className="faq-section-new">
-          <div className="container">
-            <div className="faq-header-new">
-              <div className="faq-tag-new">
-                <i className="fas fa-question-circle" aria-hidden="true"></i>
-                {" "}
-                <span>
-                  Frequently Asked Questions
-                </span>
-              </div>
-              <h2 className="success-section-title">
-                Everything You Need to Know
-              </h2>
-              <p className="success-section-description">
-                Get answers to common questions about Scout, our AI agents, and the agentic transformation platform.
-              </p>
-            </div>
-            <div className="faq-accordion-new">
-              <div className="accordion" id="faqAccordionNew">
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
-                      <span>
-                        What is Scout?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseOne" className="accordion-collapse collapse show" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Scout is a governed agentic platform that helps organizations monitor IT environments, manage AI agents, improve operational reliability, and accelerate their transition to an agentic enterprise.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
-                      <span>
-                        What are AI agents in Scout?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseTwo" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Scout uses specialized AI agents to analyze data, identify issues, provide insights, and support automated workflows across different areas of IT and business operations.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
-                      <span>
-                        How does Scout help organizations adopt AI agents?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseThree" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Scout helps organizations assess their readiness, identify high-value AI opportunities, build and deploy AI agents, and manage them across the enterprise.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
-                      <span>
-                        What is the Reliability Intelligence Index (RI²)?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseFour" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        {"RI² is Scout's reliability metric that combines infrastructure and operational data into a unified score, helping teams understand system reliability and identify potential issues."}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
-                      <span>
-                        What is Mission Control in Scout?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseFive" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Mission Control provides a centralized environment for using and monitoring AI agents across teams, departments, and business functions.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
-                      <span>
-                        How does Scout support AI governance?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseSix" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Scout provides governance capabilities, AI controls, oversight, and accountability mechanisms to help organizations operate AI agents in a controlled and responsible way.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSeven" aria-expanded="false" aria-controls="faqCollapseSeven">
-                      <span>
-                        Can Scout integrate with existing IT monitoring tools?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseSeven" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Yes. Scout can work with existing monitoring and observability tools, allowing organizations to use their current infrastructure while adding AI-powered intelligence and automation.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseEight" aria-expanded="false" aria-controls="faqCollapseEight">
-                      <span>
-                        What is the Agentic Transformation Platform?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseEight" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        {"Scout's Agentic Transformation Platform provides ready-made AI agents and pre-built enterprise workflows for common IT operations. Users can select a pre-made agent or workflow, provide the required input or evidence, and run the analysis to review the results."}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseNine" aria-expanded="false" aria-controls="faqCollapseNine">
-                      <span>
-                        How can I get started with Scout?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseNine" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        You can book a demo with Scout. Our team will reach out, provide a walkthrough, and guide you through the purchase and setup process.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="accordion-item faq-item-new">
-                  <h3 className="accordion-header">
-                    <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTen" aria-expanded="false" aria-controls="faqCollapseTen">
-                      <span>
-                        Is Scout compliant with industry security and data standards?
-                      </span>
-                    </button>
-                  </h3>
-                  <div id="faqCollapseTen" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                    <div className="accordion-body faq-answer-new">
-                      <p>
-                        Yes. Scout is SOC 2 Type II certified, HIPAA compliant for healthcare-ready deployments, and recognized as an AWS Qualified Software Partner, reflecting its commitment to enterprise-grade security and compliance.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="hc-blog">
-          <div className="container">
-            <div className="text-center hc-blog-header">
-              <h2 className="hc-blog-heading">
-                {"Latest insights on "}
-                <span className="hc-hero-accent">
-                  governed AI workforces
-                </span>
-              </h2>
-              <p className="hc-blog-text">
-                Explore expert perspectives on coordinating, governing, and scaling AI agents in the enterprise.
-              </p>
-            </div>
-            <div className="row g-4 align-items-stretch hc-blog-grid">
-              <div className="col-md-7">
-                <a href="/blog/promise-theory-benefits-for-a-reliable-agentic-workforce/" className="hc-blog-card hc-blog-featured h-100">
-                  {" "}
-                  <img src="/blog/wp-content/uploads/2026/07/promise-theory-meta-image-7-1024x683.webp" className="hc-blog-img" alt="Promise Theory Benefits for a Reliable Agentic Workforce" loading="lazy" />
-                  <div className="hc-blog-body">
-                    <span className="hc-blog-badge">
-                      Promise Theory
-                    </span>
-                    <h3 className="hc-blog-title">
-                      Promise Theory Benefits for a Reliable Agentic Workforce
-                    </h3>
-                    <span className="hc-blog-link">
-                      {"Read blog "}
-                      <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                    </span>
-                  </div>
-                </a>
-              </div>
-              <div className="col-md-5">
-                <div className="d-flex flex-column h-100 gap-4 hc-blog-side">
-                  <a href="/blog/how-to-combine-promise-theory-with-swarm-intelligence-agents/" className="hc-blog-card hc-blog-compact">
-                    <div className="hc-blog-body">
-                      <span className="hc-blog-badge">
-                        Promise Theory
-                      </span>
-                      <h3 className="hc-blog-title">
-                        How to Combine Promise Theory with Swarm Intelligence Agents
-                      </h3>
-                      <span className="hc-blog-link">
-                        {"Read blog "}
-                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                  {" "}
-                  <a href="/blog/ai-agent-governance-enterprise-framework/" className="hc-blog-card hc-blog-compact">
-                    <div className="hc-blog-body">
-                      <span className="hc-blog-badge">
-                        Agent Studio
-                      </span>
-                      <h3 className="hc-blog-title">
-                        Agent Governance Explained: An Enterprise Framework for AI Agents
-                      </h3>
-                      <span className="hc-blog-link">
-                        {"Read blog "}
-                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="hc-proof">
-          <div className="container">
-            <div className="text-center hc-proof-header">
-              <h2 className="hc-proof-heading">
-                {"Proof that "}
-                <span className="hc-hero-accent">
-                  Scout
-                </span>
-                {" delivers"}
-              </h2>
-              <p className="hc-proof-text">
-                See how teams get complete visibility and control over their AI workforce and IT operations using Scout.
-              </p>
-            </div>
-            <div className="row g-4 hc-proof-grid">
-              <div className="col-lg-6 col-12">
-                <div className="d-flex flex-column h-100 gap-4">
-                  <a href="/MultiCloudVisibilityCaseStudy.html" className="hc-proof-card hc-proof-card-horizontal">
-                    <div className="hc-proof-media">
-                      <img src="/Images/case-studies/metaimagecasestudy2.png" alt="Multi-Cloud Visibility for a Global Retailer" loading="lazy" />
-                    </div>
-                    <div className="hc-proof-body">
-                      <h3 className="hc-proof-title">
-                        Multi-Cloud Visibility for a Global Retailer
-                      </h3>
-                      <p className="hc-proof-desc">
-                        A global retailer uses Scout to unify multi-cloud observability into a single reliability score with predictive insights, reducing noise and speeding incident resolution.
-                      </p>
-                      <span className="hc-proof-link">
-                        {"Read the full story "}
-                        <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                  {" "}
-                  <a href="/GlobalLogisticCaseStudy.html" className="hc-proof-card hc-proof-card-horizontal">
-                    <div className="hc-proof-media">
-                      <img src="/Images/case-studies/Case-study-10-meta.jpg" alt="Global Logistics Incident Response Automation" loading="lazy" />
-                    </div>
-                    <div className="hc-proof-body">
-                      <h3 className="hc-proof-title">
-                        Global Logistics Incident Response Automation
-                      </h3>
-                      <p className="hc-proof-desc">
-                        Scout and AppNeta gave a global logistics team real-time visibility, AI-driven monitoring, and faster MTTR to prevent delays and improve delivery reliability.
-                      </p>
-                      <span className="hc-proof-link">
-                        {"Read the full story "}
-                        <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div className="col-lg-6 col-12">
-                <a href="/Fortune200Reliability.html" className="hc-proof-card hc-proof-card-featured h-100">
-                  <div className="hc-proof-media hc-proof-media-featured">
-                    <img src="/Images/case-studies/Case-study-8-meta.jpg" alt="Fortune 200 Reliability with Scout + Broadcom NetOps" loading="lazy" />
-                  </div>
-                  <div className="hc-proof-body">
-                    <h3 className="hc-proof-title">
-                      Fortune 200 Reliability with Scout + Broadcom NetOps
-                    </h3>
-                    <p className="hc-proof-desc">
-                      Delivering executive-ready reliability at a Fortune 200 manufacturer with Scout and Broadcom NetOps — one command hub for the whole operation.
-                    </p>
-                    <span className="hc-proof-link">
-                      {"Read the full story "}
-                      <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="text-center mt-4 hc-proof-cta">
-              <a href="/Case-Studies.html" className="btn hc-proof-cta-btn">
-                {" Read more case studies  "}
-                <i className="fa-solid fa-arrow-right"></i>
-                {" "}
-              </a>
-            </div>
-          </div>
-        </section>
+        <HomeFaq />
+        <BlogCards
+          title={<>Latest insights on <span>governed AI workforces</span></>}
+          lead="Explore expert perspectives on coordinating, governing, and scaling AI agents in the enterprise."
+          slugs={['promise-theory-benefits-for-a-reliable-agentic-workforce', 'how-to-combine-promise-theory-with-swarm-intelligence-agents', 'ai-agent-governance-enterprise-framework']}
+        />
+        <LiveProof
+          title={<>Proof that <span>Scout</span> delivers</>}
+          lead="See how teams get complete visibility and control over their AI workforce and IT operations using Scout."
+          stories={[CASES.fortune200, CASES.logistics, CASES.retailer]}
+        />
         <section className="hc-cta" id="healthcare-demo" aria-labelledby="hc-cta-heading">
           <div className="container">
             <div className="hc-cta-card">

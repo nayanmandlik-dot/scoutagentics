@@ -1,0 +1,31 @@
+/* Review pages only: five candidate designs for the RecodeIT page's first section. */
+.rv-bar { position: fixed; z-index: 90; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 2px; max-width: calc(100vw - 20px); padding: 5px; border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 99px; background: #04111a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.sc .rv-bar a { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #dbe9ef; }
+.sc .rv-bar a:hover { background: rgba(56, 213, 245, 0.14); }
+.sc .rv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .rv-title { padding: 14px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+@media (max-width: 1023px) { .rv-bar span { display: none; } }
+
+/* the words, shared by all five */
+.rv { position: relative; overflow: clip; background: var(--sc-sweep); isolation: isolate; }
+.sc .rv :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.sc .rv em { font-style: normal; }
+.sc .rv .rv-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 600 16px/1.5 var(--sc-text); letter-spacing: 0; color: var(--sc-ink); }
+.rv-badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--sc-teal); box-shadow: 0 0 0 5px rgba(56, 213, 245, 0.18); }
+.rv-badge small { padding-left: 12px; border-left: 1px solid var(--sc-line); font-size: 15px; font-weight: 500; color: var(--sc-body); }
+.sc .rv h2 { margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+.sc .rv h2 span { color: var(--sc-teal); }
+.sc .rv .rv-lead { max-width: 600px; margin: 0; font-size: 18px; line-height: 1.66; text-wrap: pretty; }
+.sc .rv .rv-points { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; color: var(--sc-ink); }
+.rv-points li { display: flex; align-items: center; gap: 9px; } .rv-points svg { width: 18px; height: 18px; color: var(--sc-teal); }
+.rv-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.rv-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; }
+.rv [data-k="k"] { color: #5fd9c3; } .rv [data-k="n"] { color: #f3fafc; } .rv [data-k="v"] { color: #fbc65a; }
+.rv button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 4px; }
+.rv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+	.rv-play:not([data-play]) * { animation-play-state: paused !important; }
+	.rv-rise { animation: rv-rise 0.9s var(--sc-ease) calc(var(--i, 0) * 90ms) backwards; }
+	@keyframes rv-rise { from { opacity: 0; translate: 0 26px; } }
+}
+@media (max-width: 599px) { .rv-btns > * { flex: 1 1 100%; justify-content: center; } .sc .rv .rv-lead { font-size: 17px; } .rv-badge small { font-size: 14px; } }

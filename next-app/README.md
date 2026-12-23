@@ -102,30 +102,66 @@ Every page uses the Scout design system.
 - Font: Manrope for headings (600/700) and text (400), set by `--sc-display` and `--sc-text` in `scout.css`. The Agent Builder screen keeps Red Hat Text to match its reference picture.
 - Buttons: one size everywhere (44px high, 10px 16px padding, 14 to 16px text, full width on phones), set by `--sc-btn-h`, `--sc-btn-pad` and `--sc-btn-font` in `scout.css`.
 - Case study summary (`.cs-shortdesc`): text and picture share one height. Add `cs-long` when the text is much longer than the picture, `cs-short` when it is much shorter.
-- FAQ design (Event Intelligence page and homepage): `components/eis/FaqSplit.tsx`. Homepage questions are in `data/home.ts`, their pictures in `components/home/HomeFaq.tsx`.
+- Healthcare page, four agents: names in `AGENTS` in the page file, cards below them in the same order, switching in `components/healthcare/AgentTabs.tsx`.
+- Healthcare page, governance card: `components/healthcare/ReviewSteps.tsx` (steps at the top of the file).
+- Healthcare page, "Start with the workflow": texts and pictures in `components/healthcare/StartPaths.tsx`.
+- Healthcare page, pictures around the assess card and in the AWS and privacy cards: `components/healthcare/AssessArt.tsx`.
+- Healthcare page, first section picture: `components/healthcare/DraftFlow.tsx` (agent names at the top of the file).
+- **Case study sections (every page):** design in `components/sections/LiveProof.tsx`. All stories and their results are in `data/case-stories.ts`; each page picks three by name. Results must come from the case study page the story links to.
+- **Blog sections (every page):** design in `components/sections/BlogCards.tsx`. Each page lists three article `slugs`; titles, texts, dates and pictures come from the blog data.
+- **FAQ sections (every page):** design in `components/eis/FaqSplit.tsx`. Pages use `components/sections/FaqSection.tsx` with questions from `data/faqs.ts` or their own list; `scene` picks the picture beside a question. Homepage and healthcare questions are in `data/home.ts`, their pictures in `components/home/HomeFaq.tsx`.
+- These three sections are dark on light pages too (`components/ds/scout.css`, "shared FAQ, blog and case study sections"). The blog list, related articles, article FAQs (`components/blog/blog.css`) and the case study library use the same style.
 - Agent Studio "The build problem" section: `components/agent-studio/BuildProblem.tsx` (text and numbers at the top of the file), drawings in `iso.tsx`.
 - Agent Studio "The fix" section: layout in `components/agent-studio/fix-story.css`. Its animated visuals are the live site's originals; do not change `.ags-fix-visual` or `.agsv-*`.
 - Agent Studio "The full lifecycle" section: `components/agent-studio/Lifecycle.tsx` (text at the top of the file).
 - Agent Studio "Design & Build" section: `components/agent-studio/ConnectedCanvas.tsx` (steps and features at the top of the file).
-- Agent Studio "Latest insights" section: choose the articles in the `SLUGS` list in `components/agent-studio/Insights.tsx`. Titles, dates, authors and pictures come from the blog data.
-- Agent Studio "Proof that governed agents work" section: `components/agent-studio/Proof.tsx`.
 - Agent Studio closing section ("Build your first agent today"): `components/agent-studio/FirstAgent.tsx`.
 - Footer newsletter: the three article covers are always the newest blog posts (`components/site/SiteFooter.tsx`).
 - Agent Studio "Governed by default" section: `components/agent-studio/ControlCheck.tsx` (controls and numbers at the top of the file).
 - Alternating section backgrounds: rules and shades (`--sc-shade-dark`, `--sc-shade-light`) are at the end of `scout.css` and apply to every page.
 
+### Agentic Transformation Platform hero
+
+`components/atp/TransformationHero.tsx` is the first section of `Solutions/atp.html`: words on the left, a drawn scene on the right (SVG, with the globe and the dotted waves on canvas in `HeroCanvases.tsx`). The "Trusted and certified" strip is passed in by the page. Everything stops off screen, and visitors who ask for reduced motion get a still picture.
+
+The next section's product screen is `components/atp/ServiceCatalog.tsx`: HTML and CSS drawn from the ATP workspace. Only The Director's portrait (`public/Images/atp-director.webp`) is a picture; replace that file to use a sharper one.
+
+"From digital to agentic" is `components/atp/RisingLine.tsx`: the four moves are at the top of the file; below 1100px wide the climbing line becomes an upright one.
+
+"The Agentic Readiness Assessment" is `components/atp/ReadinessCard.tsx`: the six ticked lines are at the top of the file.
+
+"Coordinated AI agents across every domain" is `components/atp/DomainFan.tsx`: the list of domains is at the top of the file, and the lines follow it. If you add or remove a domain, also change the 520px height in `domain-fan.css` (52px for each name).
+
+The closing section ("Ready to explore your agentic future?") is `components/atp/AgenticFuture.tsx`: the words are at the bottom of the file, and the scene with the AI ball is one SVG above them. The scene is decoration only; its small screen shows no real figures.
+
+### Promise Theory page
+
+"What is Promise Theory?" is `components/promise-theory/WhatIsPromise.tsx`: the three cards are at the top of the file, and the Agent A to Agent B picture is drawn in code.
+
+"How Scout Uses Promise Theory" is `components/promise-theory/PromiseEngine.tsx`: features, promises, steps and the three readings (latency, confidence, trace ID) are at the top of the file.
+
+"Why It Matters for Enterprise IT" is `components/promise-theory/WhyItMatters.tsx`: the four reasons and their small moving pictures are in that file.
+
+"AI² Model + ISO Alignment" is `components/promise-theory/IsoAlignment.tsx`: the three cards and the lines of the log window are at the top of the file (`group` links a log line to a card).
+
+"Benefits for Enterprise" is `components/promise-theory/EnterpriseBenefits.tsx`: the five benefits and their small moving pictures are in that file.
+
+"Meet Our Agents" is `components/promise-theory/MeetAgents.tsx`: the eight agents are at the top of the file, their pictures are in `AgentPictures.tsx`. It moves to the next agent every 6 seconds until a visitor picks a name.
+
+### RI² page (feature/RPI-index.html)
+
+The first section is `components/rpi/ScoreHero.tsx`: the score, the three points and the three readings are at the top of the file. `Count.tsx` makes the number count up once.
+
+"What is RI²?" is `components/rpi/WhatIsRi2.tsx`: the three points and their small moving pictures are in that file.
+
 ### Mission Control hero animation
 
-`components/mission-control/AgentSignals.tsx` adds a quiet moving light behind the existing hero picture. The picture itself is unchanged. Speed and strength are set in `agent-signals.css` (24s round, opacities in the keyframes). It is off for visitors who ask for reduced motion.
+`components/mission-control/WorkforceHero.tsx` is the first section: words and buttons styled like the homepage hero, next to the homepage's circle of agents (names and roles come from `agents` in `data/home.ts`, so a change there shows on both pages). A light runs from the Director to one agent every two seconds; speed and strength are in the keyframes of `workforce-hero.css`. It is off for visitors who ask for reduced motion.
 
 ### Sections shared by Agent Studio and Mission Control
 
-`ControlCheck`, `Insights` and `FirstAgent` in `components/agent-studio/` take their words as props. Agent Studio uses the defaults; Mission Control passes its own in `components/mission-control/MissionControlSections.tsx`. A design change there reaches both pages. `mission-control.css` matches the size, spacing and card style of the sections that keep their own layout.
+`ControlCheck` and `FirstAgent` in `components/agent-studio/` take their words as props. Agent Studio uses the defaults; Mission Control passes its own in `components/mission-control/MissionControlSections.tsx`. A design change there reaches both pages. `mission-control.css` matches the size, spacing and card style of the sections that keep their own layout.
 
 ### Mission Control "Click an agent. Ask away."
 
 `components/mission-control/AgentChat.tsx` redraws the product's Agent Chat screen (the old picture was `public/Images/agentchat.webp`, still in place). Words are at the top of the file, drawings in `agent-chat-art.tsx`.
-
-### Mission Control case studies
-
-`components/mission-control/CaseCovers.tsx`: three expanding covers. Titles, results and links are in `STORIES` at the top of the file; pictures are `public/Images/case-studies/cover-*.webp`.

@@ -39,18 +39,6 @@ export const risks: { label: string; icon: IconName }[] = [
   { label: 'Limited visibility into AI behavior', icon: 'eyeOff' },
 ];
 
-export const caseStudies = [
-  { title: 'Fortune 200 Reliability with Scout + Broadcom NetOps', text: 'Delivering executive-ready reliability at a Fortune 200 manufacturer with Scout and Broadcom NetOps.', image: '/Images/case-studies/Case-study-8-meta.jpg', href: '/Fortune200Reliability.html' },
-  { title: 'Reducing Downtime for a Manufacturing Company', text: 'Scout and Amazon Bedrock reduced alert fatigue, improved uptime, and strengthened compliance across a demanding operational environment.', image: '/Images/case-studies/Case-study-4-meta.jpg', href: '/SecuringHealthcareCaseStudy.html' },
-  { title: 'Improving Customer Experience for an E-Commerce Platform', text: 'Scout boosted e-commerce customer experience with AI-driven monitoring, real-time alerts, and reliability insights for retail teams.', image: '/Images/case-studies/Case-study-5-meta.jpg', href: '/Customer%20Experience-Case-study.html' },
-];
-
-export const posts = [
-  { title: 'Complete Guide to AI-Powered Network Monitoring', category: 'Network Observability', date: 'Sep 12, 2025', image: '/Images/blog-feature/blog1.jpg', href: '/blog/complete-guide-to-ai-powered-network-monitoring/' },
-  { title: 'Network Observability vs Traditional Monitoring: 2025 Comparison', category: 'Network Observability', href: '/blog/network-observability-vs-traditional-monitoring-2025-comparison/' },
-  { title: '10 Signs Your Network Monitoring Needs an Upgrade', category: 'Network Observability', href: '/blog/10-signs-your-network-monitoring-needs-an-upgrade/' },
-];
-
 export const faqs = [
   { question: "What is Scout?", answer: "Scout is a governed agentic platform that helps organizations monitor IT environments, manage AI agents, improve operational reliability, and accelerate their transition to an agentic enterprise." },
   { question: "What are AI agents in Scout?", answer: "Scout uses specialized AI agents to analyze data, identify issues, provide insights, and support automated workflows across different areas of IT and business operations." },

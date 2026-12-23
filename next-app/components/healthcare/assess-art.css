@@ -1,0 +1,41 @@
+/* Healthcare page: movement around the "Assess before you adopt" card and the pictures in the AWS and privacy cards.
+   The cards themselves are styled by hc-assess-* and hc-secapp-* in healthcare-ai-agent.css. */
+.hca-lines { position: absolute; inset: 0; overflow: hidden; color: var(--sc-teal); }
+/* The card has 20px above it and 110px below: starting 90px higher puts the middle line at the middle of the card.
+   The mask leaves out the 880px in the centre, so nothing shows through the card. */
+.hca-lines svg { position: absolute; top: -90px; left: 0; width: 100%; height: calc(100% + 90px); mask-image: linear-gradient(90deg, #000 calc(50% - 440px), transparent 0, transparent calc(50% + 440px), #000 0); }
+.hc-assess > .container { position: relative; }
+.hca-line { stroke-opacity: 0.5; }
+.hca-in { color: #fbbf24; }
+:is(.hca-go, .hca-up) { stroke: #d6f7ff; stroke-width: 2.6; stroke-dasharray: 0.1 1.2; stroke-dashoffset: 0.11; }
+.hca-in .hca-go { stroke: #ffe6a3; }
+
+.hc-secapp-card { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 13vw, 190px); gap: 24px; align-items: start; }
+.hca-art { order: 1; color: var(--hc-accent); }
+.hca-art svg { display: block; width: 100%; overflow: visible; }
+.hca-faint { stroke-opacity: 0.3; }
+.hca-soft { fill: color-mix(in srgb, currentColor 10%, transparent); }
+.hca-dot { fill: currentColor; stroke: none; }
+.hca-body { fill: color-mix(in srgb, currentColor 24%, #0a3044); }
+.hca-spot { fill: #0a3044; }
+.hca-spot, .hca-voice { transform-box: fill-box; transform-origin: center; }
+.hca-turn { transform-origin: 160px 130px; stroke-opacity: 0.6; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hca-go { animation: hca-pass 7s ease-in-out calc(var(--n) * 1.3s) infinite; }
+	.hca-later { animation-delay: calc(2.4s + var(--n) * 1.3s); }
+	.hca-up { animation: hca-pass 4.5s ease-in-out calc(var(--n) * 1.5s) infinite; }
+	.hca-voice { animation: hca-voice 1.3s ease-in-out calc(var(--n) * -0.21s) infinite alternate; }
+	.hca-turn { animation: hca-turn 50s linear infinite; }
+	.hca-spot { animation: hca-spot 6s ease-out calc(0.4s + var(--n) * 1.5s) infinite; }
+	:is(.hca-lines, .hca-art):not([data-play]) * { animation-play-state: paused !important; }
+	@keyframes hca-pass { 0% { stroke-dashoffset: 0.11; } 45%, 100% { stroke-dashoffset: -1.01; } }
+	@keyframes hca-voice { from { scale: 1 0.4; } }
+	@keyframes hca-turn { to { rotate: 1turn; } }
+	@keyframes hca-spot { 0% { fill: currentColor; scale: 1.25; } 22%, 100% { fill: #0a3044; scale: 1; } }
+}
+@media (max-width: 1099px) {
+	.hca-lines { display: none; } /* no room beside the card */
+	.hc-secapp-card { grid-template-columns: minmax(0, 1fr); align-content: start; }
+	.hca-art { order: 0; width: 170px; }
+}

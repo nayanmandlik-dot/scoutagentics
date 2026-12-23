@@ -5,7 +5,7 @@
 /* Dark areas: the original navy theme */
 .sc,
 .pg-article,
-.pg :is([class*="-dark-wrap"], [class*="-page-bg"], .doc-bg-wrap, .assessment-bg-wrap, .policy-bg-wrap, .err-hero, #scout-governance-assessment) {
+.pg :is([class*="-dark-wrap"], [class*="-page-bg"], .doc-bg-wrap, .assessment-bg-wrap, .policy-bg-wrap, .err-hero, .fsplit, .hcb, .hcp, #scout-governance-assessment) {
 	--sc-ink: #f3fafc;
 	--sc-body: #c6d5de;
 	--sc-teal: #38d5f5;
@@ -305,6 +305,9 @@ body:has(.sc-sheet[open], .sc-dialog[open]) { overflow: hidden; }
 .pg.pg-landing > .lu-container { border-image: var(--sc-day) fill 0 / 0 / 0 var(--sc-bleed); }
 .pg.pg-landing > section:not(.footer-ad):nth-child(even of section, .lu-container) { background: var(--sc-day-back) !important; }
 .pg.pg-landing > .lu-container:nth-child(even of section, .lu-container) { border-image-source: var(--sc-day-back); }
+/* the shared FAQ, blog and case study sections are dark on light pages too */
+.pg.pg.pg.pg.pg.pg > :is(.fsplit, .hcb, .hcp) { background: var(--sc-sweep) !important; }
+.pg.pg.pg.pg.pg.pg > :is(.fsplit, .hcb, .hcp):nth-child(even of section) { background: var(--sc-sweep-back) !important; }
 /* no plain strips between the bands */
 :is(.pg.pg-landing, .pg.pg-page) > section.mt-5 { margin-top: 0 !important; padding-top: 48px; }
 .b-main.b-main { background: var(--sc-day); }

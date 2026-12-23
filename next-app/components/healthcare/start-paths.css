@@ -1,0 +1,52 @@
+/* Healthcare page, "Start with the workflow that matters most": a line from the heading to four starting points. */
+.pg .hc-start { padding-block: clamp(56px, 5.4vw, 80px); }
+.pg .hc-start .hc-agents-head { margin-bottom: 0; }
+.hcs-ways { display: block; width: 100%; margin-top: 24px; color: var(--sc-teal); }
+.hcs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; }
+.hcs-grid > * { padding-inline: clamp(12px, 1.6vw, 26px); text-align: center; }
+.hcs-indigo { --c: #a5b4fc; } .hcs-cyan { --c: #38d5f5; } .hcs-teal { --c: #5eead4; } .hcs-amber { --c: #fbbf24; }
+.pg .hcs p { margin: 0; font-size: 15px; line-height: 1.65; }
+.pg .hc-page-bg .hcs-team { font-weight: 500; color: var(--c) !important; text-wrap: balance; }
+.pg .hcs h3 { margin: 8px 0 10px; font-size: clamp(20px, 1.6vw, 22px); font-weight: 600; line-height: 1.36; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.hcs-pilot { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 52px; }
+.hcs-pilot svg { flex: none; width: 26px; color: var(--sc-teal); }
+.hcs-pilot strong { color: #fff; }
+
+/* pictures: finished first, motion below */
+.hcs-art { display: block; width: 100%; max-width: 230px; margin: 0 auto 26px; overflow: visible; color: var(--c); }
+.hcs-faint { stroke-opacity: 0.35; }
+.hcs-dot { fill: currentColor; stroke: none; }
+.hcs-soft { fill: color-mix(in srgb, currentColor 11%, transparent); }
+.hcs-nostroke { stroke: none; }
+.hcs-go { stroke: #d6f7ff; stroke-width: 2.6; stroke-dasharray: 0.12 1.3; stroke-dashoffset: 0.13; }
+:is(.hcs-write, .hcs-trace) { stroke-dasharray: 1 1.1; }
+.hcs-tick circle { fill: var(--c); stroke: none; } .hcs-tick path { stroke: #04202b; stroke-width: 2.6; }
+.hcs-voice, .hcs-tick, .hcs-beat, .hcs-slip, .hcs-measure { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hcs-voice { animation: hcs-voice 1.2s ease-in-out calc(var(--n) * -0.23s) infinite alternate; }
+	.hcs-write { animation: hcs-write 8s ease-out calc(var(--n) * 0.7s) infinite; }
+	.hcs-tick { animation: hcs-tick 8s ease-out infinite; }
+	.hcs-go { animation: hcs-pass 6s ease-in-out calc(var(--n) * 1.2s) infinite; }
+	.hcs-beat { animation: hcs-beat 3s ease-in-out infinite alternate; }
+	.hcs-trace { animation: hcs-write 8s ease-in-out infinite; }
+	.hcs-measure { animation: hcs-measure 8s ease-out infinite; }
+	.hcs-slip { animation: hcs-slip 8s var(--sc-ease) calc(var(--n) * 0.12s) infinite; }
+	.hcs:not([data-play]) * { animation-play-state: paused !important; }
+	@keyframes hcs-voice { from { scale: 1 0.35; } }
+	@keyframes hcs-write { 0% { stroke-dashoffset: 1.05; } 24%, 92% { stroke-dashoffset: 0; opacity: 1; } 98% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1.05; opacity: 0; } }
+	@keyframes hcs-tick { 0%, 48% { scale: 0; } 53% { scale: 1.2; } 57%, 94% { scale: 1; } 100% { scale: 0; } }
+	@keyframes hcs-pass { 0% { stroke-dashoffset: 0.13; } 45%, 100% { stroke-dashoffset: -1.01; } }
+	@keyframes hcs-beat { to { scale: 1.07; } }
+	@keyframes hcs-measure { 0%, 26% { scale: 0 1; } 38%, 94% { scale: 1; opacity: 1; } 100% { opacity: 0; } }
+	@keyframes hcs-slip { 0%, 6% { translate: var(--x) 0; rotate: var(--r); } 26%, 88% { translate: 0; rotate: 0deg; } 100% { translate: var(--x) 0; rotate: var(--r); } }
+}
+@media (max-width: 1099px) {
+	.hcs-ways { display: none; } /* two columns: the line would not meet them */
+	.hcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 0; margin-top: 44px; }
+}
+@media (max-width: 599px) {
+	.hcs-grid { grid-template-columns: minmax(0, 1fr); }
+	.hcs-art { max-width: 190px; margin-bottom: 18px; }
+	.hcs-pilot { align-items: flex-start; }
+}

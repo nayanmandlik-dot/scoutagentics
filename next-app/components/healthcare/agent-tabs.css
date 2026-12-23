@@ -1,0 +1,18 @@
+/* Healthcare page: agent names above the cards. The cards keep their own styles (hc-agent-card in healthcare-ai-agent.css). */
+.hct-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 36px; border-bottom: 1px solid var(--sc-line); }
+.pg .hct-tabs button { position: relative; padding: 16px 10px; border: 0; background: none; font: 600 17px/1.35 var(--sc-text); color: var(--sc-body); transition: color 0.3s; }
+.pg .hct-tabs button:is(:hover, [aria-selected="true"]) { color: var(--sc-ink); }
+.pg .hct-tabs button:focus-visible { outline: 2px solid var(--sc-teal); outline-offset: -4px; border-radius: 10px; }
+.hct-tabs button::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px; background: var(--c); scale: 0 1; transition: scale 0.5s var(--sc-ease); }
+.hct-tabs [aria-selected="true"]::after { scale: 1 1; }
+/* All four cards share one place, so the page below does not move when the card changes. */
+.hct-cards { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.hct-cards > div { grid-area: 1 / 1; visibility: hidden; }
+.hct-cards > [data-on] { visibility: visible; animation: hct-in 0.45s ease-out; }
+@keyframes hct-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hct-cards > [data-on] { animation: none; } .hct-tabs button::after { transition: none; } }
+@media (max-width: 991px) { .hct-cards > div:not([data-on]) { display: none; } } /* tall cards: no empty space under the shorter ones */
+@media (max-width: 699px) {
+	.hct-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; margin-bottom: 24px; border: 0; }
+	.pg .hct-tabs button { padding: 13px 4px; border-bottom: 1px solid var(--sc-line); font-size: 15.5px; }
+}

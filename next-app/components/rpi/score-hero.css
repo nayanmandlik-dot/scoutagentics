@@ -1,0 +1,34 @@
+/*
+ * RI² page, first section (ScoreHero.tsx). The words follow the first sections of the homepage and Mission Control.
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.rih.rih { position: relative; overflow: clip; isolation: isolate; padding: clamp(110px, 8vw, 124px) 0 clamp(56px, 4.5vw, 72px); color: #b9cdd6; }
+.rih-two { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 4vw, 64px); align-items: center; min-height: min(100vh - 196px, 720px); }
+.rih-badge { display: inline-flex; margin-bottom: 20px; padding: 7px 16px; border-radius: 40px; background: linear-gradient(145deg, rgba(148, 163, 184, .16), rgba(148, 163, 184, .05)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.pg .rih.rih h1 { margin: 0; font: 500 16px/1.7 var(--sc-text) !important; letter-spacing: 0 !important; color: #dbe3ec; }
+.pg .rih.rih h2 { margin: 0; font-size: clamp(36px, 4.2vw, 58px) !important; font-weight: 600 !important; line-height: 1.07 !important; letter-spacing: -.035em !important; color: #f0f9ff; } .pg .rih.rih h2 span { display: block; color: #22d3ee; }
+.pg .rih.rih .rih-text { max-width: 580px; margin: 20px 0 0; font-size: 17.5px; line-height: 1.68; color: #b5c8d2; text-wrap: pretty; } .pg .rih.rih strong { font-weight: 600; color: #f4fbff; }
+.pg .rih.rih ul { display: grid; gap: 13px; margin: 28px 0 0; padding: 0; list-style: none; } .pg .rih.rih li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; font-size: 17px; line-height: 1.45; color: #e6f2f7; } .rih li svg { flex: none; width: 24px; }
+
+/* the score card */
+.rih-box { width: min(620px, 100%); margin-inline: auto; padding: 34px clamp(22px, 3.4vw, 50px) 36px; border-radius: 34px; background: radial-gradient(60% 55% at 50% 42%, rgba(56, 213, 245, .2), transparent), linear-gradient(150deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 40px 80px -40px rgba(0, 6, 12, .9); text-align: center; }
+.pg .rih.rih .rih-team { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.7; color: #dbe9ef; }
+.rih-ring { position: relative; width: min(330px, 86%); margin: 18px auto 26px; } .rih-ring svg { display: block; width: 100%; overflow: visible; } .rih-ring > div { position: absolute; inset: 0; display: grid; place-content: center; }
+.pg .rih.rih .rih-ring b { font: 600 108px/1 var(--sc-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: #f4fdff; } .pg .rih.rih .rih-ring span { margin-top: 8px; font-size: 17px; line-height: 1.7; color: #b5d3de; }
+.rih-marks, .rih-track, .rih-fill { fill: none; stroke-width: 16; } .rih-marks { stroke: rgba(143, 225, 243, .42); stroke-width: 7; stroke-dasharray: 1 4; } .rih-track { stroke: rgba(130, 205, 224, .17); } .rih-fill { stroke: url(#rih-teal); stroke-linecap: round; }
+.rih-light { transform-origin: 160px 160px; filter: drop-shadow(0 0 6px #7eeaff) drop-shadow(0 0 14px #38d5f5); }
+.pg .rih.rih dl { display: flex; justify-content: space-between; gap: clamp(28px, 4vw, 60px); margin: 0; padding-top: 24px; border-top: 1px solid rgba(160, 215, 230, .2); } .rih dl div { flex: 1; display: flex; flex-direction: column-reverse; }
+.pg .rih.rih dd { margin: 0; font: 600 30px/1.2 var(--sc-display); letter-spacing: -.02em; color: #f4fdff; } .pg .rih.rih dt { font-size: 15.5px; font-weight: 400; line-height: 1.7; color: #a9c3ce; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.rih-play:not([data-play]) * { animation-play-state: paused !important; }
+	.rih-ring b { animation: rih-in .5s ease-out .1s backwards; } @keyframes rih-in { from { opacity: 0; } }
+	.rih-fill { animation: rih-fill 2s cubic-bezier(.25, 0, .1, 1) .2s backwards; } @keyframes rih-fill { from { stroke-dasharray: .01 200; } }
+	.rih-light { animation: rih-round 9s linear 2.2s infinite backwards; } @keyframes rih-round { 0% { transform: none; opacity: 0; } 4%, 90% { opacity: 1; } 97%, 100% { transform: rotate(349deg); opacity: 0; } }
+	.rih-marks { transform-origin: 160px 160px; animation: rih-turn 90s linear infinite; } @keyframes rih-turn { to { transform: rotate(360deg); } }
+}
+@media (max-width: 999px) { .rih-two { grid-template-columns: minmax(0, 1fr); gap: 44px; min-height: 0; } }
+@media (max-width: 599px) {
+	.pg .rih.rih h1 { font-size: 14.5px !important; } .pg .rih.rih :is(.rih-text, li) { font-size: 16.5px; } .rih-box { border-radius: 26px; }
+	.pg .rih.rih .rih-ring b { font-size: 88px; } .pg .rih.rih dl { gap: 8px; } .pg .rih.rih dd { font-size: 25px; }
+}

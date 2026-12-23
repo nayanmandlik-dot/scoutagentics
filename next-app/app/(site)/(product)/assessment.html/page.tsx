@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import '../../../../components/ds/scout.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
-import Insights from '../../../../components/agent-studio/Insights';
 import { AssessmentHero, AssessmentLogos } from '../../../../components/assessment/AssessmentHero';
-import AssessmentStories from '../../../../components/assessment/AssessmentStories';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import HubSpotForm from '../../../../components/forms/HubSpotForm';
 import SiteFooter from '../../../../components/site/SiteFooter';
@@ -12,6 +10,9 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import BlogCards from '../../../../components/sections/BlogCards';
+import LiveProof from '../../../../components/sections/LiveProof';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'Agentic Transformation Assessment | Scout',
@@ -104,12 +105,18 @@ export default function Page() {
           </div>
           <AssessmentLogos />
         </section>
-        <Insights
+        <BlogCards
           title={<>Latest insights <span>from Scout</span></>}
           lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
           slugs={['bridging-the-gap-between-it-metrics-and-business-outcomes', 'promise-theory-for-achieving-iso-42001-compliance-in-agents', 'ai-agent-governance-enterprise-framework']}
+          ratio="16 / 9"
+          more
         />
-        <AssessmentStories />
+        <LiveProof
+          title={<>Proof that <span>reliability scoring</span> works</>}
+          lead="See how teams use Scout's Reliability Intelligence Index (RI²) to unify metrics and prove business impact."
+          stories={[CASES.analytics, CASES.reporting, CASES.continuity]}
+        />
       </div>
       </main>
       <SiteFooter />

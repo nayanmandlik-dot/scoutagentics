@@ -1,0 +1,61 @@
+/* Review page only: three equal blog cards for "Latest insights on governed AI workforces". */
+.hb { padding-block: clamp(56px, 5.4vw, 80px); background: var(--sc-sweep-back); }
+.hb-head { max-width: 720px; margin: 0 auto clamp(34px, 3.4vw, 48px); text-align: center; }
+.sc .hb-head h2 { font-size: clamp(27px, 2.9vw, 40px); }
+.hb-head h2 span { color: var(--sc-teal); }
+.hb-head p { margin-top: 14px; font-size: 17px; line-height: 1.65; text-wrap: balance; }
+
+/* Five shared rows (picture, category, title, text, footer), so every part lines up from card to card. */
+.hb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; column-gap: clamp(20px, 2vw, 28px); }
+.hb-cell, .hb-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+.hb-card { position: relative; padding: 12px 12px 0; border-radius: 26px; background: linear-gradient(160deg, rgba(148, 163, 184, 0.15), rgba(148, 163, 184, 0.05)), #0a3145; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), 0 22px 50px -18px rgba(0, 0, 0, 0.6); transition: translate 0.45s var(--sc-ease), box-shadow 0.45s var(--sc-ease); }
+.hb-card > :not(.hb-media) { margin-inline: 14px; }
+.hb-media { overflow: hidden; border-radius: 17px; aspect-ratio: 3 / 2; background: #06131d; }
+.hb-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--sc-ease); }
+.sc .hb-tag { justify-self: start; margin-top: 22px; padding: 5px 13px; border-radius: 99px; background: rgba(56, 213, 245, 0.14); color: #8be9fb; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.sc .hb-card h3 { margin-top: 14px; font-size: clamp(19px, 1.55vw, 22px); font-weight: 600; line-height: 1.38; letter-spacing: -0.018em; text-wrap: pretty; }
+.sc .hb-card h3 a { color: #fff; transition: color 0.3s; }
+.hb-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 26px; } /* the whole card is the link */
+.hb-card h3 a:focus-visible { outline: 0; }
+.hb-card h3 a:focus-visible::after { outline: 3px solid #8be9fb; outline-offset: 3px; }
+.hb-text { margin-top: 12px; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
+
+.hb-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 24px; padding-block: 18px 22px; border-top: 1px solid var(--sc-line); }
+/* a thin line that fills on hover */
+.hb-foot::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #38d5f5, #8be9fb); scale: 0 1; transform-origin: left; transition: scale 0.6s var(--sc-ease); }
+.hb-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; line-height: 1.5; }
+.hb-meta span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.hb-meta svg { width: 16px; height: 16px; color: var(--sc-teal); }
+.hb-more { display: inline-flex; align-items: center; gap: 8px; color: var(--sc-teal); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.hb-more svg { width: 18px; height: 18px; transition: translate 0.35s var(--sc-ease); }
+
+@media (hover: hover) {
+	.hb-card:hover { translate: 0 -6px; box-shadow: inset 0 0 0 1px rgba(56, 213, 245, 0.5), 0 34px 60px -20px rgba(0, 0, 0, 0.75); }
+	.hb-card:hover .hb-media img { scale: 1.05; }
+	.sc .hb-card:hover h3 a { color: #a6effc; }
+	.hb-card:hover .hb-foot::before { scale: 1; }
+	.hb-card:hover .hb-more svg { translate: 5px 0; }
+}
+
+/* Tablets: one card per row, picture beside the text, so no card is left alone on a second row. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.hb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; row-gap: 20px; }
+	.hb-cell { grid-row: auto; grid-template-rows: none; }
+	.hb-card { grid-row: auto; grid-template: auto auto 1fr auto / minmax(0, 0.76fr) minmax(0, 1fr); padding-bottom: 12px; }
+	.hb-media { grid-row: 1 / -1; align-self: center; } /* whole picture: the diagrams have text at their edges */
+	.hb-card > :not(.hb-media) { margin-inline: 24px 12px; }
+	.sc .hb-tag { margin-top: 12px; }
+	.hb-foot { column-gap: 10px; margin-top: 18px; padding-block: 16px 8px; }
+	.hb-meta { column-gap: 12px; }
+}
+@media (max-width: 767px) {
+	.hb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; row-gap: 20px; }
+	.hb-cell { grid-row: auto; grid-template-rows: none; }
+	.hb-card { grid-row: auto; grid-template-rows: auto auto auto 1fr auto; }
+	.hb-card { border-radius: 22px; } .hb-media { border-radius: 14px; }
+	.hb-card > :not(.hb-media) { margin-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hb-card, .hb-card *, .hb-card *::before { transition: none !important; }
+	.hb-card:hover, .hb-card:hover .hb-media img { translate: none; scale: none; }
+}

@@ -1,0 +1,35 @@
+/*
+ * RI² page, "What is RI²?" (WhatIsRi2.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.wri.wri { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; }
+.wri-head { text-align: center; }
+.pg .wri.wri h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; } .pg .wri.wri h2 span { color: #38d5f5; }
+.pg .wri.wri .wri-lead { max-width: 860px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: balance; }
+
+.pg .wri.wri ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 48px 0 0; padding: 0; list-style: none; }
+.pg .wri.wri li { position: relative; overflow: hidden; margin: 0; padding: 34px 32px 36px; border-radius: 24px; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); } .wri li > * { position: relative; }
+.wri li::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 62% at 50% 0, rgba(56, 213, 245, .28), transparent); opacity: 0; }
+.pg .wri.wri h3 { margin: 0; font-family: var(--sc-display); font-size: 22px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -0.018em !important; color: #f4fbff; }
+.pg .wri.wri li p { margin: 10px 0 0; font-size: 16.5px; line-height: 1.62; color: #c6d5de; text-wrap: pretty; }
+
+/* The three small pictures; without motion each shows its good ending. */
+.wri-pic { max-width: 330px; margin: 0 auto 30px; } .wri-pic svg { display: block; width: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wri-pic text { font: 600 27px var(--sc-display); letter-spacing: -.02em; fill: #f4fdff; text-anchor: middle; }
+.wri-line { stroke: #45cfe8; stroke-width: 3.2; } .wri-soft { stroke: rgba(120, 205, 225, .38); stroke-width: 2; } .wri-dots { stroke-dasharray: 3 8; } .wri-node { fill: #0d4358; stroke: #45cfe8; stroke-width: 2.6; } .wri-lit { fill: #8ff0ff; } .wri-warn { stroke: #fbc65a; stroke-width: 3; } .wri-bad { fill: #3d2f16; stroke: #fbc65a; stroke-width: 2.6; } .wri-main { fill: #0d4358; stroke: #8ff0ff; stroke-width: 3; } .wri-tick { stroke: #8ff0ff; stroke-width: 4.4; }
+.wri-track { stroke: rgba(130, 205, 224, .2); stroke-width: 10; } .wri-score { stroke: #38d5f5; stroke-width: 10; stroke-dasharray: 97 200; } .wri-run { stroke: #eafdff; stroke-width: 6; stroke-dasharray: .01 200; opacity: 0; } .wri-pulse { fill: #38d5f5; opacity: 0; transform-box: fill-box; transform-origin: center; } .wri-risk { opacity: .7; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.wri-play:not([data-play]) *, .wri-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.wri li::before { animation: wri-lit 12s ease-in-out calc(var(--i) * 4s) infinite backwards; } @keyframes wri-lit { 0% { opacity: 0; } 7%, 25% { opacity: 1; } 36%, 100% { opacity: 0; } }
+	.wri-run { animation: wri-run 6s ease-in calc(var(--i) * .22s) infinite backwards; } @keyframes wri-run { 0% { stroke-dashoffset: 0; opacity: 0; } 4% { opacity: 1; } 24% { stroke-dashoffset: -98; opacity: 1; } 27%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+	.wri-score { animation: wri-score 6s cubic-bezier(.4, 0, .1, 1) infinite; } @keyframes wri-score { 0%, 20% { stroke-dasharray: .01 200; opacity: 0; } 22% { opacity: 1; } 46%, 90% { stroke-dasharray: 97 200; opacity: 1; } 98%, 100% { stroke-dasharray: 97 200; opacity: 0; } }
+	/* line and dot share 10s and the same six levels, so the dot always sits on the end of the line */
+	.wri-wave { animation: wri-wave 10s linear infinite; } @keyframes wri-wave { to { transform: translateX(-264px); } } .wri-live { animation: wri-live 10s cubic-bezier(.3636, 0, .6364, 1) infinite; } @keyframes wri-live { 0.0% { transform: translateY(0px); } 16.667% { transform: translateY(40px); } 33.333% { transform: translateY(-16px); } 50.0% { transform: translateY(24px); } 66.667% { transform: translateY(6px); } 83.333% { transform: translateY(48px); } 100.0% { transform: translateY(0px); } }
+	.wri-pulse { animation: wri-pulse 2s ease-out infinite; } @keyframes wri-pulse { 0% { opacity: .7; transform: none; } 80%, 100% { opacity: 0; transform: scale(2.7); } }
+	.wri-risk { animation: wri-risk 6s ease-in-out infinite; } @keyframes wri-risk { 0%, 5% { opacity: 0; } 16%, 40% { opacity: 1; } 56%, 92% { opacity: .35; } 100% { opacity: 0; } } .wri-guard { transform-origin: 142px 74px; animation: wri-guard 6s ease-in-out infinite; } @keyframes wri-guard { 0%, 28%, 50%, 100% { transform: none; } 38% { transform: scale(1.1); } }
+	.wri-safe { animation: wri-safe 6s cubic-bezier(.4, 0, .2, 1) infinite; } @keyframes wri-safe { 0%, 40% { stroke-dasharray: .01 200; opacity: 0; } 41% { opacity: 1; } 62%, 92% { stroke-dasharray: 100 200; opacity: 1; } 100% { stroke-dasharray: 100 200; opacity: 0; } } .wri-end { animation: wri-end 6s infinite; } @keyframes wri-end { 0%, 59% { opacity: 0; } 63%, 92% { opacity: 1; } 100% { opacity: 0; } }
+}
+@media (max-width: 1099px) { .pg .wri.wri ul { gap: 16px; } .pg .wri.wri li { padding: 28px 24px 30px; } }
+@media (max-width: 899px) { .pg .wri.wri ul { grid-template-columns: minmax(0, 1fr); width: min(560px, 100%); margin-inline: auto; } .wri-pic { max-width: 300px; } }
+@media (max-width: 599px) { .pg .wri.wri .wri-lead { font-size: 17px; } .pg .wri.wri ul { margin-top: 34px; } .wri-pic { max-width: 260px; margin-bottom: 26px; } }

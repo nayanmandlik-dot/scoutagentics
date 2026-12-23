@@ -1,0 +1,33 @@
+/*
+ * Promise Theory page, "Benefits for Enterprise" (EnterpriseBenefits.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.bfe.bfe { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; color: #c6d5de; }
+.bfe-head { text-align: center; }
+.pg .bfe.bfe .bfe-kicker { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #38d5f5; }
+.pg .bfe.bfe h2 { max-width: 920px; margin: 0 auto; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; text-wrap: balance; } .pg .bfe.bfe h2 span { color: #38d5f5; }
+.pg .bfe.bfe .bfe-lead { max-width: 1000px; margin: 16px auto 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: balance; }
+
+.pg .bfe.bfe ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 48px 0 0; padding: 0; list-style: none; }
+.pg .bfe.bfe li { position: relative; overflow: hidden; margin: 0; padding: 28px 22px; border-radius: 22px; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 50px -30px rgba(0, 6, 12, .9); } .bfe li > * { position: relative; }
+.bfe li::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 0, rgba(56, 213, 245, .3), transparent); opacity: 0; }
+.pg .bfe.bfe h3 { margin: 0; font-family: var(--sc-display); font-size: 19px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -0.015em !important; color: #f4fbff; text-wrap: balance; }
+.pg .bfe.bfe li p { margin: 10px 0 0; font-size: 16.5px; line-height: 1.6; color: #c6d5de; text-wrap: pretty; }
+
+/* The five small pictures; one round takes 6s. Without motion each shows its good ending. */
+.bfe-pic { max-width: 190px; margin: 0 auto 24px; }
+.bfe-draw { display: block; width: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bfe-line { stroke: #45cfe8; stroke-width: 2.4; } .bfe-soft { stroke: rgba(120, 205, 225, .4); stroke-width: 2.2; } .bfe-node { fill: #0d4358; stroke: #45cfe8; stroke-width: 2.4; } .bfe-bad { fill: #3d2f16; stroke: #fbc65a; stroke-width: 2.4; } .bfe-warn { stroke: #fbc65a; stroke-width: 2.6; } .bfe-lit { fill: #38d5f5; } .bfe-ink { stroke: #04202b; stroke-width: 3; } .bfe-main { fill: #0d4358; stroke: #8ff0ff; stroke-width: 2.6; } .bfe-pale { stroke: #8ff0ff; stroke-width: 3.6; }
+.bfe-lens { fill: rgba(56, 213, 245, .16); stroke: #b9f6ff; stroke-width: 3.4; } .bfe-dot { fill: #38d5f5; } .bfe-hit { stroke: #fbc65a; stroke-width: 4; stroke-dasharray: .01 200; opacity: 0; } .bfe-ring { stroke: #38d5f5; stroke-width: 6; stroke-dasharray: 100 200; }
+@media (prefers-reduced-motion: no-preference) {
+	.bfe-play:not([data-play]) *, .bfe-play:not([data-play]) *::before { animation-play-state: paused !important; }
+	.bfe li::before { animation: bfe-pass 15s ease-in-out calc(var(--i) * 3s) infinite backwards; } @keyframes bfe-pass { 0% { opacity: 0; } 6%, 18% { opacity: 1; } 28%, 100% { opacity: 0; } }
+	.bfe-hit { animation: bfe-hit 3s ease-in infinite; } @keyframes bfe-hit { 0% { stroke-dashoffset: 0; opacity: 0; } 8% { opacity: 1; } 42% { stroke-dashoffset: -100; opacity: 1; } 50%, 100% { stroke-dashoffset: -100; opacity: 0; } } .bfe-guard { transform-box: fill-box; transform-origin: center; animation: bfe-guard 3s ease-out infinite; } @keyframes bfe-guard { 0%, 40% { fill: #0d4358; transform: none; } 48% { fill: #2494b0; transform: scale(1.1); } 80%, 100% { fill: #0d4358; transform: none; } }
+	.bfe-ring { animation: bfe-ring 6s cubic-bezier(.4, 0, .1, 1) infinite; } @keyframes bfe-ring { 0% { stroke-dasharray: .01 200; opacity: 1; } 34%, 90% { stroke-dasharray: 100 200; opacity: 1; } 98%, 100% { stroke-dasharray: 100 200; opacity: 0; } } .bfe-hand { transform-origin: 108px 65px; animation: bfe-hand 6s cubic-bezier(.4, 0, .1, 1) infinite; } @keyframes bfe-hand { 0% { transform: none; } 34%, 100% { transform: rotate(360deg); } } .bfe-dash { stroke-dasharray: 26 60; animation: bfe-dash 1.5s linear calc(var(--i) * -.45s) infinite; } @keyframes bfe-dash { from { stroke-dashoffset: -30; } to { stroke-dashoffset: 56; } }
+	.bfe-search { animation: bfe-search 6s ease-in-out infinite; } @keyframes bfe-search { 0%, 6% { transform: translate(-86px, 12px); } 20%, 26% { transform: translate(-44px, -40px); } 42%, 92% { transform: none; } 100% { transform: translate(-86px, 12px); } } .bfe-found { animation: bfe-found 6s infinite; } @keyframes bfe-found { 0%, 40% { opacity: 0; } 46%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+	.bfe-link { animation: bfe-link 6s calc(var(--i) * .7s) ease-out infinite backwards; } @keyframes bfe-link { 0%, 4% { opacity: 0; } 11%, 74% { opacity: 1; } 82%, 100% { opacity: 0; } }
+	.bfe-dot { animation: bfe-dot 6s calc(var(--d) * 1s) ease-out infinite backwards; } @keyframes bfe-dot { 0% { opacity: .14; } 9%, 66% { opacity: 1; } 84%, 100% { opacity: .14; } }
+}
+@media (max-width: 1199px) { .pg .bfe.bfe ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } .bfe li { grid-column: span 2; } .bfe li:nth-child(n+4) { grid-column: span 3; } }
+@media (max-width: 799px) { .pg .bfe.bfe ul { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 34px; } .pg .bfe.bfe li { grid-column: auto; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 20px 20px 18px; } .bfe-pic { width: 100%; margin: 0; } .pg .bfe.bfe li p { margin-top: 5px; } }
+@media (max-width: 599px) { .pg .bfe.bfe .bfe-lead { font-size: 17px; } }

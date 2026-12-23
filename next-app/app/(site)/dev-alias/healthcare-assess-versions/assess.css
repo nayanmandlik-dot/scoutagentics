@@ -1,0 +1,89 @@
+/* Review pages only: three simple candidate designs for the healthcare page's assess, AWS and privacy sections. */
+.hs-bar { position: sticky; top: 0; z-index: 50; display: flex; gap: 4px; padding: 8px 16px; background: #04111a; border-bottom: 1px solid rgba(148, 163, 184, 0.26); }
+.sc .hs-bar a { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 13px; border-radius: 10px; font-size: 15px; font-weight: 500; color: #dbe9ef; }
+.sc .hs-bar a:hover { background: rgba(56, 213, 245, 0.14); }
+.sc .hs-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .hs-title { padding: 16px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+
+/* shared */
+.hs { position: relative; overflow: hidden; padding-block: clamp(56px, 5.4vw, 80px); background: var(--sc-sweep); --c: #38d5f5; }
+.hs-back { background: var(--sc-sweep-back); }
+.hs-green { --c: #5eead4; }
+.hs h2 span { color: var(--sc-teal); }
+.sc .hs-ask h2 { font-size: clamp(27px, 2.9vw, 40px); }
+.sc .hs-text h2 { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.35; letter-spacing: -0.02em; }
+.hs-ask > p:not(.sc-kicker) { margin: 18px 0 14px; text-wrap: balance; }
+.sc .hs-ask .sc-link { min-height: 44px; }
+.hs-text p:not(.sc-kicker) { margin-top: 14px; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.hs-card { position: relative; padding: 38px 36px; border-radius: 24px; background: linear-gradient(160deg, rgba(148, 163, 184, 0.13), rgba(148, 163, 184, 0.04)), rgba(10, 66, 96, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13), 0 24px 60px rgba(0, 0, 0, 0.3); }
+.hs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 48px); }
+.hs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(40px, 5.5vw, 88px); align-items: center; }
+
+/* pictures: finished first, motion below */
+.hs-art { display: block; width: 100%; overflow: visible; color: var(--c); }
+.hs-faint { stroke-opacity: 0.3; }
+.hs-dot { fill: currentColor; stroke: none; }
+.hs-soft { fill: color-mix(in srgb, var(--c) 10%, transparent); }
+.hs :is(.hs-run, .hs-up, .hs-go) { stroke: #d6f7ff; stroke-width: 2.6; stroke-dasharray: 0.1 1.2; stroke-dashoffset: 0.11; }
+.hs-wrong { stroke: #fbbf24; opacity: 0; }
+.hs-target { color: #d6f7ff; transform-box: fill-box; transform-origin: center; stroke-width: 1.8; }
+.hs-tick circle { fill: var(--c); stroke: none; } .hs-tick path { stroke: #04202b; stroke-width: 2.8; }
+.hs-tick, .hs-spot, .hs-voice { transform-box: fill-box; transform-origin: center; }
+.hs-turn { transform-origin: 160px 130px; stroke-opacity: 0.6; }
+.hs-body { fill: color-mix(in srgb, var(--c) 24%, #0a3044); }
+.hs-spot { fill: #0a3044; }
+
+/* 1 */
+.hs1a { padding: 0; }
+.hs-play { position: relative; padding-block: clamp(56px, 5.4vw, 80px); }
+.hs-through { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c); }
+.hs-through .hs-faint { stroke-opacity: 0.5; }
+.hs-in { color: #fbbf24; } .hs-in .hs-go { stroke: #ffe6a3; }
+.hs1a .hs-card { max-width: 880px; margin-inline: auto; padding: 48px; background: linear-gradient(160deg, #11455e, #0a2c42); text-align: center; }
+.hs1b .hs-card { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; align-items: start; }
+.hs1b .hs-art { order: 1; }
+
+/* 2 */
+.hs2b { gap: 0; }
+.hs2b article { padding-inline: 0 clamp(32px, 5vw, 80px); }
+.hs2b article + article { padding-inline: clamp(32px, 5vw, 80px) 0; border-left: 1px solid var(--sc-line); }
+.hs2b .hs-art { width: 270px; margin-bottom: 26px; }
+
+/* 3 */
+.hs3b { display: grid; gap: 28px; }
+.hs3b .hs-art { max-width: 330px; margin-inline: auto; }
+.hs-card.hs-two { padding: clamp(28px, 4vw, 60px); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hs-run { animation: hs-pass 4s linear infinite; }
+	.hs-up { animation: hs-pass 4.5s ease-in-out calc(var(--n) * 1.5s) infinite; }
+	.hs-go { animation: hs-pass 7s ease-in-out calc(var(--n) * 1.3s) infinite; }
+	.hs-later { animation-delay: calc(2.4s + var(--n) * 1.3s); }
+	.hs-voice { animation: hs-voice 1.3s ease-in-out calc(var(--n) * -0.21s) infinite alternate; }
+	.hs-turn { animation: hs-turn 50s linear infinite; }
+	.hs-spot { animation: hs-spot 6s ease-out calc(0.4s + var(--n) * 1.5s) infinite; }
+	.hs-wrong { animation: hs-wrong 8s linear infinite; }
+	.hs-right { animation: hs-right 8s linear infinite; }
+	.hs-target { animation: hs-target 8s var(--sc-ease) infinite; }
+	.hs-tick { animation: hs-tick 8s ease-out infinite; }
+	.hs > :not([data-play]) * { animation-play-state: paused !important; }
+	@keyframes hs-pass { 0% { stroke-dashoffset: 0.11; } 45%, 100% { stroke-dashoffset: -1.01; } }
+	@keyframes hs-voice { from { scale: 1 0.4; } }
+	@keyframes hs-turn { to { rotate: 1turn; } }
+	@keyframes hs-spot { 0% { fill: var(--c); scale: 1.25; } 22%, 100% { fill: #0a3044; scale: 1; } }
+	@keyframes hs-wrong { 0%, 42% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes hs-right { 0%, 42% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+	@keyframes hs-target { 0% { translate: -220px 0; opacity: 0; } 8% { opacity: 1; } 28% { translate: 0 0; scale: 1.18; } 36%, 90% { translate: 0 0; scale: 1; opacity: 1; } 98%, 100% { opacity: 0; } }
+	@keyframes hs-tick { 0%, 50% { scale: 0; opacity: 0; } 54% { scale: 1.25; opacity: 1; } 58%, 92% { scale: 1; opacity: 1; } 98%, 100% { opacity: 0; } }
+}
+@media (max-width: 1099px) { .hs-through { display: none; } .hs1b .hs-card { grid-template-columns: minmax(0, 1fr); } .hs1b .hs-art { order: 0; width: 170px; } }
+@media (max-width: 799px) {
+	.hs-pair, .hs-two { grid-template-columns: minmax(0, 1fr); }
+	.hs2b article, .hs2b article + article { padding-inline: 0; }
+	.hs2b article + article { margin-top: 44px; padding-top: 44px; border: 0; border-top: 1px solid var(--sc-line); }
+	.hs2b .hs-art { width: 210px; } .hs3b .hs-art { order: -1; width: 210px; margin-inline: 0; }
+}
+@media (max-width: 599px) {
+	.hs-bar a span { display: none; } .sc .hs-title { padding-inline: 16px; }
+	.hs-card, .hs1a .hs-card { padding: 30px 20px; }
+}

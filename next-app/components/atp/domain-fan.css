@@ -1,0 +1,33 @@
+/*
+ * Agentic Transformation Platform, "Coordinated AI agents across every domain" (DomainFan.tsx).
+ * Doubled class names and !important only answer the older styles in public/site/css/pages.css.
+ */
+.dmf.dmf { position: relative; overflow: clip; isolation: isolate; padding: clamp(64px, 6vw, 92px) 0; scroll-margin-top: 0; color: #c6d5de; }
+.dmf-two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
+.pg .dmf.dmf .dmf-kicker { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #38d5f5; }
+.pg .dmf.dmf h2 { max-width: 920px; margin: 0; font-size: clamp(29px, 3.2vw, 44px) !important; font-weight: 500 !important; line-height: 1.22 !important; letter-spacing: -0.028em !important; color: #f0f9ff; text-wrap: balance; }
+.pg .dmf.dmf h2 span { color: #38d5f5; }
+.pg .dmf.dmf .dmf-lead { max-width: 1000px; margin: 16px 0 0; font-size: 17.5px; line-height: 1.7; color: #c6d5de; text-wrap: pretty; }
+
+.dmf-fan { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; }
+.dmf-fan b { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #7deafd, #25bfe4 70%); box-shadow: 0 0 0 10px rgba(56, 213, 245, .12), 0 0 70px 6px rgba(56, 213, 245, .45); font-size: 19px; font-weight: 700; color: #04202b; }
+.dmf-fan svg { display: block; width: 100%; height: 520px; overflow: visible; }
+.dmf-spark { stroke: #d9faff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 300; stroke-dashoffset: 10; opacity: 0; }
+.pg .dmf.dmf ul { margin: 0; padding: 0; list-style: none; }
+.pg .dmf.dmf li { display: flex; align-items: center; gap: 15px; height: 52px; margin: 0; padding: 0; font-size: 19px; font-weight: 500; color: #cfe0e8; white-space: nowrap; transition: color .3s; }
+.pg .dmf.dmf li:last-child { color: #a9c1cc; } .pg .dmf.dmf li:hover { color: #fff; }
+.dmf-fan li i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #5fb4c9; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.dmf-spark { animation: dmf-go 10s cubic-bezier(.45, .1, .5, 1) calc(var(--i) * 1s) infinite backwards; }
+	.dmf-fan li span { animation: dmf-name 10s linear calc(var(--i) * 1s) infinite backwards; } .dmf-fan li i { animation: dmf-dot 10s ease-out calc(var(--i) * 1s) infinite backwards; }
+	.dmf-fan b { animation: dmf-beat 1s ease-in-out infinite alternate; }
+	.dmf-two:not([data-play]) * { animation-play-state: paused; }
+	@keyframes dmf-go { 0% { stroke-dashoffset: 10; opacity: 1; } 15% { opacity: 1; } 17%, 100% { stroke-dashoffset: -99; opacity: 0; } }
+	@keyframes dmf-name { 0%, 14% { color: inherit; text-shadow: none; } 17%, 25% { color: #fff; text-shadow: 0 0 22px rgba(56, 213, 245, .9); } 36%, 100% { color: inherit; text-shadow: none; } }
+	@keyframes dmf-dot { 0%, 14% { background: #5fb4c9; box-shadow: 0 0 0 0 rgba(56, 213, 245, .55); } 17% { background: #f0fdff; } 34%, 100% { background: #5fb4c9; box-shadow: 0 0 0 15px rgba(56, 213, 245, 0); } }
+	@keyframes dmf-beat { to { box-shadow: 0 0 0 14px rgba(56, 213, 245, .09), 0 0 84px 12px rgba(56, 213, 245, .5); } }
+}
+@media (prefers-reduced-motion: reduce) { .dmf * { transition: none !important; } }
+@media (max-width: 999px) { .dmf-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .pg .dmf.dmf .dmf-lead { font-size: 17px; } .dmf-fan { grid-template-columns: 58px minmax(0, 1fr) auto; } .dmf-fan b { width: 58px; height: 58px; font-size: 16px; } .pg .dmf.dmf li { gap: 11px; font-size: 16.5px; } }

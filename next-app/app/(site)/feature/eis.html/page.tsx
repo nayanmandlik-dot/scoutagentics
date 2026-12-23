@@ -12,14 +12,15 @@ import TestimonialDeck from '../../../../components/eis/TestimonialDeck';
 import WhatIsEventIntelligence from '../../../../components/eis/WhatIsEventIntelligence';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import SiteFooter from '../../../../components/site/SiteFooter';
-import ProofStories from '../../../../components/sections/ProofStories';
-import TopicInsights from '../../../../components/sections/TopicInsights';
 import { SCRIPTS } from '../../../../lib/site-scripts';
 import VideoModal from '../../../../components/interactive/VideoModal';
 import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoLink } from '../../../../components/ds/BookDemo';
+import BlogCards from '../../../../components/sections/BlogCards';
+import LiveProof from '../../../../components/sections/LiveProof';
+import { CASES } from '../../../../data/case-stories';
 
 export const metadata: Metadata = {
   title: 'Event Intelligence Platform | Scout',
@@ -229,23 +230,20 @@ export default function Page() {
         <BusinessOutcomes />
         <IndustrySelector />
         <TestimonialDeck />
-        <TopicInsights
-          featured={{ href: '/blog/what-is-an-event-intelligence-system-for-it-operations/', category: 'Event Intelligence System', title: 'What is an Event Intelligence System for IT Operations?', image: '/blog/wp-content/uploads/2026/04/metaimage-eis1-1024x538.jpg', imageAlt: 'What is an Event Intelligence System for IT Operations?' }}
-          posts={[
-            { href: '/blog/event-intelligence-systems-vs-aiops-platforms-2026/', category: 'Event Intelligence System', title: 'Event Intelligence Systems vs AIOps Platforms in 2026' },
-            { href: '/blog/event-intelligence-system-that-eliminates-alert-fatigue/', category: 'Event Intelligence System', title: 'An Event Intelligence System That Eliminates Alert Fatigue' },
-          ]}
+        <BlogCards
+          title="Latest insights from scout"
+          lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
+          slugs={['what-is-an-event-intelligence-system-for-it-operations', 'event-intelligence-systems-vs-aiops-platforms-2026', 'event-intelligence-system-that-eliminates-alert-fatigue']}
+          ratio="1024 / 538"
+          more
         />
-        <ProofStories
-          topic="event intelligence"
-          description="See how teams use Scout's Event Intelligence System to cut alert noise and prevent costly outages."
-          stories={[
-            { href: '/eisfintechcasestudy.html', image: '/Images/case-studies/meta-image-eis-case-study-8.webp', imageAlt: 'Event Intelligence Systems Prevent Outages for FinTech', title: 'Event Intelligence Systems Prevent Outages for FinTech', text: "Scout's Event Intelligence System helped a FinTech cut MTTR by 71%, avoid four major outages, and save $6.4M with AI event correlation." },
-            { href: '/eistoolstoplatformcasestudy.html', image: '/Images/case-studies/meta-image-eis-case-study-10.webp', imageAlt: 'Event Intelligence Systems: From 50 Tools to One Platform', title: 'Event Intelligence Systems: From 50 Tools to One Platform', text: 'See how event intelligence systems unify 50+ monitoring tools into one platform for faster incident response and reduced alert noise.' },
-          ]}
-          featured={{ href: '/eiscutalertcasestudy.html', image: '/Images/case-studies/meta-image-eis-case-study-1.png', imageAlt: 'How Event Intelligence System Cut Alert Noise by 97%', title: 'How Event Intelligence System Cut Alert Noise by 97%', text: 'Discover how the Event Intelligence System reduced alert noise by 97% with smarter event correlation and faster issue detection.' }}
+        <LiveProof
+          title={<>Proof that <span>event intelligence</span> works</>}
+          lead="See how teams use Scout's Event Intelligence System to cut alert noise and prevent costly outages."
+          stories={[CASES.fintech, CASES.onePlatform, CASES.alertNoise]}
+          ratio="16 / 9"
         />
-        <FaqSplit />
+        <FaqSplit lead="Get answers to common questions about Scout and our network monitoring platform." />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What makes Scout different from other monitoring platforms?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Scout combines AI-powered predictive insights with comprehensive infrastructure observability in one unified platform. Instead of juggling multiple monitoring tools, you get unified logs, metrics, traces, and the Reliability Intelligence Index (RI²) in a single dashboard. Our AI doesn't just alert you—it predicts issues before they happen and recommends fixes.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does Scout intelligence work?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Scout uses advanced machine learning algorithms to analyze patterns in your infrastructure data. It learns from historical incidents, identifies anomalies, and predicts potential issues before they impact your services. The AI continuously improves its accuracy by learning from your environment's unique characteristics.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I get started with Scout\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Getting started is simple. Schedule a free RI² assessment with our team, and we'll analyze your infrastructure in just 5 minutes. No credit card required. Our team will guide you through the setup process and help you integrate Scout with your existing tools.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Do I need to replace my existing monitoring tools?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Scout integrates seamlessly with your existing monitoring tools. We support integrations with popular platforms like Prometheus, Grafana, Datadog, New Relic, and more. You can use Scout alongside your current tools or gradually migrate as you see the value.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much can I actually save with Scout\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Our customers typically see significant cost savings through reduced downtime, faster incident resolution, and optimized infrastructure. Many customers report saving $1-2M annually by preventing major incidents and reducing false alerts. The exact savings depend on your infrastructure size and current monitoring costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data secure?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Absolutely. Security is our top priority. Scout uses enterprise-grade encryption for data in transit and at rest. We're SOC 2 Type II certified and comply with GDPR, HIPAA, and other major compliance standards. Your data is never shared with third parties, and you maintain full control over your information.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can I use Scout for compliance and SLA reporting?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, Scout provides comprehensive compliance and SLA reporting features. Our platform generates detailed reports for uptime, performance metrics, and incident tracking that meet the requirements of major compliance frameworks. The Reliability Intelligence Index (RI²) gives you a single metric to track service reliability across all your infrastructure.\"\n      }\n    }\n  ]\n}\n" }} />
       </main>

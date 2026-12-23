@@ -11,6 +11,7 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import FaqSection from '../../../../components/sections/FaqSection';
 
 export const metadata: Metadata = {
   title: 'AI-Powered Monitoring Features | Scout',
@@ -194,125 +195,18 @@ export default function Page() {
         </div>
       </section>
       <AiShowcase />
-      <section id="FAQ" className="faq-section-new">
-        <div className="container">
-          <div className="faq-header-new">
-            <div className="faq-tag-new">
-              <i className="fas fa-question-circle" aria-hidden="true"></i>
-              {" "}
-              <span>
-                Frequently Asked Questions
-              </span>
-            </div>
-            <h2 className="success-section-title">
-              Everything You Need to Know
-            </h2>
-            <p className="success-section-description">
-              Get answers to common questions about Scout and our AI-powered IT operations platform.
-            </p>
-          </div>
-          <div className="faq-accordion-new">
-            <div className="accordion" id="faqAccordionNew">
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
-                    <span>
-                      What is the Scout ©Reliability Intelligence Index?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseOne" className="accordion-collapse collapse show" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      The Scout Reliability Advisor™ is an AI-powered tool that analyzes IT performance trends using proprietary metrics like the © Reliability Intelligence Index™ (RI²). It provides actionable insights to enhance service reliability and supports your IT Operations team with real-time issue detection and decision-making.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
-                    <span>
-                      How does the Reliability Intelligence Index™ (RI²) work?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseTwo" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      The RI² analyzes performance data across multiple timeframes and identifies the key contributors to service disruptions. It simplifies complex data into an actionable score that helps IT teams focus on the most critical areas for improving system reliability.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
-                    <span>
-                      How does Scout help improve IT service reliability?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseThree" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      Scout provides real-time monitoring, predictive trend analysis, and tailored recommendations to address potential disruptions. It leverages advanced algorithms to ensure your IT operations are running smoothly, and its insights enable teams to make data-driven improvements.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
-                    <span>
-                      Can Scout integrate with existing IT service management processes?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseFour" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      {"Yes, Scout integrates seamlessly with IT service management systems, aligning with ITIL's Continual Service Improvement (CSI) methodology. It supports structured improvement cycles, ensuring reliability improvements become part of ongoing operational processes."}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
-                    <span>
-                      How does Scout provide location-specific insights?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseFive" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      Scout can track and analyze IT performance at multiple locations. It tailors recommendations based on the unique operational challenges and performance trends of each site, ensuring location-specific reliability improvements.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item faq-item-new">
-                <h2 className="accordion-header">
-                  <button className="accordion-button faq-question-new collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
-                    <span>
-                      What predictive capabilities does Scout offer?
-                    </span>
-                  </button>
-                </h2>
-                <div id="faqCollapseSix" className="accordion-collapse collapse" data-bs-parent="#faqAccordionNew">
-                  <div className="accordion-body faq-answer-new">
-                    <p>
-                      {"Scout uses algorithms like Kaufman's Adaptive Moving Average to analyze performance trends and predict future issues. Its high accuracy (R-squared >0.9) helps teams forecast potential disruptions and take proactive steps to avoid service failures."}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        id="FAQ"
+        description="Get answers to common questions about Scout and our AI-powered IT operations platform."
+        items={[
+          { scene: 'reporting', question: 'What is the Scout ©Reliability Intelligence Index?', answer: 'The Scout Reliability Advisor™ is an AI-powered tool that analyzes IT performance trends using proprietary metrics like the © Reliability Intelligence Index™ (RI²). It provides actionable insights to enhance service reliability and supports your IT Operations team with real-time issue detection and decision-making.' },
+          { scene: 'intelligence', question: 'How does the Reliability Intelligence Index™ (RI²) work?', answer: 'The RI² analyzes performance data across multiple timeframes and identifies the key contributors to service disruptions. It simplifies complex data into an actionable score that helps IT teams focus on the most critical areas for improving system reliability.' },
+          { scene: 'unified', question: 'How does Scout help improve IT service reliability?', answer: 'Scout provides real-time monitoring, predictive trend analysis, and tailored recommendations to address potential disruptions. It leverages advanced algorithms to ensure your IT operations are running smoothly, and its insights enable teams to make data-driven improvements.' },
+          { scene: 'integrations', question: 'Can Scout integrate with existing IT service management processes?', answer: "Yes, Scout integrates seamlessly with IT service management systems, aligning with ITIL's Continual Service Improvement (CSI) methodology. It supports structured improvement cycles, ensuring reliability improvements become part of ongoing operational processes." },
+          { scene: 'mission', question: 'How does Scout provide location-specific insights?', answer: 'Scout can track and analyze IT performance at multiple locations. It tailors recommendations based on the unique operational challenges and performance trends of each site, ensuring location-specific reliability improvements.' },
+          { scene: 'performance', question: 'What predictive capabilities does Scout offer?', answer: "Scout uses algorithms like Kaufman's Adaptive Moving Average to analyze performance trends and predict future issues. Its high accuracy (R-squared >0.9) helps teams forecast potential disruptions and take proactive steps to avoid service failures." },
+        ]}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [{\n    \"@type\": \"Question\",\n    \"name\": \"What is the Scout ©Reliability Intelligence Index (RI²)?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"The Scout Reliability Advisor™ is an AI-powered tool that analyzes IT performance trends using proprietary metrics like the © Reliability Intelligence Index (RI²). It provides actionable insights to enhance service reliability and supports your IT Operations team with real-time issue detection and decision-making.\"\n    }\n  },{\n    \"@type\": \"Question\",\n    \"name\": \"How does the Reliability Intelligence Index (RI²) work?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"The RI² analyzes performance data across multiple timeframes and identifies the key contributors to service disruptions. It simplifies complex data into an actionable score that helps IT teams focus on the most critical areas for improving system reliability.\"\n    }\n  },{\n    \"@type\": \"Question\",\n    \"name\": \"How does Scout help improve IT service reliability?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"Scout provides real-time monitoring, predictive trend analysis, and tailored recommendations to address potential disruptions. It leverages advanced algorithms to ensure your IT operations are running smoothly, and its insights enable teams to make data-driven improvements.\"\n    }\n  },{\n    \"@type\": \"Question\",\n    \"name\": \"Can Scout integrate with existing IT service management processes?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"Yes, Scout integrates seamlessly with IT service management systems, aligning with ITIL's Continual Service Improvement (CSI) methodology. It supports structured improvement cycles, ensuring reliability improvements become part of ongoing operational processes.\"\n    }\n  },{\n    \"@type\": \"Question\",\n    \"name\": \"How does Scout provide location-specific insights?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"Scout can track and analyze IT performance at multiple locations. It tailors recommendations based on the unique operational challenges and performance trends of each site, ensuring location-specific reliability improvements.\"\n    }\n  },{\n    \"@type\": \"Question\",\n    \"name\": \"What predictive capabilities does Scout offer?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"Scout uses algorithms like Kaufman’s Adaptive Moving Average to analyze performance trends and predict future issues. Its high accuracy (R-squared >0.9) helps teams forecast potential disruptions and take proactive steps to avoid service failures.\"\n    }\n  }]\n}\n" }} />
       <section className="mobile-align">
         <hr />

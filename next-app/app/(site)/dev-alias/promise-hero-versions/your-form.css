@@ -1,0 +1,12 @@
+@property --p1-turn { syntax: "<angle>"; inherits: false; initial-value: 300deg; }
+.p1-two { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
+.p1-side { position: relative; } .p1-form { position: relative; padding: clamp(26px, 2.8vw, 40px); border-radius: 26px; }
+.p1-form::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--p1-turn), transparent 62%, rgba(56, 213, 245, .7) 88%, #d9faff 97%, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.p1-rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: 1000px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(56, 213, 245, .26), transparent 82%); }
+.p1-dot { stroke: #8ff0ff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: .01 100; }
+@media (prefers-reduced-motion: no-preference) {
+	.p1-form::before { animation: p1-turn 9s linear infinite; } @keyframes p1-turn { from { --p1-turn: 0deg; } to { --p1-turn: 360deg; } }
+	.p1-dot { animation: p1-round linear infinite; } @keyframes p1-round { to { stroke-dashoffset: -152; } }
+	.p1 .ph-points .sc-icon { animation: p1-lit 6s ease-in-out calc(var(--i) * 2s) infinite; } @keyframes p1-lit { 0%, 34%, 100% { filter: none; scale: 1; } 12% { filter: drop-shadow(0 0 9px #38d5f5) brightness(1.4); scale: 1.18; } }
+}
+@media (max-width: 999px) { .p1-rings g { display: none; } .p1-two { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,6 @@
+.sc .t1 ol { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 48px; }
+.t1 ol > li { position: relative; overflow: hidden; padding: 30px 34px 32px; border-radius: 26px; } .t1 ol > li > * { position: relative; } .t1 ol > li::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 80% at 14% 0, rgba(56, 213, 245, .26), transparent); opacity: 0; }
+.t1-top { display: flex; gap: 28px; align-items: center; } .t1-pic { flex: none; width: 172px; } .sc .t1 h3 { margin-top: 2px; font-size: 25px; } .t1 ol > li > .pv-say { margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) { .t1 ol > li::before { animation: t1-lit 24s ease-in-out calc(var(--i) * 3s) infinite backwards; } @keyframes t1-lit { 0% { opacity: 0; } 4%, 12% { opacity: 1; } 18%, 100% { opacity: 0; } } }
+@media (max-width: 999px) { .t1-top { gap: 20px; } .t1-pic { width: 128px; } .t1 ol > li { padding: 26px 24px; } .sc .t1 h3 { font-size: 22px; } }
+@media (max-width: 799px) { .sc .t1 ol { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 34px; } } @media (max-width: 399px) { .t1-pic { width: 100px; } .t1-top { gap: 16px; } .t1 ol > li { padding: 24px 20px; } }

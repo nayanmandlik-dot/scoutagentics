@@ -1,0 +1,20 @@
+/* Review pages only: four candidate designs for the first section of the RI² page. */
+.pv-main { padding-top: 96px; }
+.pv-bar { position: fixed; z-index: 90; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 2px; max-width: calc(100vw - 20px); padding: 5px; border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 99px; background: #04111a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.sc .pv-bar a { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #dbe9ef; }
+.sc .pv-bar a:hover { background: rgba(56, 213, 245, 0.14); } .sc .pv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .pv-title { padding: 14px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+@media (max-width: 899px) { .pv-bar span { display: none; } }
+
+.pv { position: relative; overflow: clip; isolation: isolate; padding: clamp(110px, 8vw, 124px) 0 clamp(56px, 4.5vw, 72px); background: var(--sc-sweep); color: #b9cdd6; }
+.pv-two { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 4vw, 64px); align-items: center; min-height: min(100vh - 196px, 720px); }
+/* words: same sizes as the first sections of the homepage and Mission Control */
+.pv-badge { display: inline-flex; margin-bottom: 20px; padding: 7px 16px; border-radius: 40px; background: linear-gradient(145deg, rgba(148, 163, 184, .16), rgba(148, 163, 184, .05)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); font-size: 16px; font-weight: 500; line-height: 1.7; color: #dbe3ec; }
+.sc .pv h1 { margin: 0; font-size: clamp(36px, 4.2vw, 58px); font-weight: 600; line-height: 1.07; letter-spacing: -.035em; color: #f0f9ff; } .sc .pv h1 span { color: #22d3ee; } .pv-copy h1 span { display: block; }
+.pv-text { max-width: 580px; margin-top: 20px; font-size: 17.5px; line-height: 1.68; color: #b5c8d2; text-wrap: pretty; } .pv-text strong { font-weight: 600; color: #f4fbff; }
+.sc .pv :is(ul, ol) { margin: 0; padding: 0; list-style: none; } .sc .pv .pv-ticks { display: grid; gap: 13px; margin-top: 28px; } .pv-ticks li { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.45; color: #e6f2f7; } .pv-ticks svg { flex: none; width: 24px; }
+.pv-read { display: flex; gap: clamp(28px, 4vw, 60px); } .pv-read b { display: block; font: 600 30px/1.2 var(--sc-display); letter-spacing: -.02em; color: #f4fdff; } .pv-read span { font-size: 15.5px; color: #a9c3ce; }
+.pv-num { font-family: var(--sc-display); font-weight: 600; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: #f4fdff; }
+.r-track { fill: none; stroke: rgba(130, 205, 224, .17); } .r-fill { fill: none; stroke: url(#r-teal); stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) { .pv-play:not([data-play]) *, .pv-play:not([data-play]) *::before, .pv-play:not([data-play]) *::after { animation-play-state: paused !important; } .pv-num { animation: pv-in .5s ease-out .1s backwards; } @keyframes pv-in { from { opacity: 0; } } .r-fill { animation: r-fill 2s cubic-bezier(.25, 0, .1, 1) .2s backwards; } @keyframes r-fill { from { stroke-dasharray: .01 200; } } }
+@media (max-width: 999px) { .pv-two { grid-template-columns: minmax(0, 1fr); gap: 44px; min-height: 0; } } @media (max-width: 599px) { .pv-badge { font-size: 14.5px; } .pv-text, .pv-ticks li { font-size: 16.5px; } }

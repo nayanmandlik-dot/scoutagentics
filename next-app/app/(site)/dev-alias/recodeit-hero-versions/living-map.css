@@ -1,0 +1,16 @@
+.r3 { background: radial-gradient(56% 52% at 50% 32%, #0b465a, transparent), var(--sc-shade-dark); }
+.r3-map { position: relative; height: clamp(340px, 45vh, 520px); margin-top: 82px; mask: linear-gradient(#000 82%, transparent); }
+.r3-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc .r3-star { position: absolute; top: -22px; left: 0; display: flex; align-items: center; gap: 10px; height: 44px; margin-left: -11px; padding: 0 12px 0 0; border: 0; background: none; color: #c3d8e1; font-size: 15px; cursor: pointer; opacity: 0; transition: color 0.3s, opacity 0.6s; }
+.r3-map[data-ready] .r3-star { opacity: 1; }
+.r3-star i { flex: none; width: 22px; height: 22px; border: 6px solid #0b3446; border-radius: 50%; background: #8be9fb; box-shadow: 0 0 0 1.5px #38d5f5; transition: scale 0.4s var(--sc-ease), box-shadow 0.4s; }
+.r3-star span { padding: 3px 9px; border-radius: 8px; background: rgba(7, 24, 35, 0.72); }
+.sc .r3-star[aria-pressed="true"] { color: #fff; } .r3-star[aria-pressed="true"] i { scale: 1.35; box-shadow: 0 0 0 1.5px #a6effc, 0 0 0 9px rgba(56, 213, 245, 0.2), 0 0 34px 6px rgba(56, 213, 245, 0.6); }
+.sc .r3-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; min-height: 44px; margin-block: -10px 18px; font-size: 16.5px; color: #dcebf1; text-align: center; }
+.r3-info b { color: #fff; } .r3-info span { color: var(--sc-teal); }
+.r3-copy { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px clamp(40px, 6vw, 110px); align-items: end; padding-bottom: 84px; }
+.r3-copy > div { display: grid; gap: 18px; justify-items: start; }
+.sc .r3 h2 { font-size: clamp(36px, 3.9vw, 58px); } .r3 h2 span { display: block; }
+.sc .r3 .rv-points { grid-column: 1 / -1; justify-content: space-between; padding-top: 22px; border-top: 1px solid var(--sc-line); }
+@media (max-width: 899px) { .r3 { display: flex; flex-direction: column; padding: 116px 0 90px; } .r3-copy { order: -1; padding-bottom: 10px; } .r3-map { margin-top: 0; } .r3-copy { grid-template-columns: minmax(0, 1fr); } .r3-map { height: 420px; } .sc .r3 .rv-points { justify-content: flex-start; } }
+@media (max-width: 599px) { .r3-map { height: 360px; } .sc .r3-star { gap: 4px; padding-right: 0; font-size: 12.5px; } .r3-star span { padding-inline: 5px; } .sc .r3-info { min-height: 92px; align-content: start; } }

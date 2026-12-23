@@ -1,0 +1,16 @@
+/* Review pages only: four candidate designs for "Your path to agentic readiness". */
+.pv-main { padding-top: 96px; }
+.pv-bar { position: fixed; z-index: 90; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 2px; max-width: calc(100vw - 20px); padding: 5px; border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 99px; background: #04111a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.sc .pv-bar a { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #dbe9ef; }
+.sc .pv-bar a:hover { background: rgba(56, 213, 245, 0.14); } .sc .pv-bar [aria-current] { background: #dbe9ef; color: #071823; }
+.sc .pv-title { padding: 14px 40px; background: #04111a; color: #dbe9ef; font-weight: 600; }
+@media (max-width: 899px) { .pv-bar span { display: none; } }
+
+.pv { position: relative; overflow: clip; isolation: isolate; padding-block: clamp(64px, 6vw, 92px); background: var(--sc-sweep); color: #c6d5de; --teal: #38d5f5; }
+.sc .pv h2 { max-width: 900px; color: #f0f9ff; font-weight: 500; line-height: 1.22; } .sc .pv h2 span { color: var(--teal); }
+.pv .sc-lead { max-width: 720px; margin-top: 16px; }
+.sc .pv h3 { color: #f4fbff; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+.pv button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 4px; }
+.pv-num { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--teal); }
+@media (prefers-reduced-motion: no-preference) { .pv-play:not([data-play]) * { animation-play-state: paused !important; } }
+@media (prefers-reduced-motion: reduce) { .pv * { transition: none !important; } }
