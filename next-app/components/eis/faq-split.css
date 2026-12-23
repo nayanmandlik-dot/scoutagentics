@@ -1,23 +1,29 @@
 /*
- * "Everything You Need to Know": heading and scene on the left, questions on the right. On computers the left side stays in view while the list scrolls.
+ * "Everything You Need to Know": a small box with speech bubbles, heading and button on the left, questions on the right. On computers the left side stays in view while the list scrolls.
  * Answers open smoothly but close at once, so FaqSplit can tell straight away where the pressed question has ended up.
  */
 .fsplit.fsplit { overflow: clip; padding: 0; }
 .fsplit-play { padding: 100px 0; }
 .fsplit.fsplit :is(h2, h3, p) { margin: 0; padding: 0; font-family: var(--sc-text); }
 .fsplit-wrap { width: min(var(--sc-width), 100% - 2 * var(--sc-gutter)); margin-inline: auto; }
-.fsplit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 90px; align-items: start; }
-.fsplit-side { position: sticky; top: 124px; }
-.fsplit.fsplit .fsplit-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; padding: 9px 17px; border: 1px solid rgba(139, 233, 251, 0.28); border-radius: 99px; background: rgba(56, 213, 245, 0.1); color: #8be9fb; font-size: 14px; font-weight: 500; line-height: 1.64; }
-.fsplit-badge svg { width: 14px; height: 14px; }
-.fsplit.fsplit h2 { color: #fff !important; font-size: clamp(30px, 3.1vw, 44px) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: -0.03em !important; text-align: left; text-wrap: balance; }
-.fsplit.fsplit .fsplit-lead { margin-top: 16px; color: #c8d7df; font-size: 18px; line-height: 1.6; text-align: left; text-wrap: balance; }
+.fsplit-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 64px; align-items: start; }
+.fsplit-side { position: sticky; top: 124px; padding: 38px 34px 40px; border-radius: 32px; background: linear-gradient(160deg, rgba(139, 233, 251, .15), rgba(139, 233, 251, .04) 60%, rgba(56, 213, 245, .09)); box-shadow: inset 0 0 0 1.5px rgba(190, 236, 247, .2), 0 34px 60px -34px rgba(0, 6, 12, .9); }
+.fsplit.fsplit .fsplit-kicker { margin-bottom: 8px; color: #8be9fb !important; font-size: 14px; font-weight: 500; line-height: 1.5; text-align: left; }
+.fsplit.fsplit h2 { color: #fff !important; font-size: 23px !important; font-weight: 600 !important; line-height: 1.32 !important; letter-spacing: -0.02em !important; text-align: left; text-wrap: balance; }
+.fsplit.fsplit .fsplit-lead { margin-top: 12px; color: #c8d7df; font-size: 16px; line-height: 1.7; text-align: left; text-wrap: pretty; }
 
-.fsplit.fsplit h2:last-child { margin-bottom: 26px; }
-.fsplit-scenes { display: grid; height: clamp(260px, 42vh, 400px); margin-top: 44px; background: radial-gradient(closest-side, rgba(56, 213, 245, 0.3), transparent); }
-.fsplit-scenes > div { grid-area: 1 / 1; min-height: 0; height: 100%; opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0.45s; }
-.fsplit-scenes > [data-on] { opacity: 1; visibility: visible; }
-.fsplit-scenes svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fsplit.fsplit .fsplit-more { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 24px; padding: 9px 20px; border-radius: 99px; background: linear-gradient(135deg, #38d5f5, #1fb8e0); box-shadow: 0 14px 30px -14px rgba(56, 213, 245, .8); color: #04202b !important; font: 600 15.5px/1.375 var(--sc-text); text-decoration: none !important; transition: background .25s, translate .25s; }
+.fsplit.fsplit .fsplit-more:hover { background: linear-gradient(135deg, #5ce0fa, #2cc4ea); translate: 0 -2px; } .fsplit-more:focus-visible { outline: 3px solid #8be9fb; outline-offset: 4px; } .fsplit-more svg { width: 18px; height: 18px; }
+
+/* the speech bubbles float; opening a question makes them pop up again */
+.fsplit-talk { display: block; width: 168px; height: auto; margin: 0 0 24px 4px; overflow: visible; }
+.fsplit-talk g { transform-box: fill-box; transform-origin: 50% 60%; }
+@media (prefers-reduced-motion: no-preference) {
+	.fsplit-ask { animation: fsplit-pop .55s cubic-bezier(.3, 1.5, .5, 1), fsplit-float 6s ease-in-out .55s infinite alternate; } .fsplit-reply { animation: fsplit-pop .55s .14s cubic-bezier(.3, 1.5, .5, 1) backwards, fsplit-float 5s ease-in-out .7s infinite alternate-reverse; }
+	.fsplit-reply circle { animation: fsplit-type 1.5s ease-in-out infinite; } .fsplit-reply circle:nth-child(2) { animation-delay: .18s; } .fsplit-reply circle:nth-child(3) { animation-delay: .36s; }
+	.fsplit-play:not([data-play]) .fsplit-talk * { animation-play-state: paused; }
+}
+@keyframes fsplit-pop { from { scale: .9; } } @keyframes fsplit-float { from { translate: 0 3px; } to { translate: 0 -8px; } } @keyframes fsplit-type { 0%, 60%, 100% { translate: 0 0; opacity: .75; } 30% { translate: 0 -7px; opacity: 1; } }
 
 .fsplit-list { display: grid; gap: 8px; }
 .fsplit-item { border-radius: 28px; }
@@ -39,19 +45,18 @@
 @media (max-width: 1100px) {
 	.fsplit-play { padding: 76px 0; }
 	.fsplit-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-	.fsplit-side { position: static; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; }
-	.fsplit-scenes { height: 270px; margin: 0; }
+	.fsplit-side { position: static; display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 44px; align-items: center; padding: 34px 40px; }
+	.fsplit-talk { margin: 0; }
 }
 @media (max-width: 680px) {
 	.fsplit-play { padding: 60px 0; }
-	.fsplit-side { grid-template-columns: minmax(0, 1fr); }
-	.fsplit-scenes { height: 230px; }
-	.fsplit.fsplit .fsplit-lead { font-size: 17px; }
+	.fsplit-side { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 30px 26px 32px; border-radius: 28px; }
+	.fsplit-talk { width: 150px; }
 	.fsplit-item { border-radius: 24px; background: rgba(139, 233, 251, 0.05); }
 	.fsplit.fsplit h3 { font-size: 18px; }
 	.fsplit-item button { gap: 14px; min-height: 76px; padding: 16px 16px 16px 20px; border-radius: 24px; }
 	.fsplit.fsplit .fsplit-answer p { padding: 0 20px 24px; font-size: 16.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.fsplit-scenes > div, .fsplit-plus, [data-on] > .fsplit-answer { transition: none; }
+	.fsplit-more, .fsplit-plus, [data-on] > .fsplit-answer { transition: none; }
 }

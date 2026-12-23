@@ -1,0 +1,5 @@
+/* The look shared by every hook banner: page banners (sections/HookBanner.tsx) and the ones inside the blog. */
+:root { --hook-blue: radial-gradient(48% 95% at 30% 0, #03688c, transparent), radial-gradient(50% 90% at 88% 100%, rgba(3, 88, 120, .8), transparent), linear-gradient(120deg, #013e5d, #002b46 55%, #013b57); --hook-white: linear-gradient(#fff, #e6f0f4); --hook-glow: 0 0 0 1px rgba(56, 213, 245, .7), 0 0 26px rgba(214, 246, 255, .5); --hook-glow-more: 0 0 0 1px #38d5f5, 0 0 42px rgba(214, 246, 255, .8); }
+/* the dots stay faint behind the words */
+canvas.net-dots { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; mask-image: radial-gradient(44% 74% at 50% 48%, rgba(0, 0, 0, .1) 45%, #000); }
+@media (max-width: 599px) { canvas.net-dots { mask-image: radial-gradient(70% 62% at 50% 50%, rgba(0, 0, 0, .08) 60%, #000); } }

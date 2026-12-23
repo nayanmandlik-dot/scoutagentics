@@ -14,7 +14,8 @@ import LandingFooter from '../../../../components/sections/LandingFooter';
 import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
-import { BookDemoButton, BookDemoLink } from '../../../../components/ds/BookDemo';
+import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import TrialBanner from '../../../../components/sections/TrialBanner';
 
 export const metadata: Metadata = {
   title: 'AI Monitoring Tool and AI Observability Platform to avoid critical issues ahead of time',
@@ -112,63 +113,7 @@ export default function Page() {
         image="/Images/Ai-feature-ad2.svg"
         imageAlt="Network Troubleshooting"
       />
-      <div className="network-section-2">
-        <div className="container lu-container">
-          <div className="row align-items-center">
-            <div className="col-lg-7 col-md-12 col-sm-12 d-flex flex-column align-items-lg-start align-items-center text-lg-start text-center">
-              <h1 className="network-title">
-                {"Take Your "}
-                <b>
-                  <span style={{"display":"inline-grid"}}>
-                    First Step
-                    <img src="/Images/Ad-marketing/heading-img-line.svg" alt="Line Decoration" className="img-fluid text-line" />
-                  </span>
-                </b>
-              </h1>
-              <p className="network-subtitle">
-                {"Try "}
-                <b>
-                  {"30 Days "}
-                </b>
-                Free – AI-Powered IT Monitoring Platform!
-              </p>
-              <div className="network-buttons">
-                <a href="#">
-                  {" "}
-                  <button type="button" className="btn btn-outline-primary me-2 netwok-start-your-free-1" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                    30-Days Free Trial
-                  </button>
-                  {" "}
-                </a>
-                {" "}
-                <button type="button" className="btn btn-primary network-book-a-demo-1" title="Schedule a Demo" style={{"backgroundColor":"#0C6983"}}>
-                  <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-                    {" "}
-                    <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-                    {"  Book Scout Demo "}
-                  </BookDemoLink>
-                </button>
-              </div>
-              <div className="p-0 p-md-2  mt-0 mt-md-3">
-                <p className="trial-note-network">
-                  <span style={{"marginRight":"20px"}}>
-                    <img src="/Images/right-green-tick.png" alt="" />
-                    {" Cancel Anytime "}
-                  </span>
-                  {" "}
-                  <span>
-                    <img src="/Images/right-green-tick.png" alt="" />
-                     No credit card required
-                  </span>
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-5 col-md-12 col-sm-12 text-center mt-lg-0">
-              <img src="/Images/Ad-marketing/hook-banner-img-1.png" alt="AI Monitoring Tool" className="img-fluid hook-img" />
-            </div>
-          </div>
-        </div>
-      </div>
+      <TrialBanner title="Take Your First Step" lead={<>Try <b>30 Days</b> Free – AI-Powered IT Monitoring Platform!</>} />
       <ProductFeature
         variant="Intelligent-Alerts"
         id="ai-Powered"
@@ -223,60 +168,7 @@ export default function Page() {
         image="/Images/Ai-feature-ad5.svg"
         imageAlt="Reliability Intelligence Index (RI²)"
       />
-      <div className="network-section-2">
-        <div className="container lu-container">
-          <div className="row align-items-center">
-            <div className="col-lg-7 col-md-12 col-sm-12 d-flex flex-column align-items-lg-start align-items-center text-lg-start text-center">
-              <h1 className="network-title">
-                {"Step Into "}
-                <b>
-                  AI-Powered IT Monitoring
-                </b>
-              </h1>
-              <p className="network-subtitle">
-                {"Fully Functional for AI Monitoring Tool "}
-                <b>
-                  30-Days.
-                </b>
-                <span className="mob-net">
-                  Cancel Anytime. No Credit Card Required.
-                </span>
-              </p>
-              <div className="network-buttons">
-                <a href="#">
-                  {" "}
-                  <button type="button" className="btn btn-outline-primary me-2 netwok-start-your-free-1" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                    30-Days Free Trial
-                  </button>
-                  {" "}
-                </a>
-                {" "}
-                <BookDemoLink type="button" className="btn btn-primary network-book-a-demo-1" title="Schedule a Demo" style={{"backgroundColor":"#0C6983","textDecoration":"none","color":"white"}}>
-                  {" "}
-                  <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-                  {"  Book Scout Demo "}
-                </BookDemoLink>
-              </div>
-              <div className="p-0 p-md-2  mt-0 mt-md-3">
-                <p className="trial-note-network">
-                  <span style={{"marginRight":"20px"}}>
-                    <img src="/Images/right-green-tick.png" alt="" />
-                    {"  Cancel Anytime"}
-                  </span>
-                  {" "}
-                  <span>
-                    <img src="/Images/right-green-tick.png" alt="" />
-                    {"  No credit card required"}
-                  </span>
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-5 col-md-12 col-sm-12 text-center  mt-lg-0">
-              <img src="/Images/Ad-marketing/hook-banner-img-2.png" alt="AI Monitoring Tool" className="img-fluid hook-img" />
-            </div>
-          </div>
-        </div>
-      </div>
+      <TrialBanner title={<>Step Into <span>AI-Powered</span> IT Monitoring</>} lead={<>Fully Functional for AI Monitoring Tool <b>30-Days.</b></>} />
       <section style={{"backgroundColor":"#ffffff"}} className=" py-5" id="why-choose-scouitIt">
         <div className="container lu-container highlight-section py-4">
           <h2 className="">

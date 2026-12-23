@@ -4,6 +4,7 @@ import Icon from '../ds/Icon';
 import TrialButton from '../ds/TrialButton';
 import Pagination from './Pagination';
 import PostCard from './PostCard';
+import NetworkDots from '../ds/NetworkDots';
 
 function Categories({ current }: { current?: string }) {
   const list = Object.entries(taxonomy().categories)
@@ -35,6 +36,7 @@ export default function ListView({ posts, kind, term = '', page, pages }: Layout
       </div>
       {kind && (
         <div className="b-promo b-promo-wide">
+          <NetworkDots />
           <div>
             <p className="b-promo-title">Build, Deploy &amp; Command AI Agents</p>
             <p>Explore how Scout governs enterprise AI knowledge and agents from one platform.</p>

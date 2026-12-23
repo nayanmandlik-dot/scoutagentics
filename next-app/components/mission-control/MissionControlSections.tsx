@@ -1,6 +1,8 @@
 import ControlCheck from '../agent-studio/ControlCheck';
-import FirstAgent from '../agent-studio/FirstAgent';
 import BlogCards from '../sections/BlogCards';
+import HookBanner from '../sections/HookBanner';
+import DemoButton from '../ds/DemoButton';
+import Icon from '../ds/Icon';
 
 /*
  * Mission Control sections that use the same designs as Agent Studio. Only the words live here; the
@@ -27,22 +29,8 @@ export const WorkforceInsights = () => (
 );
 
 export const SeeYourWorkforce = () => (
-  <FirstAgent
-    title={<>See your AI workforce <span>in action.</span></>}
-    lead="Book a demo and take command of every agent across your organization — from a single hub."
-    action="Schedule a Demo"
-    points={[]}
-    left={[
-      { icon: 'person', text: 'HR manager', width: 156 },
-      { icon: 'chart', text: 'FinOps agent', width: 160 },
-      { icon: 'pulse', text: 'SRE agent', width: 140 },
-      { icon: 'plus', text: 'Your own agents', width: 184 },
-    ]}
-    right={[
-      { icon: 'eye', text: 'Monitor', width: 124 },
-      { icon: 'shield', text: 'Govern', width: 119 },
-      { icon: 'play', text: 'Launch', width: 118 },
-      { icon: 'grid', text: 'Organize', width: 133 },
-    ]}
-  />
+  <HookBanner title="See your AI workforce in action." lead="Book a demo and take command of every agent across your organization — from a single hub.">
+    <DemoButton className="hkb-main">Schedule a Demo<Icon name="arrow" /></DemoButton>
+    <a href="/contact-us.html" className="hkb-more" title="Talk to an Expert">Talk to an Expert</a>
+  </HookBanner>
 );

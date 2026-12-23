@@ -21,6 +21,8 @@ import WhyItMatters from '../../../../components/promise-theory/WhyItMatters';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
 import { CASES } from '../../../../data/case-stories';
+import HookBanner from '../../../../components/sections/HookBanner';
+import Icon from '../../../../components/ds/Icon';
 
 export const metadata: Metadata = {
   title: 'Promise Theory Engine | Scout AI Platform',
@@ -131,29 +133,13 @@ export default function Page() {
         <IsoAlignment />
         <EnterpriseBenefits />
         <MeetAgents />
-        <section className="transform-cta-section">
-          <div className="container-fluid">
-            <div className="container">
-              <div className="transform-cta-content">
-                <span className="transform-cta-badge">
-                  READY TO START?
-                </span>
-                <h2 className="transform-cta-heading">
-                  {"See Scout's Promise Engine in Action."}
-                </h2>
-                <p>
-                  Stop guessing if your AI is working. Start verifying with Promise Theory.
-                  <br />
-                  Get a personalized walkthrough of the platform today.
-                </p>
-                <button type="button" className="btn transform-cta-btn" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                  {"Book a free demo "}
-                  <i className="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HookBanner
+          kicker="READY TO START?"
+          title="See Scout's Promise Engine in Action."
+          lead={<>Stop guessing if your AI is working. Start verifying with Promise Theory.<br />Get a personalized walkthrough of the platform today.</>}
+        >
+          <button type="button" className="hkb-main" data-bs-toggle="modal" data-bs-target="#scrollableModal">Book a free demo<Icon name="arrow" /></button>
+        </HookBanner>
         <BlogCards
           title="Latest insights from scout"
           lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
@@ -165,7 +151,6 @@ export default function Page() {
           title={<>Proof that <span>Promise Theory</span> works</>}
           lead="See how teams use Scout's Promise Engine to govern, verify, and scale autonomous AI agents."
           stories={[CASES.agentDrift, CASES.iso42001, CASES.swarm]}
-          ratio="16 / 9"
         />
       </div>
       </main>

@@ -1,5 +1,4 @@
 import './site-footer.css';
-import { allPosts, postUrl } from '@/lib/blog';
 import { brandSocials, columns, copyright, logo, newsletter, tagline, type Social } from './footer-data';
 import SiteNewsletterForm from './SiteNewsletterForm';
 
@@ -20,28 +19,16 @@ const groups = ['Features', 'Solutions', 'Resources', 'Company', 'Legal'].map(by
  * in site-footer.css with sf- class names, so page stylesheets do not affect it.
  */
 export default function SiteFooter() {
-  // The three newest blog posts, newest first (it sits in front).
-  const latest = [...allPosts()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
     <footer className="sf" aria-label="Site footer">
       <div className="sf-container">
         <div className="sf-inner">
           <section className="sf-newsletter" aria-labelledby="sf-newsletter-title">
-            <div className="sf-signup">
+            <div>
               <h2 id="sf-newsletter-title" className="sf-newsletter-title">{newsletter.title}</h2>
               <p className="sf-newsletter-desc">{newsletter.description}</p>
-              <SiteNewsletterForm />
             </div>
-            <ul className="sf-issues" aria-label="Latest articles">
-              {latest.map((post) => (
-                <li key={post.slug}>
-                  <a href={postUrl(post.slug)}>
-                    <img src={post.card.img.src} alt="" width={390} height={220} loading="lazy" decoding="async" />
-                    <span>{post.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SiteNewsletterForm />
           </section>
 
           <div className="sf-main">

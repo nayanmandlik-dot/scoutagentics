@@ -13,6 +13,7 @@ import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton, BookDemoLink } from '../../../../components/ds/BookDemo';
 import FaqSection from '../../../../components/sections/FaqSection';
 import { MONITORING_FAQS } from '../../../../data/faqs';
+import TrialBanner from '../../../../components/sections/TrialBanner';
 
 export const metadata: Metadata = {
   title: 'Scout - Premier Network Observability Platform for Enhanced Insights',
@@ -613,29 +614,7 @@ export default function Page() {
         </div>
       </section>
       <FaqSection id="FAQ" title="FAQs" items={MONITORING_FAQS} />
-      <div className="network-section">
-        <h1 className="network-title">
-          Simplify your Network Monitoring with Scout
-        </h1>
-        <p className="network-subtitle">
-          Affordable cloud intelligence at your fingertips
-        </p>
-        <div className="network-buttons">
-          <a href="#">
-            {" "}
-            <button type="button" className="btn btn-outline-primary me-2 start-your-free-1" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-              30-Days Free Trial
-            </button>
-          </a>
-          {" "}
-          <button type="button" className="btn btn-primary book-a-demo-1" title="Schedule a Demo">
-            <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-              {"Book a Scout Demo  "}
-              <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-            </BookDemoLink>
-          </button>
-        </div>
-      </div>
+      <TrialBanner title="Simplify your Network Monitoring with Scout" lead="Affordable cloud intelligence at your fingertips" demo="Book a Scout Demo" points={[]} />
       <FeatureHighlights />
       </main>
       <SiteFooter />

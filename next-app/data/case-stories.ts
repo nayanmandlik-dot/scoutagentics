@@ -1,8 +1,8 @@
-/** What the ring shows. */
+/** How the result is shown. */
 type Ring =
-  | { from: number; to?: number; unit: string; about?: true } // a share: `from` is the solid arc, `to` (for a range) the softer one after it
-  | { from: number; noun: string } // one of something, e.g. 1 + "score": the circle is closed
-  | { text: string; arc?: number } // a figure that is shown as written
+  | { from: number; to?: number; unit: string; about?: true } // a share: `to` makes it a range
+  | { from: number; noun: string } // one of something, e.g. 1 + "score": counts up, then the word
+  | { text: string } // a figure that is shown as written
   | { check: true }; // no figure on the case study page: a tick
 
 export type CaseStory = {
@@ -19,8 +19,6 @@ export type CaseStory = {
   /** Small label above the title, and who said it. */
   tag?: string;
   by?: string;
-  /** Name under the result in the row of buttons; the title when left out. */
-  short?: string;
   facts?: { label: string; text: string }[];
   numbers?: { value: string; label: string }[];
 };
@@ -33,7 +31,7 @@ const tick = (result: string, label: string) => ({ result, label, ring: { check:
 /**
  * Every case study used in a "Proof that … works" section. Pages pick theirs by name.
  * Results come from the case study page each one links to. Where that page gives no figure, or says its figures still
- * need checking (ISO 42001, swarm agents), the ring shows a tick or what the card already said.
+ * need checking (ISO 42001, swarm agents), the story shows a tick or what the card already said.
  */
 export const CASES = {
   fortune200: {
@@ -185,9 +183,9 @@ export const CASES = {
 /** "Customer success stories" on the solution pages: quotes, so there is no picture or page of their own. */
 export const CUSTOMER_STORIES: CaseStory[] = [
   {
-    tag: 'CTO', by: 'Maria S. - CTO, Leading Financial Services Organization', short: 'Leading Financial Services Organization',
+    tag: 'CTO', by: 'Maria S. - CTO, Leading Financial Services Organization',
     title: '"The ROI was clear within weeks. Scout pays for itself by preventing just one major incident per quarter."',
-    result: '99.997%', label: 'Uptime maintained', ring: { text: '99.997%', arc: 99.997 },
+    result: '99.997%', label: 'Uptime maintained', ring: { text: '99.997%' },
     facts: [
       { label: 'Challenge', text: 'Required 99.99% uptime SLA with complex AWS infrastructure and compliance requirements.' },
       { label: 'Solution', text: "Deployed Scout's AWS-qualified monitoring with automated incident response workflows." },
@@ -195,7 +193,7 @@ export const CUSTOMER_STORIES: CaseStory[] = [
     numbers: [{ value: '$2.4M', label: 'Annual cost savings' }, { value: '100%', label: 'Compliance audit pass rate' }],
   },
   {
-    tag: 'VP of Engineering', by: 'James C. - VP of Engineering, Enterprise Technology Provider', short: 'Enterprise Technology Provider',
+    tag: 'VP of Engineering', by: 'James C. - VP of Engineering, Enterprise Technology Provider',
     title: '"Scout\'s AI capabilities transformed how we monitor our infrastructure. We catch issues before they impact customers."',
     ...less(75, 'Reduction in MTTR'),
     facts: [
@@ -205,9 +203,9 @@ export const CUSTOMER_STORIES: CaseStory[] = [
     numbers: [{ value: '$1.8M', label: 'Annual cost savings' }, { value: '50%', label: 'Fewer false alerts' }],
   },
   {
-    tag: 'Head of DevOps', by: 'Sarah J. - Head of DevOps, Global Retail Brand', short: 'Global Retail Brand',
+    tag: 'Head of DevOps', by: 'Sarah J. - Head of DevOps, Global Retail Brand',
     title: '"During Black Friday, Scout prevented three potential outages that would have cost us millions. It\'s our secret weapon."',
-    result: '99.95%', label: 'Uptime during Black Friday', ring: { text: '99.95%', arc: 99.95 },
+    result: '99.95%', label: 'Uptime during Black Friday', ring: { text: '99.95%' },
     facts: [
       { label: 'Challenge', text: 'Critical e-commerce platform experiencing frequent outages during peak shopping seasons, impacting revenue.' },
       { label: 'Solution', text: "Deployed Scout's real-time monitoring with automated scaling recommendations and proactive incident prevention." },
@@ -218,10 +216,10 @@ export const CUSTOMER_STORIES: CaseStory[] = [
 
 const landingNumbers = [{ value: '50%', label: 'Increase in Latency Time' }, { value: '45%', label: 'Increase in Operational Efficiency' }, { value: '35%', label: 'Increase in App Uptime' }];
 
-/** "Success Stories" on the advert landing pages. The ring repeats the figure in the title. */
+/** "Success Stories" on the advert landing pages. The result repeats the figure in the title. */
 export const LANDING_STORIES: CaseStory[] = [
   {
-    tag: 'Enhanced Efficiency', image: '/Images/case-ad-demo.png', short: 'Financial Firm',
+    tag: 'Enhanced Efficiency', image: '/Images/case-ad-demo.png',
     title: 'How Financial Firm reduced its Latency time by 50% in 6 months with Scout’s application manager',
     ...less(50, 'lower latency'),
     facts: [
@@ -231,7 +229,7 @@ export const LANDING_STORIES: CaseStory[] = [
     numbers: landingNumbers,
   },
   {
-    tag: 'Reduced Costs', image: '/Images/case-ad-demo2.png', short: 'SaaS company',
+    tag: 'Reduced Costs', image: '/Images/case-ad-demo2.png',
     title: 'A struggling SaaS company boosted app reliability by 40% in 5 months.',
     ...less(40, 'better app reliability'),
     facts: [
@@ -241,7 +239,7 @@ export const LANDING_STORIES: CaseStory[] = [
     numbers: landingNumbers,
   },
   {
-    tag: 'Seamless User Experience', image: '/Images/case-ad-demo3.png', short: 'Global E-Commerce Firm',
+    tag: 'Seamless User Experience', image: '/Images/case-ad-demo3.png',
     title: 'A Global E-Commerce Firm improved User Experience by 30% with Scout.',
     ...less(30, 'better user experience'),
     facts: [

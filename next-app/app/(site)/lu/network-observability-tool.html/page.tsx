@@ -5,9 +5,6 @@ import HubSpotForm from '../../../../components/forms/HubSpotForm';
 import LandingCaseStudies from '../../../../components/sections/LandingCaseStudies';
 import LandingFaq from '../../../../components/sections/LandingFaq';
 import LandingNavbar from '../../../../components/layout/LandingNavbar';
-import NetworkFirstStep from '../../../../components/sections/NetworkFirstStep';
-import NetworkFreeTrial from '../../../../components/sections/NetworkFreeTrial';
-import NetworkNextStep from '../../../../components/sections/NetworkNextStep';
 import RpiPromo from '../../../../components/sections/RpiPromo';
 import Testimonials from '../../../../components/sections/Testimonials';
 import WhyChooseScout from '../../../../components/sections/WhyChooseScout';
@@ -19,6 +16,7 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
+import TrialBanner from '../../../../components/sections/TrialBanner';
 
 export const metadata: Metadata = {
   title: 'AI-Driven Network Observability Tool',
@@ -101,7 +99,7 @@ export default function Page() {
         image="/Images/Ai-feature-ad2.svg"
         imageAlt="Monitoring Software"
       />
-      <NetworkFirstStep />
+      <TrialBanner title="Take Your First Step" lead={<>Experience <b>30 days</b> of <b>Fully Functional</b>, Free IT Monitoring</>} />
       <ProductFeature
         variant="Intelligent-Alerts"
         id="ai-Powered"
@@ -136,7 +134,7 @@ export default function Page() {
         image="/Images/Ai-feature-ad3.svg"
         imageAlt="IT Operations"
       />
-      <NetworkNextStep />
+      <TrialBanner title="Effortless & Risk-Free" lead={<>Your IT Infrastructure, Monitored Free for <b>30 days</b> Try Now!</>} />
       <ProductFeature
         variant="Intelligent-Alerts"
         id="Dashboards1"
@@ -172,7 +170,7 @@ export default function Page() {
         imageAlt="Smooth Operations"
         headerTag="div"
       />
-      <NetworkFreeTrial />
+      <TrialBanner title={<>Step Into <span>AI-Powered</span> IT Monitoring</>} lead={<>Fully functional for <b>30-Days.</b></>} />
       <WhyChooseScout />
       <LandingCaseStudies />
       <Testimonials />

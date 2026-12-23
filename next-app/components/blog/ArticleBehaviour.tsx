@@ -1,7 +1,9 @@
 'use client';
 
+import '../ds/network-dots.css';
 import { useEffect } from 'react';
 import { openBooking } from '../ds/booking';
+import { networkDots } from '../ds/network-dots';
 
 /** Makes the stored article HTML interactive: FAQ items, booking buttons and the contents list. */
 export default function ArticleBehaviour() {
@@ -36,6 +38,15 @@ export default function ArticleBehaviour() {
       const head = (e.target as Element).closest('.accordion-header');
       if (head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(head); }
     };
+    // The hook banners inside the article get the same moving dots as the ones on the pages.
+    const stopDots = [...article.querySelectorAll<HTMLElement>('.network-section')].map((banner) => {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'net-dots';
+      canvas.setAttribute('aria-hidden', 'true');
+      banner.prepend(canvas);
+      const stop = networkDots(canvas);
+      return () => { stop(); canvas.remove(); };
+    });
     article.addEventListener('click', onClick);
     article.addEventListener('keydown', onKey);
 
@@ -49,7 +60,7 @@ export default function ArticleBehaviour() {
     };
     spy();
     window.addEventListener('scroll', spy, { passive: true });
-    return () => { article.removeEventListener('click', onClick); article.removeEventListener('keydown', onKey); window.removeEventListener('scroll', spy); };
+    return () => { stopDots.forEach((stop) => stop()); article.removeEventListener('click', onClick); article.removeEventListener('keydown', onKey); window.removeEventListener('scroll', spy); };
   }, []);
   return null;
 }

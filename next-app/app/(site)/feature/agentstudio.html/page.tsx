@@ -6,7 +6,6 @@ import '../../../../components/agent-studio/fix-story.css';
 import BuildProblem from '../../../../components/agent-studio/BuildProblem';
 import ConnectedCanvas from '../../../../components/agent-studio/ConnectedCanvas';
 import ControlCheck from '../../../../components/agent-studio/ControlCheck';
-import FirstAgent from '../../../../components/agent-studio/FirstAgent';
 import Lifecycle from '../../../../components/agent-studio/Lifecycle';
 import SiteHeader from '../../../../components/ds/SiteHeader';
 import ContactModal from '../../../../components/modals/ContactModal';
@@ -19,6 +18,9 @@ import { BookDemoButton } from '../../../../components/ds/BookDemo';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
 import { CASES } from '../../../../data/case-stories';
+import HookBanner from '../../../../components/sections/HookBanner';
+import Icon from '../../../../components/ds/Icon';
+import DemoButton from '../../../../components/ds/DemoButton';
 
 export const metadata: Metadata = {
   title: 'Agent Studio Build & Govern AI Agents | Scout',
@@ -382,9 +384,15 @@ export default function Page() {
           title={<>Proof that <span>governed agents</span> work</>}
           lead="See how teams use Scout's Promise Engine to build, coordinate, and govern autonomous AI agents."
           stories={[CASES.multiAgents, CASES.agentDrift, CASES.swarm]}
-          ratio="1.86"
         />
-        <FirstAgent />
+        <HookBanner
+          title="Build your first agent today."
+          lead="Go from idea to a governed, production-ready agent — fast."
+          points={['Built by anyone', 'Governed by default', 'Production-ready']}
+        >
+          <DemoButton className="hkb-main">See Agent Studio in Action<Icon name="arrow" /></DemoButton>
+          <a href="/contact-us.html" className="hkb-more" title="Talk to an Expert">Talk to an Expert</a>
+        </HookBanner>
       </div>
       </main>
       <SiteFooter />

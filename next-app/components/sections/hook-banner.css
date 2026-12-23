@@ -1,0 +1,21 @@
+/* Every page's hook banner. The doubled class and the !important rules win over the older page stylesheets. */
+.hkb.hkb { position: relative; margin: 0; padding: clamp(64px, 6vw, 92px) 0 !important; }
+.hkb-box { position: relative; overflow: hidden; isolation: isolate; max-width: 1180px; margin-inline: auto; padding: clamp(44px, 4.4vw, 62px) 24px; border-radius: 28px; text-align: center; background: var(--hook-blue); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 36px 64px -42px rgba(0, 12, 22, .7); }
+.hkb.hkb :is(p, ul, li) { margin: 0; padding: 0; }
+.hkb.hkb h2 { max-width: 920px; margin: 0 auto !important; padding: 0; color: #f0f9ff !important; font: 500 clamp(32px, 4vw, 56px)/1.12 var(--sc-display) !important; letter-spacing: -.035em !important; text-align: center; text-wrap: balance; }
+.hkb.hkb h2 span { color: inherit !important; white-space: nowrap; }
+.hkb.hkb .hkb-kicker { margin-bottom: 14px; color: #8be9fb !important; font: 600 14px/1.5 var(--sc-text); letter-spacing: .08em; }
+.hkb.hkb .hkb-lead { max-width: 720px; margin: 12px auto 0; color: #d3e6ee !important; font: 400 17.5px/1.7 var(--sc-text); text-align: center; text-wrap: balance; }
+.hkb-lead b { font-weight: 600; color: #fff; }
+.hkb-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.hkb.hkb .hkb-acts > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin: 0; padding: 12px 30px; border: 0; border-radius: 14px; font: 600 16px/1.375 var(--sc-text); text-decoration: none !important; cursor: pointer; transition: box-shadow .3s, translate .3s, background-color .3s; }
+.hkb.hkb .hkb-acts > .hkb-main { background: var(--hook-white); color: #0b4a60 !important; box-shadow: var(--hook-glow); }
+.hkb.hkb .hkb-acts > .hkb-main:hover { background: #fff; box-shadow: var(--hook-glow-more); translate: 0 -2px; }
+.hkb.hkb .hkb-acts > .hkb-more { background: rgba(255, 255, 255, .06); color: #f0f9ff !important; box-shadow: inset 0 0 0 1px rgba(190, 232, 244, .45); }
+.hkb.hkb .hkb-acts > .hkb-more:hover { background: rgba(255, 255, 255, .13); box-shadow: inset 0 0 0 1px #8be9fb; translate: 0 -2px; }
+.hkb.hkb .hkb-acts > :focus-visible { outline: 3px solid #8be9fb !important; outline-offset: 4px; }
+.hkb-acts svg { width: 18px; height: 18px; }
+.hkb.hkb ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 26px; list-style: none; }
+.hkb.hkb li { display: flex; align-items: center; gap: 7px; color: #c3dae4 !important; font: 400 15.5px/1.5 var(--sc-text); } .hkb li::before { content: none !important; } .hkb li svg { width: 16px; height: 16px; color: #38d5f5; }
+@media (max-width: 599px) { .hkb-box { padding: 44px 18px; border-radius: 24px; } .hkb.hkb .hkb-acts > :is(button, a) { padding-inline: 20px; } }
+@media (prefers-reduced-motion: reduce) { .hkb-acts > * { transition: none !important; } }

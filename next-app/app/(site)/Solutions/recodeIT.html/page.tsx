@@ -18,6 +18,8 @@ import RecodeItFaq from '../../../../components/recodeit/RecodeItFaq';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
 import { CASES } from '../../../../data/case-stories';
+import HookBanner from '../../../../components/sections/HookBanner';
+import Icon from '../../../../components/ds/Icon';
 
 export const metadata: Metadata = {
   title: 'RecodeIT — Legacy Application Modernization | Scout',
@@ -182,31 +184,10 @@ export default function Page() {
           lead="Discover how teams use RecodeIT to understand legacy applications, identify performance improvement opportunities, and make informed decisions about their mainframe environments."
           stories={[CASES.monitoringCosts, CASES.hybrid, CASES.migration]}
         />
-        <section className="mit-cta">
-          <div className="container">
-            <div className="mit-cta-card">
-              <h2 className="mit-cta-heading">
-                {"See RecodeIT "}
-                <span className="mit-cta-accent">
-                  in action
-                </span>
-              </h2>
-              <p className="mit-cta-text">
-                Discover how RecodeIT can help your team understand, improve, and modernize your mainframe applications.
-              </p>
-              <div className="mit-cta-buttons">
-                <BookDemoButton type="button" className="btn mit-btn-primary" title="Book a 30-min Call">
-                  {"Schedule a Demo "}
-                  <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                </BookDemoButton>
-                {" "}
-                <a href="/contact-us.html" className="btn mit-btn-secondary" title="Talk to an Expert">
-                  Talk to an Expert
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HookBanner title="See RecodeIT in action" lead="Discover how RecodeIT can help your team understand, improve, and modernize your mainframe applications.">
+          <BookDemoButton type="button" className="hkb-main" title="Book a 30-min Call">Schedule a Demo<Icon name="arrow" /></BookDemoButton>
+          <a href="/contact-us.html" className="hkb-more" title="Talk to an Expert">Talk to an Expert</a>
+        </HookBanner>
         <RecodeItFaq />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n    {\n      \"@context\": \"https://schema.org\",\n      \"@type\": \"FAQPage\",\n      \"mainEntity\": [\n        {\n          \"@type\": \"Question\",\n          \"name\": \"What is RecodeIT?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT helps teams analyze legacy COBOL applications, understand dependencies, identify performance issues, and plan improvements.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How does RecodeIT help teams understand legacy code?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT provides code analysis, dependency mapping, application insights, and AI-assisted explanations to help developers understand existing applications.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Can RecodeIT help improve mainframe application performance?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Yes. RecodeIT helps analyze job logs, CPU usage, and database calls to identify recurring issues and performance improvement opportunities.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Does RecodeIT support COBOL code refactoring and conversion?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT helps teams analyze existing COBOL applications and plan upgrades, refactoring, and language conversion according to their business needs.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How does RecodeIT protect sensitive company data?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"RecodeIT uses file masking to remove sensitive information before AI processing. Its approach is designed to prevent raw company data from being sent to AI.\"\n          }\n        }\n      ]\n    }\n    " }} />
       </div>

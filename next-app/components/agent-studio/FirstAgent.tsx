@@ -1,9 +1,6 @@
 'use client';
 
 import './first-agent.css';
-import type { ReactNode } from 'react';
-import { openBooking } from '../ds/booking';
-import Icon from '../ds/Icon';
 
 const WIDTH = 470;
 const ICONS = {
@@ -25,19 +22,6 @@ const ICONS = {
 };
 export type Label = { icon: keyof typeof ICONS; text: string; width: number };
 
-/** Agent Studio: what people enter flows in on the left; what governs the agent leads to production on the right. */
-const IDEA: Label[] = [
-  { icon: 'person', text: 'Name', width: 106 },
-  { icon: 'text', text: 'Describe', width: 143 },
-  { icon: 'cube', text: 'Model and tone', width: 197 },
-  { icon: 'plug', text: 'Tools', width: 116 },
-];
-const PRODUCTION: Label[] = [
-  { icon: 'shield', text: 'Guardrails', width: 161 },
-  { icon: 'route', text: 'Traceability', width: 179 },
-  { icon: 'person', text: 'Owner', width: 116 },
-  { icon: 'play', text: 'Production', width: 161 },
-];
 const ROWS = [84, 214, 346, 476];
 
 /** Faint circuit lines behind the labels. */
@@ -75,46 +59,5 @@ export function Traces({ side, labels }: { side: 'left' | 'right'; labels: Label
         );
       })}
     </svg>
-  );
-}
-
-type Props = {
-  title?: ReactNode; lead?: ReactNode; action?: string; points?: string[]; left?: Label[]; right?: Label[];
-  /** Mid-page version: only the heading and one button, on a lower panel. */
-  short?: boolean;
-};
-
-/** Closing section with lines running in from both sides. Shared by Agent Studio (the defaults), Mission Control and Event Intelligence. */
-export default function FirstAgent({
-  title = <>Build your first<br />{' agent '}<span>today.</span></>,
-  lead = <>Go from idea to a governed, production-ready <span>agent — fast.</span></>,
-  action = 'See Agent Studio in Action',
-  points = ['Built by anyone', 'Governed by default', 'Production-ready'],
-  left = IDEA,
-  right = PRODUCTION,
-  short = false,
-}: Props) {
-  return (
-    <section className={short ? 'fx fx-short' : 'fx'} aria-labelledby="first-agent-title">
-      <div className="container">
-        <div className="fx-board">
-          <Traces side="left" labels={left} />
-          <Traces side="right" labels={right} />
-          <div className="fx-middle">
-            <h2 id="first-agent-title">{title}</h2>
-            {!short && <p className="fx-lead">{lead}</p>}
-            <div className="fx-actions">
-              <button type="button" className="fx-main" title="Book a 30-min Call" onClick={openBooking}>{action}<Icon name="arrow" /></button>
-              {!short && (
-                <a href="/contact-us.html" className="fx-expert" title="Talk to an Expert">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" /></svg>Talk to an Expert
-                </a>
-              )}
-            </div>
-            {!short && points.length > 0 && <ul className="fx-points">{points.map((point) => <li key={point}>{point}</li>)}</ul>}
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

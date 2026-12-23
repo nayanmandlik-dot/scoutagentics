@@ -1,0 +1,29 @@
+.k6-panel { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; min-height: 560px; padding: 64px 24px; border-radius: 36px; text-align: center; background: radial-gradient(46% 90% at 0 20%, rgba(18, 120, 150, .75), transparent), radial-gradient(46% 90% at 100% 80%, rgba(18, 120, 150, .6), transparent), linear-gradient(150deg, #083a4d, #06202e 50%, #062c3c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 46px 80px -40px rgba(0, 6, 12, .95); }
+/* words */
+.k6-say { position: relative; z-index: 1; pointer-events: none; } .k6-say :is(button, a, dialog) { pointer-events: auto; }
+.sc .k6 h2 { font-size: clamp(34px, 4.1vw, 58px); line-height: 1.16; } .sc .k6 h2 span { display: block; } .k6 .sc-lead { max-width: 460px; margin-inline: auto; color: #d3e6ee; text-wrap: balance; }
+.k6-do { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin-top: 30px; } .sc .k6-do .sc-btn { margin: 0; }
+.sc .k6-say ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 28px; font-size: 15px; line-height: 1.5; color: #b9d2dc; } .k6-say li { display: flex; align-items: center; gap: 7px; } .k6-say li svg { width: 16px; height: 16px; color: var(--teal); }
+.k6 dialog { text-align: left; }
+/* one unit (--u) scales the rings and everybody on them */
+.k6-stage { position: absolute; inset: 0; container-type: inline-size; } .k6-mid { --u: calc(100cqw / 1360); position: absolute; top: 50%; left: 50%; }
+.k6-rings svg { position: absolute; width: calc(1400 * var(--u)); height: calc(1400 * var(--u)); translate: -50% -50%; fill: none; stroke: rgba(120, 222, 244, .2); stroke-width: 1.2; } .sc .k6-rings .k6-turn { stroke: rgba(86, 218, 246, .75); stroke-width: 1.8; stroke-linecap: round; } .k6 .k6-dot { fill: #8be9fb; stroke: none; } .k6-rings .k6-small { display: none; }
+.sc .k6 .k6-team { position: absolute; top: 0; left: 0; } .k6-team li, .k6-target { --x: var(--wx); --y: var(--wy); --s: var(--ws); position: absolute; translate: calc(var(--x) * var(--u) - 50%) calc(var(--y) * var(--u) - 50%); } .k6-team li { width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); } .k6-team li[data-on] { z-index: 1; }
+.k6-team button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: none; font: inherit; cursor: pointer; }
+.k6-team img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: brightness(.68) saturate(1.7) contrast(1.05); box-shadow: 0 0 0 2px rgba(139, 233, 251, .35); transition: filter .5s, box-shadow .5s; }
+.k6-team [data-on] img { filter: none; box-shadow: 0 0 0 2px #8be9fb, 0 0 38px 4px rgba(56, 213, 245, .5); }
+.k6-team i { position: absolute; right: -4px; bottom: -2px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #04202c; scale: 0; transition: scale .3s; } .k6-team i svg { width: 14px; height: 14px; stroke-width: 3; } .k6-team [data-on] i { scale: 1; transition: scale .45s .55s cubic-bezier(.3, 1.6, .5, 1); }
+.k6-team span { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; padding: 6px 20px; background: radial-gradient(closest-side, rgba(5, 34, 47, .95) 45%, transparent); font-size: 13.5px; line-height: 1.35; white-space: nowrap; color: #c3dbe5; opacity: 0; pointer-events: none; text-shadow: 0 1px 8px #04161f, 0 0 14px #04161f; transition: opacity .25s; } .k6-team span b { display: block; font: 600 15.5px/1.3 var(--sc-display); color: #fff; } .k6-team [data-on] span { opacity: 1; transition: opacity .4s .45s; }
+.k6-target { width: calc(var(--s) * 1.62 * var(--u)); height: calc(var(--s) * 1.62 * var(--u)); overflow: visible; fill: none; stroke: #8be9fb; stroke-width: 1.4; stroke-linecap: round; transition: translate .95s cubic-bezier(.6, 0, .2, 1), width .95s, height .95s; pointer-events: none; } .k6-target > circle { stroke: rgba(139, 233, 251, .35); } .k6-target .k6-dot { r: 2.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .k6-turn { animation: k6-sway 26s ease-in-out infinite alternate; } .k6-back { animation-direction: alternate-reverse; animation-duration: 34s; } .k6-target g { animation: k6-spin 9s linear infinite; }
+  .k6-target g { transform-origin: 0 0; } .k6-panel:not([data-seen]) * { animation-play-state: paused; }
+}
+@keyframes k6-sway { from { rotate: -14deg; } to { rotate: 16deg; } } @keyframes k6-spin { to { rotate: 1turn; } }
+/* below 1260px the team stands in an arc above the words, with one name in its middle */
+@media (max-width: 1259px) {
+  .k6-panel { min-height: 0; padding: 372px 24px 60px; } .k6-mid { --u: 1.2px; top: 322px; } .k6-rings .k6-small { display: block; } .k6-rings .k6-wide { display: none; }
+  .k6-stage { height: 360px; mask-image: linear-gradient(#000 94%, transparent); } .k6-team li, .k6-target { --x: var(--sx); --y: var(--sy); --s: var(--sz); } .k6-rings { opacity: .9; }
+  .k6-team span { top: calc(50% - var(--y) * var(--u) - 40px); left: calc(50% - var(--x) * var(--u)); }
+}
+@media (max-width: 679px) { .k6-panel { padding: 288px 18px 44px; border-radius: 28px; } .k6-mid { --u: min(1px, 100cqw / 344); top: 240px; } .k6-stage { height: 270px; } .k6-team li:is(:nth-child(2), :nth-child(4), :nth-child(9), :nth-child(11)) { display: none; } .k6-do { flex-direction: column; align-items: center; } .sc .k6-say ul { display: grid; justify-content: center; } }

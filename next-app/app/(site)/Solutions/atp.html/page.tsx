@@ -9,7 +9,6 @@ import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
-import AgenticFuture from '../../../../components/atp/AgenticFuture';
 import DomainFan from '../../../../components/atp/DomainFan';
 import ReadinessCard from '../../../../components/atp/ReadinessCard';
 import RisingLine from '../../../../components/atp/RisingLine';
@@ -18,6 +17,8 @@ import TransformationHero from '../../../../components/atp/TransformationHero';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
 import { CASES } from '../../../../data/case-stories';
+import HookBanner from '../../../../components/sections/HookBanner';
+import Icon from '../../../../components/ds/Icon';
 
 export const metadata: Metadata = {
   title: 'Agentic Transformation Platform (ATP) | Scout',
@@ -174,9 +175,14 @@ export default function Page() {
           title={<>Proof that <span>agentic transformation</span> works</>}
           lead="See how teams go from idea to governed, production-ready AI with Scout."
           stories={[CASES.atScale, CASES.coty, CASES.publicSafety]}
-          ratio="16 / 9"
         />
-        <AgenticFuture />
+        <HookBanner
+          title="Ready to explore your agentic future?"
+          lead="Book a free Agentic Readiness Assessment and get a prioritized, data-driven roadmap to governed AI."
+        >
+          <BookDemoButton type="button" className="hkb-main" title="Book a Free Assessment">Book a Free Assessment<Icon name="arrow" /></BookDemoButton>
+          <a href="/contact-us.html" className="hkb-more" title="Talk to an Expert">Talk to an Expert</a>
+        </HookBanner>
       </div>
       </main>
       <SiteFooter />

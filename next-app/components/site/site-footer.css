@@ -1,5 +1,5 @@
 /*
- * Site footer: newsletter sign-up beside the latest articles, then logo and links, then the legal line. Every rule is scoped to
+ * Site footer: newsletter sign-up, then logo and links, then the legal line. Every rule is scoped to
  * .sf and sets its own margins, fonts and colours, so page stylesheets (Bootstrap, the old page CSS,
  * the blog) cannot change it. Text is 16px, column headings 19px, content at most 1440px wide.
  */
@@ -36,48 +36,38 @@
 	padding: 0 var(--sc-gutter, 40px);
 }
 
-/* ---------------------------------------------------------------- newsletter: sign-up and latest articles */
+/* ---------------------------------------------------------------- newsletter: text on the left, sign-up on the right */
 .sf-newsletter {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 56px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+	gap: clamp(32px, 6.5vw, 96px);
 	align-items: center;
 	overflow: hidden;
-	border: 1px solid var(--sf-line);
-	border-radius: 36px;
-	background: radial-gradient(60% 120% at 100% 50%, rgba(56, 213, 245, 0.3), transparent 70%), linear-gradient(140deg, #10394b, #0a2432);
+	padding: 40px 48px;
+	border-radius: 32px;
+	/* the two light curves on the right, then the blue behind them */
+	background:
+		url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 427 468'><defs><linearGradient id='a' x1='1' y1='.1' x2='.35' y2='.62'><stop stop-color='%2304607c' stop-opacity='.75'/><stop offset='1' stop-color='%2304607c' stop-opacity='0'/></linearGradient><linearGradient id='b' x1='1' y1='.2' x2='.1' y2='.9'><stop stop-color='%23046a86' stop-opacity='.6'/><stop offset='1' stop-color='%23046a86' stop-opacity='0'/></linearGradient></defs><path fill='url(%23a)' d='M415 0C340 45 300 108 190 165V468H262C340 452 390 410 427 360V0z'/><path fill='url(%23b)' d='M427 110C390 215 330 290 280 330 240 363 200 392 110 412V468H262C340 452 390 410 427 360z'/></svg>") right center / auto 100% no-repeat,
+		linear-gradient(97deg, #013e5d 0%, #003651 22%, #002b46 47%, #002b47 60%, #013b57 82%, #014665 100%);
 }
-.sf-signup { padding: 56px 0 56px 56px; }
-.sf .sf-issues { position: relative; height: 410px; }
-.sf-issues li { position: absolute; width: 276px; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.sf-issues li:nth-child(1) { z-index: 3; top: 80px; right: 26px; transform: rotate(8deg); }
-.sf-issues li:nth-child(2) { z-index: 2; top: 52px; left: 27%; transform: rotate(-1deg); }
-.sf-issues li:nth-child(3) { z-index: 1; top: 92px; left: 6px; transform: rotate(-9deg); }
-.sf .sf-issues a { display: block; overflow: hidden; border: 1px solid rgba(139, 233, 251, 0.4); border-radius: 22px; background: #0d2c3b; color: var(--sf-strong); box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.75); transition: border-color 0.3s; }
-.sf .sf-issues a:hover { border-color: #8be9fb; }
-.sf .sf-issues a:focus-visible { outline-offset: -4px; }
-.sf .sf-issues img { display: block; width: 100%; height: 156px; margin: 0; border-radius: 0; object-fit: cover; }
-.sf-issues span { display: block; padding: 18px 20px 22px; font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-/* The article you point at or tab to comes to the front */
-.sf-issues li:is(:hover, :focus-within) { z-index: 4; transform: translateY(-14px) rotate(0deg); }
 
 .sf .sf-newsletter-title {
 	color: var(--sf-strong);
-	font-size: clamp(30px, 3.1vw, 44px);
-	font-weight: 600;
+	font-size: clamp(30px, 3.3vw, 48px);
+	font-weight: 500;
 	line-height: 1.14;
 	letter-spacing: -0.036em;
 }
-.sf .sf-newsletter-desc { max-width: 50ch; margin-top: 14px; font-size: 17px; line-height: 1.65; text-wrap: pretty; }
-.sf-form { margin: 26px 0 0; padding: 0; background: none; border: 0; }
+.sf .sf-newsletter-desc { margin-top: 12px; color: #c4deee; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; text-wrap: pretty; }
+.sf-form { min-width: 0; margin: 0; padding: 0; background: none; border: 0; }
 .sf-form-row {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	padding: 6px;
-	border: 1px solid rgba(255, 255, 255, 0.28);
+	border: 1px solid rgba(214, 236, 247, 0.62);
 	border-radius: 50px;
-	background: rgba(7, 24, 35, 0.45);
+	background: #002a44;
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .sf-form-row:focus-within { border-color: var(--sf-accent); box-shadow: 0 0 0 4px rgba(56, 213, 245, 0.16); }
@@ -86,14 +76,14 @@
 .sf .sf-input {
 	display: block;
 	width: 100%;
-	height: 44px;
+	height: 54px;
 	margin: 0;
-	padding: 0 20px;
+	padding: 0 24px;
 	border: 0;
 	border-radius: 50px;
 	background: transparent;
 	color: #fff;
-	font: 400 16px/1.4 Manrope, Arial, sans-serif;
+	font: 400 18px/1.4 Manrope, Arial, sans-serif;
 	box-shadow: none;
 	outline: 0;
 }
@@ -101,14 +91,14 @@
 .sf .sf-input:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 99999s; }
 .sf .sf-button {
 	flex: 0 0 auto;
-	min-height: var(--sc-btn-h, 44px);
+	min-height: 54px;
 	margin: 0;
-	padding: var(--sc-btn-pad, 10px 16px);
+	padding: 10px 22px;
 	border: 0;
 	border-radius: 50px;
-	background: linear-gradient(135deg, #38d5f5, #1fb8e0);
+	background: #27d0f5;
 	color: #04202b;
-	font: 600 var(--sc-btn-font, 16px)/1.375 Manrope, Arial, sans-serif;
+	font: 600 18px/1.375 Manrope, Arial, sans-serif;
 	white-space: nowrap;
 	cursor: pointer;
 	transition: filter 0.2s ease, transform 0.2s ease;
@@ -120,15 +110,15 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
-	margin: 16px 0 0 6px;
-	color: var(--sf-text);
-	font-size: 16px;
+	margin: 18px 0 0 8px;
+	color: #d3e6f0;
+	font-size: 17px;
 	font-weight: 400;
 	line-height: 1.5;
 	cursor: pointer;
 }
-.sf .sf-consent input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--sf-accent); cursor: pointer; }
-.sf .sf-required { margin-left: 3px; color: #ffc2c2; }
+.sf .sf-consent input { flex: none; width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--sf-accent); cursor: pointer; }
+.sf .sf-required { margin-left: 3px; color: #fff; }
 .sf .sf-msg { margin: 8px 0 0 6px; color: #fff; }
 .sf .sf-msg:empty { display: none; }
 .sf .sf-msg-error { color: #ffc2c2; }
@@ -197,13 +187,6 @@
 .sf-copy { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 
 /* ---------------------------------------------------------------- responsive */
-@media (max-width: 1199px) {
-	.sf-newsletter { gap: 20px; }
-	.sf-signup { padding: 44px 0 44px 40px; }
-	.sf-issues li { width: 230px; }
-	.sf .sf-issues img { height: 130px; }
-	.sf-issues span { padding: 14px 16px 16px; font-size: 15px; }
-}
 @media (max-width: 1399px) {
 	.sf-main { grid-template-columns: repeat(5, auto); gap: 52px 40px; }
 	.sf-brand { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; }
@@ -215,28 +198,17 @@
 }
 @media (max-width: 899px) {
 	.sf { padding: 64px 0 28px; }
-	.sf-newsletter { grid-template-columns: minmax(0, 1fr); }
-	.sf-signup { padding: 40px 36px 0; }
-	.sf .sf-issues { height: 290px; }
-	.sf-issues li:nth-child(1) { top: 42px; right: 9%; }
-	.sf-issues li:nth-child(2) { top: 22px; left: 35%; }
-	.sf-issues li:nth-child(3) { top: 50px; left: 9%; }
+	.sf-newsletter { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px; }
 	.sf-main,
 	.sf-bottom { margin-top: 48px; }
 }
 @media (max-width: 599px) {
 	.sf { padding-top: 48px; }
-	.sf-newsletter { border-radius: 28px; }
-	.sf-signup { padding: 28px 20px 0; }
+	.sf-newsletter { gap: 18px; padding: 26px 20px; border-radius: 26px; }
 	.sf .sf-newsletter-desc { font-size: 16px; }
-	.sf-form { margin-top: 20px; }
-	.sf .sf-issues { height: 256px; }
-	.sf-issues li { width: 176px; }
-	.sf .sf-issues img { height: 98px; }
-	.sf-issues span { padding: 11px 13px 13px; font-size: 13.5px; }
-	.sf-issues li:nth-child(1) { top: 40px; right: 16px; }
-	.sf-issues li:nth-child(2) { top: 18px; left: 25%; }
-	.sf-issues li:nth-child(3) { top: 44px; left: 14px; }
+	.sf .sf-input { height: 44px; padding: 0 20px; font-size: 16px; }
+	.sf .sf-button { min-height: 44px; padding: 10px 16px; font-size: 16px; }
+	.sf .sf-consent { margin: 14px 0 0 6px; font-size: 16px; }
 	.sf-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
 	.sf-brand { display: block; }
 	.sf .sf-socials { margin-top: 22px; }
@@ -245,8 +217,12 @@
 	.sf .sf-link { display: inline-flex; align-items: center; min-height: 40px; line-height: 1.35; }
 }
 @media (max-width: 419px) {
-	.sf-form-row { flex-direction: column; align-items: stretch; padding: 8px; border-radius: 30px; }
-	.sf .sf-input { text-align: center; }
+	.sf .sf-input { padding: 0 6px 0 16px; }
+}
+@media (max-width: 359px) {
+	.sf .sf-input { padding-left: 12px; }
+	.sf .sf-input::placeholder { font-size: 14.5px; }
+	.sf .sf-button { padding-inline: 12px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.sf * { transition: none !important; }

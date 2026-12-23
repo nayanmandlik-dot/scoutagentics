@@ -9,7 +9,6 @@ export default function LandingCaseStudies() {
       title={<>Success <span>Stories</span></>}
       lead="Check out how Scout has helped Enterprises improve their Business Value"
       stories={LANDING_STORIES}
-      ratio="578 / 277"
       more={false}
     />
   );

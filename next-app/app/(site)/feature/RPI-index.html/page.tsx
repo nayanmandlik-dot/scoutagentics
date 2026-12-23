@@ -152,7 +152,6 @@ export default function Page() {
           title={<>Proof that <span>reliability scoring</span> works</>}
           lead="See how teams use Scout's Reliability Intelligence Index to unify metrics and prove business impact."
           stories={[CASES.msp, CASES.maintenance, CASES.telecom]}
-          ratio="16 / 9"
         />
         <FaqSection
           description="Get answers to common questions about Scout and our network monitoring platform."

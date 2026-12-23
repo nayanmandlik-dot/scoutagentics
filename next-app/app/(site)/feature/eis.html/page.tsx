@@ -241,7 +241,6 @@ export default function Page() {
           title={<>Proof that <span>event intelligence</span> works</>}
           lead="See how teams use Scout's Event Intelligence System to cut alert noise and prevent costly outages."
           stories={[CASES.fintech, CASES.onePlatform, CASES.alertNoise]}
-          ratio="16 / 9"
         />
         <FaqSplit lead="Get answers to common questions about Scout and our network monitoring platform." />
       </div>

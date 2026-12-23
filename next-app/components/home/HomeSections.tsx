@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { agents, capabilities, trust } from '../../data/home';
 import { CASES } from '../../data/case-stories';
 import BlogCards from '../sections/BlogCards';
+import HookBanner from '../sections/HookBanner';
 import LiveProof from '../sections/LiveProof';
 import DemoButton from '../ds/DemoButton';
 import Icon from '../ds/Icon';
@@ -14,18 +15,6 @@ import BuilderArt from './BuilderArt';
 export { default as Challenge } from './Challenge';
 export { default as Faq } from './HomeFaq';
 export { default as PromiseTheory } from './PromiseTheory';
-
-/** The crosshair from the Scout logo, used as the page's decorative motif. */
-function Crosshair({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`sc-cross ${className}`} viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
-      <circle cx="200" cy="200" r="190" strokeDasharray="2 9" className="sc-cross-spin" />
-      <circle cx="200" cy="200" r="140" />
-      <circle cx="200" cy="200" r="90" strokeDasharray="40 8" className="sc-cross-spin sc-cross-back" />
-      <path d="M200 0v70M200 330v70M0 200h70M330 200h70" />
-    </svg>
-  );
-}
 
 function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return <a className="sc-link" href={href}>{children}<Icon name="arrow" /></a>;
@@ -170,15 +159,8 @@ export const Insights = () => (
   />
 );
 
-export function Closing() {
-  return (
-    <section className="h-close">
-      <Crosshair />
-      <div className="sc-wrap" data-reveal="">
-        <h2>Take Control of Your AI</h2>
-        <p className="sc-lead">Transform your organization with governed AI that scales responsibly.</p>
-        <DemoButton>Schedule a Demo<Icon name="arrow" /></DemoButton>
-      </div>
-    </section>
-  );
-}
+export const Closing = () => (
+  <HookBanner title="Take Control of Your AI" lead="Transform your organization with governed AI that scales responsibly.">
+    <DemoButton className="hkb-main">Schedule a Demo<Icon name="arrow" /></DemoButton>
+  </HookBanner>
+);

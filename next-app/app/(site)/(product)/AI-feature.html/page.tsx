@@ -12,6 +12,8 @@ import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
 import FaqSection from '../../../../components/sections/FaqSection';
+import HookBanner from '../../../../components/sections/HookBanner';
+import Icon from '../../../../components/ds/Icon';
 
 export const metadata: Metadata = {
   title: 'AI-Powered Monitoring Features | Scout',
@@ -176,24 +178,12 @@ export default function Page() {
           </div>
         </section>
       </div>
-      <section className="transform-cta-section">
-        <div className="container-fluid">
-          <div className="container">
-            <div className="transform-cta-content">
-              <h2 className="transform-cta-heading">
-                AI-Driven Insights for More Intelligent IT Operations
-              </h2>
-              <p>
-                Utilize AI to assess IT performance, identify problems, and deliver insights that improve service reliability and efficiency.
-              </p>
-              <button type="button" className="btn transform-cta-btn" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                {"Get started now "}
-                <i className="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HookBanner
+        title={<><span>AI-Driven</span> Insights for More Intelligent IT Operations</>}
+        lead="Utilize AI to assess IT performance, identify problems, and deliver insights that improve service reliability and efficiency."
+      >
+        <button type="button" className="hkb-main" data-bs-toggle="modal" data-bs-target="#scrollableModal">Get started now<Icon name="arrow" /></button>
+      </HookBanner>
       <AiShowcase />
       <FaqSection
         id="FAQ"

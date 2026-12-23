@@ -19,6 +19,7 @@ import ReviewSteps from '../../../../components/healthcare/ReviewSteps';
 import StartPaths from '../../../../components/healthcare/StartPaths';
 import HomeFaq from '../../../../components/home/HomeFaq';
 import { CASES } from '../../../../data/case-stories';
+import HookBanner from '../../../../components/sections/HookBanner';
 
 export const metadata: Metadata = {
   title: 'Healthcare AI Agents Built for Human Oversight | Scout',
@@ -620,25 +621,13 @@ export default function Page() {
           lead="See how teams get complete visibility and control over their AI workforce and IT operations using Scout."
           stories={[CASES.fortune200, CASES.logistics, CASES.retailer]}
         />
-        <section className="hc-cta" id="healthcare-demo" aria-labelledby="hc-cta-heading">
-          <div className="container">
-            <div className="hc-cta-card">
-              <h2 className="hc-cta-heading" id="hc-cta-heading">
-                {"Explore a healthcare AI workflow "}
-                <span className="hc-hero-accent">
-                  with Scout
-                </span>
-              </h2>
-              <p className="hc-cta-text">
-                See how purpose-built agents can support clinical or revenue cycle teams while keeping professional judgment central.
-              </p>
-              <BookDemoButton type="button" className="btn hc-btn-primary" title="Book a 30-min Call">
-                {"Schedule a Healthcare AI Demo "}
-                <i className="fas fa-arrow-right" aria-hidden="true"></i>
-              </BookDemoButton>
-            </div>
-          </div>
-        </section>
+        <HookBanner
+          id="healthcare-demo"
+          title="Explore a healthcare AI workflow with Scout"
+          lead="See how purpose-built agents can support clinical or revenue cycle teams while keeping professional judgment central."
+        >
+          <BookDemoButton type="button" className="hkb-main" title="Book a 30-min Call">Schedule a Healthcare AI Demo<Icon name="arrow" /></BookDemoButton>
+        </HookBanner>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n    {\n      \"@context\": \"https://schema.org\",\n      \"@type\": \"FAQPage\",\n      \"mainEntity\": [{\n        \"@type\": \"Question\",\n        \"name\": \"What is Scout?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Scout is a governed agentic platform that helps organizations monitor IT environments, manage AI agents, improve operational reliability, and accelerate their transition to an agentic enterprise.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"What are AI agents in Scout?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Scout uses specialized AI agents to analyze data, identify issues, provide insights, and support automated workflows across different areas of IT and business operations.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"How does Scout help organizations adopt AI agents?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Scout helps organizations assess their readiness, identify high-value AI opportunities, build and deploy AI agents, and manage them across the enterprise.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"What is the Reliability Intelligence Index (RI²)?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"RI² is Scout's reliability metric that combines infrastructure and operational data into a unified score, helping teams understand system reliability and identify potential issues.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"What is Mission Control in Scout?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Mission Control provides a centralized environment for using and monitoring AI agents across teams, departments, and business functions.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"How does Scout support AI governance?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Scout provides governance capabilities, AI controls, oversight, and accountability mechanisms to help organizations operate AI agents in a controlled and responsible way.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"Can Scout integrate with existing IT monitoring tools?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Yes. Scout can work with existing monitoring and observability tools, allowing organizations to use their current infrastructure while adding AI-powered intelligence and automation.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"What is the Agentic Transformation Platform?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Scout's Agentic Transformation Platform provides ready-made AI agents and pre-built enterprise workflows for common IT operations. Users can select a pre-made agent or workflow, provide the required input or evidence, and run the analysis to review the results.\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"How can I get started with Scout?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"You can book a demo with Scout. Our team will reach out, provide a walkthrough, and guide you through the purchase and setup process\"\n        }\n      },{\n        \"@type\": \"Question\",\n        \"name\": \"Is Scout compliant with industry security and data standards?\",\n        \"acceptedAnswer\": {\n          \"@type\": \"Answer\",\n          \"text\": \"Yes. Scout is SOC 2 Type II certified, HIPAA compliant for healthcare-ready deployments, and recognized as an AWS Qualified Software Partner, reflecting its commitment to enterprise-grade security and compliance.\"\n        }\n      }]\n    }\n    " }} />
       </main>

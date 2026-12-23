@@ -1,5 +1,5 @@
 /*
- * Agent Studio closing section: "idea to production" panel. Scoped to .fx (avoid "panel" and "card" in class names: old page rules target them); the doubled .fx.fx and
+ * Panel with lines running in from both sides, used by the homepage's Promise Theory section. Scoped to .fx (avoid "panel" and "card" in class names: old page rules target them); the doubled .fx.fx and
  * the few !important rules are there to win over the older page stylesheets.
  */
 .fx.fx { container-type: inline-size; padding: 64px 0 104px !important; }
@@ -10,25 +10,14 @@
 .fx.fx h2 { color: var(--sc-ink) !important; font: 600 clamp(34px, 3.9vw, 56px)/1.17 var(--sc-display) !important; letter-spacing: -0.035em !important; }
 .fx.fx h2 span { color: var(--sc-teal-deep); }
 .fx.fx .fx-lead { margin-top: 20px; color: #cfe3ea; font-size: 18.5px; line-height: 1.7; }
-:is(.fx-lead span, .fx-whole) { white-space: nowrap; }
+.fx-lead span { white-space: nowrap; }
 .fx-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; margin-top: 30px; }
 .fx.fx .fx-main { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--sc-btn-h); margin: 0; padding: var(--sc-btn-pad); border: 0; border-radius: 99px; background: #fff; color: #071823; font: 600 var(--sc-btn-font)/1.375 var(--sc-text); cursor: pointer; box-shadow: 0 0 0 1px rgba(139, 233, 251, 0.6), 0 14px 34px -12px rgba(56, 213, 245, 0.55); transition: background-color 0.25s; }
 .fx.fx .fx-main:hover { background: #c9f5fd; }
 .fx-main svg { width: 19px; height: 19px; transition: transform 0.3s var(--sc-ease); }
 .fx-main:hover svg { transform: translateX(4px); }
-.fx.fx .fx-expert { display: inline-flex; align-items: center; gap: 9px; min-height: var(--sc-btn-h); color: #fff !important; font: 600 var(--sc-btn-font)/1.375 var(--sc-text); text-decoration: none !important; transition: color 0.2s; }
-.fx.fx .fx-expert:hover { color: var(--sc-teal-deep) !important; }
-.fx-expert svg { width: 20px; height: 20px; fill: none; stroke: var(--sc-teal-deep); stroke-width: 1.8; stroke-linejoin: round; }
-.fx :is(.fx-main, .fx-expert):focus-visible { outline: 3px solid var(--sc-teal-deep) !important; outline-offset: 4px; border-radius: 99px; }
-.fx.fx .fx-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; margin-top: 30px; list-style: none; }
-.fx.fx .fx-points li { color: #b3cbd5; font-size: 16px; line-height: 1.6; }
-.fx-points li + li::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 14px; border-radius: 50%; background: #56a9bd; vertical-align: middle; }
+.fx .fx-main:focus-visible { outline: 3px solid var(--sc-teal-deep) !important; outline-offset: 4px; border-radius: 99px; }
 
-/* mid-page version: heading and one button */
-.fx-short.fx-short { padding: 88px 0 !important; }
-.fx-short .fx-board { min-height: 440px; }
-.fx-short .fx-middle { width: min(620px, 100%); }
-.fx-short.fx-short h2 { font-size: clamp(29px, 3.1vw, 44px) !important; line-height: 1.2 !important; text-wrap: balance; }
 
 /* circuit artwork: fades out before it reaches the text */
 .fx-art { --fade: 90deg, #000 58%, transparent 88%; position: absolute; z-index: -1; top: 0; width: auto; height: 100%; aspect-ratio: 470 / 560; overflow: visible; fill: none; stroke: #7fdcf2; stroke-linecap: round; stroke-linejoin: round; -webkit-mask: linear-gradient(var(--fade)); mask: linear-gradient(var(--fade)); }
@@ -57,11 +46,6 @@
 	.fx.fx .fx-lead { font-size: 16.8px; }
 	.fx-actions { gap: 10px; margin-top: 24px; }
 	.fx.fx .fx-main { width: 100%; }
-	.fx.fx .fx-points { gap: 2px 20px; margin-top: 20px; }
-	.fx.fx .fx-points li { font-size: 15px; }
-	.fx-points li + li::before { display: none; }
 }
 @media (max-width: 767px) { .fx.fx { padding: 32px 0 72px !important; } }
-@media (max-width: 1180px) { .fx-short.fx-short { padding: 72px 0 !important; } .fx-short .fx-board { min-height: 0; } }
-@media (max-width: 680px) { .fx-short.fx-short { padding: 56px 0 !important; } }
 @media (prefers-reduced-motion: no-preference) { .fx-pulse { animation: fx-pulse 5.2s linear infinite; } @keyframes fx-pulse { to { stroke-dashoffset: -1.05; } } }

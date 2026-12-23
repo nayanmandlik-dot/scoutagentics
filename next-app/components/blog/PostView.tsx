@@ -1,3 +1,4 @@
+import '../ds/network-dots.css';
 import { allPosts, type Post, postUrl, taxonomy, termUrl } from '@/lib/blog';
 import Icon from '../ds/Icon';
 import TrialButton from '../ds/TrialButton';
