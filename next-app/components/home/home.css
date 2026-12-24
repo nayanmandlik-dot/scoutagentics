@@ -177,7 +177,7 @@
 .sc .h-builder-grid .is-on { border-color: #38d5f5; background: rgba(56, 213, 245, 0.13); color: #fff; }
 .h-builder-grid .is-on .sc-icon { margin-left: 0; color: #38d5f5; }
 .sc .h-builder-grid .is-off { margin-top: 8px; color: #a9c0cb; }
-.sc .h-builder-go { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 12px; background: var(--sc-btn); color: var(--sc-btn-text); font-weight: 600; }
+.sc .h-builder-go { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: var(--sc-btn-round); background: var(--sc-btn); color: var(--sc-btn-text); font-weight: 600; }
 .h-builder-type { overflow: hidden; padding-right: 3px; border-right: 2px solid #38d5f5; }
 
 /* picture: the Rising steps from the Event Intelligence page (components/eis/what-is.css), on the same dotted glow */

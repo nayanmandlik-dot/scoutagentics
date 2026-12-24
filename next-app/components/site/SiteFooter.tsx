@@ -1,5 +1,4 @@
 import './site-footer.css';
-import { trust } from '../../data/home';
 import { brandSocials, columns, copyright, logo, newsletter, tagline, type Social } from './footer-data';
 import SiteNewsletterForm from './SiteNewsletterForm';
 
@@ -55,16 +54,7 @@ export default function SiteFooter() {
                 {brandSocials.map((s) => <li key={s.label}><SocialLink social={s} /></li>)}
               </ul>
             </div>
-            {groups.slice(0, 2).map((column) => <Column key={column.title} column={column} />)}
-            <div className="sf-last">
-              {groups.slice(2).map((column) => <Column key={column.title} column={column} />)}
-              <ul className="sf-badges" aria-label="Certifications">
-                {trust.slice(0, 3).map(({ title, text, image, href }) => {
-                  const badge = <img src={image} alt={`${title}, ${text}`} loading="lazy" />;
-                  return <li key={title}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{badge}</a> : badge}</li>;
-                })}
-              </ul>
-            </div>
+            {groups.map((column) => <Column key={column.title} column={column} />)}
           </div>
 
           <div className="sf-bottom">

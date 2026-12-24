@@ -28,7 +28,7 @@ export const contactFormCss = [
   ".hs-button.primary, input[type=submit].hs-button {",
   "  background: #0C6983 !important;",
   "  border: none !important;",
-  "  border-radius: 40px !important;",
+  "  border-radius: 50px !important;",
   "  color: #ffffff !important;",
   "  font-weight: 600 !important;",
   "  padding: 12px 28px !important;",

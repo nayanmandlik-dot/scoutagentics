@@ -102,7 +102,7 @@ Every page uses the Scout design system.
 - Font: Manrope for headings (600/700) and text (400), set by `--sc-display` and `--sc-text` in `scout.css`. The Agent Builder screen keeps Red Hat Text to match its reference picture.
 - Text: one scale everywhere, `--t-title`, `--t-head`, `--t-sub`, `--t-card` and `--t-small` in `scout.css`, the same as on thinkitive.com. The rules at the end of `scout.css` win over sizes in section files. The homepage hero, buttons, small labels and text inside product pictures are left out.
 - Space above and below sections: one value everywhere, `--sc-space` in `scout.css`, the same as on thinkitive.com (50px on phones, 84px at 1440, 100px from 1920). The rules at the end of `scout.css` win over paddings in section files, so a new section needs none of its own. The first section keeps its own top space for the floating header; thin strips and breadcrumb rows are left out.
-- Buttons: one size everywhere (44px high, 10px 16px padding, 14 to 16px text, full width on phones), set by `--sc-btn-h`, `--sc-btn-pad` and `--sc-btn-font` in `scout.css`.
+- Buttons: one size everywhere (44px high, 10px 16px padding, 14 to 16px text, full width on phones), set by `--sc-btn-h`, `--sc-btn-pad` and `--sc-btn-font` in `scout.css`, with 50px corners from `--sc-btn-round`.
 - Case study summary (`.cs-shortdesc`): text and picture share one height. Add `cs-long` when the text is much longer than the picture, `cs-short` when it is much shorter.
 - Healthcare page, four agents: names in `AGENTS` in the page file, cards below them in the same order, switching in `components/healthcare/AgentTabs.tsx`.
 - Healthcare page, governance card: `components/healthcare/ReviewSteps.tsx` (steps at the top of the file).
