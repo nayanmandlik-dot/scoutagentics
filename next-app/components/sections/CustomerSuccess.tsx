@@ -1,4 +1,4 @@
-import { CUSTOMER_STORIES } from '../../data/case-stories';
+import { CUSTOMER_STORIES } from '../../data/proof-stories';
 import LiveProof from './LiveProof';
 
 /** "Customer success stories" on the solution pages. */

@@ -15,7 +15,7 @@ import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 
 export const metadata: Metadata = {
   title: 'Reliability Intelligence Index (RI²) | Scout Agentics',

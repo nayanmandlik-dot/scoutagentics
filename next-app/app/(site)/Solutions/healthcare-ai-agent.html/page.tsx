@@ -18,7 +18,7 @@ import LiveProof from '../../../../components/sections/LiveProof';
 import ReviewSteps from '../../../../components/healthcare/ReviewSteps';
 import StartPaths from '../../../../components/healthcare/StartPaths';
 import HomeFaq from '../../../../components/home/HomeFaq';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 import HookBanner from '../../../../components/sections/HookBanner';
 
 export const metadata: Metadata = {

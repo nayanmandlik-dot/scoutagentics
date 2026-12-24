@@ -1,5 +1,6 @@
 import { postUrl, type WpPost } from '@/lib/wordpress';
 import { img } from './images';
+import Views from './Views';
 
 const line = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -17,6 +18,7 @@ export default function PostRow({ post, eager = false }: { post: WpPost; eager?:
         <p className="b-row-meta">
           {post.author && <span><svg {...line}><circle cx="12" cy="8.500" r="3.800" /><path d="M4.500 20c1.300-3.800 4.200-5.500 7.500-5.500s6.200 1.700 7.500 5.500" /></svg>{post.author.name}</span>}
           <span><svg {...line}><circle cx="12" cy="12" r="8.500" /><path d="M12 7.500V12l3 2" /></svg><time dateTime={post.published}>{post.dateText}</time></span>
+          <Views count={post.views} />
           <span>{post.minutes} min read</span>
         </p>
         <h2><a href={url}>{post.title}</a></h2>

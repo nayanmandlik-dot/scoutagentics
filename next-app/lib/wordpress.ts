@@ -8,12 +8,14 @@
 // Next.js keeps serving the last good page instead of replacing it with an empty or "not found" one.
 
 export const WP_API = (process.env.WP_API_BASE ?? 'https://www.scoutagentics.com/blog/wp-json/wp/v2').replace(/\/+$/, '');
+/** The REST API root (…/wp-json), for routes outside wp/v2. */
+export const WP_ROOT = WP_API.replace(/\/wp\/v2$/, '');
 export const SITE = 'https://www.scoutagentics.com';
 export const REVALIDATE = 300;
 export const WP_TAG = 'wordpress';
 
 /** Posts per page on the blog home and the category, tag and author lists. */
-export const PAGE_SIZE = 10;
+export const PAGE_SIZE = 3;
 
 export type ArchiveKind = 'category' | 'tag' | 'author';
 
@@ -26,6 +28,8 @@ export type WpPost = {
   date: string; modified: string; published: string; updated: string; dateText: string; minutes: number;
   author?: WpAuthor; categories: WpTerm[]; tags: WpTerm[];
   image?: WpImage; hideImage: boolean;
+  /** Times the post has been read, from the theme's counter; missing until the WordPress plugin exposes it. */
+  views?: number;
 };
 
 /* ------------------------------------------------------------------ fetching */
@@ -91,6 +95,7 @@ type RawPost = {
   id: number; slug: string; date: string; modified: string; date_gmt: string; modified_gmt: string;
   title: { rendered: string }; excerpt: { rendered: string }; content: { rendered: string };
   meta?: { cybocfi_hide_featured_image?: string };
+  views?: number;
   _embedded?: { author?: RawAuthor[]; 'wp:featuredmedia'?: RawMedia[]; 'wp:term'?: RawTerm[][] };
 };
 
@@ -147,6 +152,7 @@ function post(raw: RawPost): WpPost {
     tags: terms.filter((t) => t.taxonomy === 'post_tag').map(term),
     image: image(embedded['wp:featuredmedia']?.[0], title),
     hideImage: raw.meta?.cybocfi_hide_featured_image === 'yes',
+    views: typeof raw.views === 'number' ? raw.views : undefined,
   };
 }
 
@@ -216,7 +222,7 @@ export type HeadTags = { title?: string; description?: string };
  */
 export async function rankMathHead(url: string): Promise<HeadTags> {
   try {
-    const api = WP_API.replace(/\/wp\/v2$/, '/rankmath/v1/getHead');
+    const api = `${WP_ROOT}/rankmath/v1/getHead`;
     const res = await fetch(`${api}?url=${encodeURIComponent(url)}`, { next: { revalidate: REVALIDATE, tags: [WP_TAG] } });
     if (!res.ok) return {};
     const { head } = (await res.json()) as { head?: string };

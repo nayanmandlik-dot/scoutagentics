@@ -20,7 +20,7 @@ import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoLink } from '../../../../components/ds/BookDemo';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 
 export const metadata: Metadata = {
   title: 'Event Intelligence Platform | Scout',

@@ -1,4 +1,4 @@
-import { LANDING_STORIES } from '../../data/case-stories';
+import { LANDING_STORIES } from '../../data/proof-stories';
 import LiveProof from './LiveProof';
 
 /** "Success Stories" on the advert landing pages. */

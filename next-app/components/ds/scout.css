@@ -269,27 +269,18 @@ body:has(.sc-sheet[open], .sc-dialog[open]) { overflow: hidden; }
 .h-page > section:nth-child(even of section),
 .pg.pg-page > :is([class*="-dark-wrap"], [class*="-page-bg"], .doc-bg-wrap, .assessment-bg-wrap) > section:nth-child(even of section) { background: var(--sc-sweep-back) !important; }
 .pg.pg-page > .err-hero, main:has(.sga-intro) { background: var(--sc-sweep) !important; }
-/* the case study list is a plain container after its heading section */
-.pg.pg-page > .cs-page-bg > .container { margin-block: 0 !important; padding-block: 64px !important; border-image: var(--sc-sweep-back) fill 0 / 0 / 0 var(--sc-bleed); }
+/* the case study list: one continuous background behind the heading and the cards, no seam between them */
+.pg.pg-page.pg-page > .cs-page-bg { background: var(--sc-sweep) !important; }
+.pg.pg-page.pg-page > .cs-page-bg > section { background: none !important; }
+.pg.pg-page > .cs-page-bg > .container { margin-block: 0 !important; padding-block: 24px 64px !important; }
 
 /* Articles: one sweep for the page */
 .pg-article.pg-article { background: var(--sc-sweep) !important; }
-/* Case studies: the title, the summary and every chapter are full-width bands */
-.pg-article.pg-article:has(.cs-page-bg) { background: var(--sc-shade-dark) !important; overflow-x: clip; }
-.pg-article .cs-page-bg { position: relative; isolation: isolate; background: none !important; }
-.pg-article .cs-page-bg :is(.cs-hero-zone, .cs-hero-band, .dashboard-title) { position: relative; }
-.pg-article .cs-page-bg :is(.cs-hero-zone, .cs-hero-band, .dashboard-title)::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--band, var(--sc-sweep)); }
-.pg-article .cs-page-bg :is(.cs-hero-zone, .cs-hero-band)::before { top: -140px; bottom: -64px; }
-.pg-article.pg-article .cs-page-bg .Dashboard-overview-section { margin-top: 64px; }
-.pg-article.pg-article .cs-page-bg .Dashboard-overview-section:has(.cs-shortdesc) { margin-top: 128px; }
-.pg-article.pg-article .cs-page-bg .dashboard-title.dashboard-title { max-width: none; margin-bottom: 0; }
-.pg-article.pg-article .cs-page-bg .dashboard-title:not(.cs-shortdesc) { padding-block: 64px !important; border-top: 0; }
-.pg-article.pg-article .cs-page-bg .cs-shortdesc { margin-bottom: 64px !important; }
-.pg-article .cs-page-bg .cs-shortdesc::before { inset-block: -64px; }
-.pg-article .cs-page-bg .dashboard-title:nth-child(odd of .dashboard-title) { --band: var(--sc-sweep-back); }
-.pg-article .cs-page-bg .Dashboard-overview-section > .container > b .dashboard-title:nth-child(odd of .dashboard-title) { --band: var(--sc-sweep-back); }
-.pg-article:not(:has(.mobile-align)) .cs-page-bg .dashboard-title:last-child::before { bottom: -96px; }
+/* Case studies: one continuous background behind the title, the summary and every chapter, no bands or dividing lines */
+.pg-article.pg-article:has(.cs-page-bg) { background: var(--sc-sweep) !important; overflow-x: clip; }
+.pg-article .cs-page-bg { position: relative; background: none !important; }
 .pg-article.pg-article .cs-page-bg .mobile-align { margin-top: 0; }
+/* The rest of the case study layout (title card, article, share buttons, related case studies) is in components/sections/case-study.css */
 
 /* Light pages: pricing, comparison, landing pages and the blog */
 .pg.pg-page:not(:has(> :is([class*="-dark-wrap"], [class*="-page-bg"], .doc-bg-wrap, .assessment-bg-wrap, .err-hero))) > section { background: var(--sc-day) !important; }

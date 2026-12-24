@@ -1,0 +1,68 @@
+/*
+ * Case study pages, laid out like the axonadhd.com case studies: a title card with the actions, the article in one column,
+ * share buttons, then three related case studies. Pictures keep this site's own treatment (overview text beside its picture).
+ * The doubled .pg-article and !important hold against public/site/css/pages.css, which loads after this file.
+ */
+
+/* ---- Title: centred on the page, no box; a title that fits the width stays on one line, a longer one wraps into balanced lines */
+.pg-article.pg-article .cs-page-bg .cs-hero-card { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: none; margin: 24px auto 0; padding: clamp(16px, 2vw, 28px) 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.pg-article.pg-article .cs-page-bg .cs-hero-card > * { margin: 0; }
+.pg-article.pg-article .cs-page-bg .cs-hero-card .cs-title { max-width: none; font-size: clamp(28px, 3.3vw, 46px) !important; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+.pg-article.pg-article .cs-page-bg .cs-hero-card .cs-subtitle { max-width: 62ch; margin-inline: auto; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; color: var(--sc-body); text-wrap: balance; }
+.pg-article.pg-article .cs-page-bg .cs-hero-card .case-study-published-date { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 500; color: var(--sc-body); }
+.cs-hero-card .case-study-published-date svg { width: 17px; height: 17px; fill: none; stroke: var(--sc-teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.cs-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 6px !important; }
+.pg-article.pg-article .cs-actions .cs-tour-btn { margin: 0; }
+.cs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--sc-btn-h); padding: var(--sc-btn-pad); border: 1px solid rgba(139, 233, 251, 0.38); border-radius: 99px; background: var(--sc-quiet); color: var(--sc-ink); font: 600 var(--sc-btn-font)/1.375 var(--sc-text); white-space: nowrap; cursor: pointer; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+.cs-btn:hover { border-color: var(--sc-teal); background: var(--sc-tint); color: var(--sc-teal-deep); }
+.cs-btn:focus-visible, .cs-share-btn:focus-visible { outline: 2px solid var(--sc-teal-deep); outline-offset: 2px; }
+.cs-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cs-btn-icon { width: var(--sc-btn-h); padding: 0; }
+.cs-btn-stop:hover { border-color: #f87171; background: rgba(248, 113, 113, 0.12); color: #fca5a5; }
+.cs-player { display: inline-flex; align-items: center; gap: 8px; }
+.cs-player-status { margin-left: 4px; font-size: 14px; color: var(--sc-body); }
+
+/* ---- Article: one column, a heading above its text */
+.pg-article.pg-article .cs-page-bg .Dashboard-overview-section { margin-top: clamp(40px, 5vw, 64px); }
+.pg-article.pg-article .cs-page-bg .dashboard-title:not(.cs-shortdesc) { display: block; max-width: none; margin: 0 0 40px; padding: 0 !important; border-top: 0; }
+.pg-article.pg-article .cs-page-bg .dashboard-title > :is(p, ul, ol) { max-width: none; }
+.pg-article.pg-article .cs-page-bg .dashboard-title h2 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 27px) !important; }
+.pg-article.pg-article .cs-page-bg .Dashboard-overview-section :is(p, li) { font-size: 17px; line-height: 1.75; }
+.pg-article.pg-article .cs-page-bg .Dashboard-overview-section > .container > :last-child { margin-bottom: 0 !important; }
+/* the overview sits on the page beside its picture, as before */
+.pg-article.pg-article .cs-page-bg .cs-shortdesc { margin-bottom: 48px !important; padding: 0 !important; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.pg-article.pg-article .cs-page-bg .cs-shortdesc .sd-img { border-radius: 18px; }
+.pg-article.pg-article .cs-page-bg .Dashboard-overview-section img:not(.sd-img, li img, td img) { width: 100%; max-width: 800px; margin: 24px auto; }
+.pg-article.pg-article .cs-page-bg .table-responsive { border: 1px solid var(--sc-line); }
+
+/* ---- Share buttons */
+.cs-share { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(48px, 6vw, 72px); }
+.pg-article.pg-article .cs-share-label { margin: 0; font: 600 16px/1.4 var(--sc-display); color: var(--sc-ink); }
+.cs-share-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cs-share-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 1px solid transparent; border-radius: 50%; color: #fff !important; cursor: pointer; transition: translate 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.cs-share-btn:hover { translate: 0 -2px; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.6); }
+.cs-share-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cs-share-copy { border-color: var(--sc-edge); background: rgba(255, 255, 255, 0.1); }
+.cs-share-copy:hover { background: rgba(255, 255, 255, 0.18); }
+.cs-share-fb { background: #4080ff; } .cs-share-fb:hover { background: #2668e6; }
+.cs-share-li { background: #238cc8; } .cs-share-li:hover { background: #1b72a5; }
+.cs-share-x { border-color: rgba(255, 255, 255, 0.22); background: #000; } .cs-share-x:hover { background: #1f1f1f; }
+.cs-share-status { min-height: 20px; font-size: 14px; color: var(--sc-teal-deep); }
+
+/* ---- Explore More: three related case studies, the same cards as the Case Studies page */
+.cs-explore { margin-top: clamp(40px, 5vw, 64px); }
+.pg-article.pg-article .cs-explore-head { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: clamp(28px, 3vw, 40px); text-align: center; }
+.pg-article.pg-article .cs-explore-head h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px) !important; }
+.pg-article.pg-article .cs-explore-head p { max-width: 640px; margin: 0; font-size: 17px; line-height: 1.6; }
+.pg-article.pg-article .cs-explore .hcb-card h3 { margin: 14px 0 0; font-size: clamp(18px, 1.4vw, 20px) !important; line-height: 1.38; }
+.pg-article.pg-article .cs-explore .hcb-card h3 a { text-decoration: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .cs-share-btn:hover { translate: none; } }
+@media (max-width: 599px) {
+	.pg-article.pg-article .cs-page-bg .cs-hero-card { padding: 12px 0 0; }
+	.cs-actions { flex-direction: column; align-items: stretch; width: 100%; }
+	.cs-actions > :is(.cs-btn, .cs-tour-btn) { width: 100%; }
+	.cs-player { justify-content: center; }
+	.pg-article.pg-article .cs-page-bg .Dashboard-overview-section :is(p, li) { font-size: 16px; }
+}

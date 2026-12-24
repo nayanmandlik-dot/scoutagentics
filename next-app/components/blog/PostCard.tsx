@@ -10,7 +10,7 @@ const line = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strok
  */
 export default function PostCard({ post, compact = false, eager = false }: { post: WpPost; compact?: boolean; eager?: boolean }) {
   const category = post.categories[0];
-  const sizes = compact ? '(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 350px' : '(max-width: 699px) 100vw, (max-width: 899px) 50vw, 464px';
+  const sizes = compact ? '(max-width: 1099px) 50vw, 350px' : '(max-width: 699px) 100vw, (max-width: 899px) 50vw, 464px';
   return (
     <a href={postUrl(post.slug)} className="sc-card b-card" data-reveal="">
       <span className="b-media">{post.image && img(post.image, { sizes, eager })}</span>
