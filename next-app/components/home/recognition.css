@@ -1,0 +1,29 @@
+/* Home page: the Gartner Cool Vendor 2026 banner. */
+.gcv { padding-block: clamp(56px, 6vw, 88px); background: linear-gradient(90deg, var(--sc-shade-dark), #093647 50%, var(--sc-shade-dark)); }
+.gcv-box { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); align-items: center; max-width: 1200px; margin-inline: auto; border-radius: 30px; background: radial-gradient(46% 90% at 80% 50%, rgba(123, 230, 251, .3), transparent), radial-gradient(50% 90% at 0 0, rgba(38, 116, 190, .4), transparent), linear-gradient(112deg, #0b3557, #0b5a72 58%, #137f92); box-shadow: inset 0 0 0 1px rgba(190, 236, 247, .2), 0 44px 80px -48px #000; }
+.gcv-words { padding: clamp(40px, 4.4vw, 64px) 0 clamp(40px, 4.4vw, 64px) clamp(32px, 4.4vw, 64px); }
+.sc .gcv .sc-kicker { margin-bottom: 14px; color: #9be7f7; }
+.sc .gcv h2 { font-size: clamp(29px, 3.1vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; color: #f0f9ff; } .sc .gcv h2 span { display: block; color: #7be6fb; }
+.gcv-words p { font-size: 17.5px; line-height: 1.68; color: #d6e8ef; text-wrap: pretty; }
+.sc .gcv .gcv-report { margin: 16px 0 12px; font-weight: 600; line-height: 1.5; color: #f0f9ff; }
+.gcv small { display: block; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(190, 236, 247, .24); font-size: 14px; line-height: 1.5; color: #c0d9e2; }
+
+/* the award: a glass disc inside a ring of fine marks, with one light travelling round it */
+.gcv-badge { display: grid; place-items: center; padding: 40px 48px 40px 24px; }
+.gcv-award { container-type: inline-size; position: relative; width: min(344px, 100%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(150, 238, 255, .34) 62%, transparent); }
+.gcv-award > * { position: absolute; border-radius: 50%; }
+.gcv-ticks { inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(225, 249, 255, .62); stroke-width: 2.4; stroke-dasharray: .1 .9; stroke-dashoffset: -.5; }
+.gcv-light { inset: 6.5%; background: conic-gradient(rgba(190, 240, 252, .22) 40%, #7be6fb 78%, #fff 97%, rgba(190, 240, 252, .22)); -webkit-mask-image: radial-gradient(closest-side, transparent 97.6%, #000 98.2%); mask-image: radial-gradient(closest-side, transparent 97.6%, #000 98.2%); }
+.gcv-disc { inset: 10.5%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.1; color: #f0f9ff; background: radial-gradient(90% 70% at 50% 0, rgba(123, 230, 251, .3), transparent 70%), linear-gradient(160deg, #0d4263, #06202f 72%); box-shadow: inset 0 1px 0 rgba(235, 252, 255, .55), inset 0 0 0 1px rgba(190, 236, 247, .2), 0 30px 50px -26px rgba(0, 16, 30, .9); }
+.gcv-disc span { font-size: max(14px, 5.2cqi); font-weight: 600; color: #c6ecf6; } .gcv-disc sup { font-size: .55em; line-height: 0; }
+.gcv-disc b { margin: 3cqi 0 1.4cqi; font-size: 10.6cqi; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; }
+.gcv-disc em { font-size: 15cqi; font-style: normal; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: #7be6fb; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.gcv-light { animation: gcv-turn 14s linear infinite; }
+	.gcv-box:not([data-play]) * { animation-play-state: paused; }
+	@keyframes gcv-turn { to { rotate: 360deg; } }
+}
+@media (max-width: 1023px) { .gcv-words { padding-left: 36px; } .gcv-badge { padding-inline: 20px 28px; } .gcv-words p { font-size: 16.5px; } }
+@media (max-width: 767px) { .gcv-box { grid-template-columns: minmax(0, 1fr); max-width: 560px; border-radius: 26px; } .gcv-words { padding: 36px 24px 0; } .gcv-badge { padding: 36px 24px 44px; } .gcv-award { width: min(300px, 100%); } }
+@media (max-width: 479px) { .sc .gcv h2 { font-size: clamp(22px, 6.7vw, 29px); } }

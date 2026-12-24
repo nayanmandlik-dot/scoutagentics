@@ -1,0 +1,26 @@
+/*
+ * Row under the hero buttons: Trustpilot stars, a thin line, three certification logos.
+ * It ends where the heading ends: ::before is an invisible copy of the heading's longest line, which sets the width.
+ * If that line changes in HomeSections.tsx, change it here too. --title is the heading's font size (home.css).
+ */
+.tb { display: grid; grid-template-columns: max-content; width: max-content; margin-top: var(--gap); color: #f0f9ff; }
+.tb::before { content: "AI Agents With Confidence"; height: 0; margin-right: -.02em; overflow: hidden; visibility: hidden; font: 600 var(--title)/1 var(--sc-display); letter-spacing: -.035em; white-space: nowrap; }
+.tb-row { display: flex; align-items: center; justify-content: space-between; }
+.tb-rating { display: flex; align-items: center; gap: calc(var(--title) * .24); }
+.tb-name { display: flex; align-items: center; gap: .3em; font-size: calc(var(--title) * .4); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.tb-name img { width: 1.42em; height: auto; margin-top: -.1em; }
+.tb-stars { flex: none; width: calc(var(--title) * 2.95); height: auto; }
+.tb-line { align-self: stretch; width: 1px; background: rgba(200, 234, 244, .28); }
+.tb-logos { display: flex; align-items: center; gap: calc(var(--title) * .62); margin-right: calc(var(--title) * -.06); } /* the SOC 2 picture has an empty edge */
+.tb-logos a { display: block; border-radius: 4px; }
+.tb-logos img { display: block; width: auto; height: calc(var(--title) * 1.1); max-width: none; transition: transform .3s var(--sc-ease); }
+.tb-logos li:nth-child(2) img { height: calc(var(--title) * .95); }
+.tb-logos a:hover img { transform: translateY(-2px); }
+
+/* phones: two centred rows */
+@media (max-width: 599px) {
+	.tb { grid-template-columns: 1fr; width: auto; } .tb::before { content: none; }
+	.tb-row { flex-direction: column; gap: 18px; } .tb-line { display: none; }
+	.tb-rating { gap: 12px; } .tb-name { font-size: 20px; } .tb-stars { width: 144px; }
+	.tb-logos { gap: 28px; margin: 0; } .tb-logos img { height: 54px; } .tb-logos li:nth-child(2) img { height: 46px; }
+}

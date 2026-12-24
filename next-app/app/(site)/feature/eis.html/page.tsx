@@ -234,7 +234,6 @@ export default function Page() {
           title="Latest insights from scout"
           lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
           slugs={['what-is-an-event-intelligence-system-for-it-operations', 'event-intelligence-systems-vs-aiops-platforms-2026', 'event-intelligence-system-that-eliminates-alert-fatigue']}
-          ratio="1024 / 538"
           more
         />
         <LiveProof

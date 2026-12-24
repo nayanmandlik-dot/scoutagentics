@@ -17,17 +17,18 @@
 .hcb-cell, .hcb-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
 .hcb-card { position: relative; padding: 12px 12px 0; background: linear-gradient(160deg, rgba(148, 163, 184, 0.15), rgba(148, 163, 184, 0.05)), #0a3145; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), 0 22px 50px -18px rgba(0, 0, 0, 0.6); transition: translate 0.45s var(--sc-ease), box-shadow 0.45s var(--sc-ease); }
 .hcb-card > :not(.hcb-media) { margin-inline: 14px; }
-.hcb-media { overflow: hidden; border-radius: 17px; aspect-ratio: var(--ratio); background: #06131d; }
-.hcb-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--sc-ease); }
-.hcb.hcb.hcb .hcb-tag { justify-self: start; margin-top: 22px; padding: 5px 13px; border-radius: 99px; background: rgba(56, 213, 245, 0.14); color: #8be9fb !important; font-size: 14px; font-weight: 500; line-height: 1.5; }
-.hcb.hcb .hcb-card h3 { margin-top: 14px; font-size: clamp(19px, 1.55vw, 22px); font-weight: 600; line-height: 1.38; letter-spacing: -0.018em; text-wrap: pretty; }
+.hcb-media { overflow: hidden; border-radius: 17px; background: #06131d; }
+.hcb.hcb.hcb .hcb-tag { justify-self: start; margin-top: 16px; padding: 5px 13px; border-radius: 99px; background: rgba(56, 213, 245, 0.14); color: #8be9fb !important; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.hcb.hcb .hcb-card h3 { margin-top: 10px; font-size: clamp(19px, 1.55vw, 22px); font-weight: 600; line-height: 1.38; letter-spacing: -0.018em; text-wrap: pretty; }
 .hcb.hcb .hcb-card h3 a { color: #fff; text-decoration: none; transition: color 0.3s; }
 .hcb-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 26px; } /* the whole card is the link */
+/* the picture touches the top and both sides of its card */
+.hcb:not(.hcb-list) .hcb-card { padding: 0; } .hcb:not(.hcb-list) .hcb-card > :not(.hcb-media) { margin-inline: 24px; } .hcb:not(.hcb-list) .hcb-media { border-radius: 26px 26px 0 0; }
 .hcb-card h3 a:focus-visible { outline: 0; }
 .hcb-card h3 a:focus-visible::after { outline: 3px solid #8be9fb; outline-offset: 3px; }
-.hcb.hcb .hcb-text { margin-top: 12px; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
+.hcb.hcb .hcb-text { margin-top: 8px; font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
 
-.hcb-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 24px; padding-block: 18px 22px; border-top: 1px solid var(--sc-line); }
+.hcb-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; padding-block: 14px 16px; border-top: 1px solid var(--sc-line); }
 /* a thin line that fills on hover */
 .hcb-foot::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #38d5f5, #8be9fb); scale: 0 1; transform-origin: left; transition: scale 0.6s var(--sc-ease); }
 .hcb.hcb .hcb-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; line-height: 1.5; }
@@ -43,7 +44,7 @@
 
 @media (hover: hover) {
 	.hcb-card:hover { translate: 0 -6px; box-shadow: inset 0 0 0 1px rgba(56, 213, 245, 0.5), 0 34px 60px -20px rgba(0, 0, 0, 0.75); }
-	.hcb-card:hover .hcb-media img { scale: 1.05; }
+	.hcb-list .hcb-card:hover .hcb-media img { scale: 1.05; }
 	.hcb.hcb .hcb-card:hover h3 a { color: #a6effc; }
 	.hcb-card:hover .hcb-foot::before { scale: 1; }
 	.hcb-card:hover .hcb-more svg { translate: 5px 0; }
@@ -53,9 +54,9 @@
 @media (min-width: 768px) and (max-width: 1023px) {
 	.hcb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; row-gap: 20px; }
 	.hcb-cell { grid-row: auto; grid-template-rows: none; }
-	.hcb-card { grid-row: auto; grid-template: auto auto 1fr auto / minmax(0, 0.76fr) minmax(0, 1fr); padding-bottom: 12px; }
+	.hcb-card { grid-row: auto; grid-template: auto auto 1fr auto / minmax(0, 0.76fr) minmax(0, 1fr); } .hcb:not(.hcb-list) .hcb-card { padding: 12px; } .hcb:not(.hcb-list) .hcb-media { border-radius: 17px; }
 	.hcb-media { grid-row: 1 / -1; align-self: center; } /* whole picture: the diagrams have text at their edges */
-	.hcb-card > :not(.hcb-media) { margin-inline: 24px 12px; }
+	.hcb:not(.hcb-list) .hcb-card > :not(.hcb-media) { margin-inline: 24px 12px; }
 	.hcb.hcb.hcb .hcb-tag { margin-top: 12px; }
 	.hcb-foot { column-gap: 10px; margin-top: 18px; padding-block: 16px 8px; }
 	.hcb.hcb .hcb-meta { column-gap: 12px; }
@@ -64,20 +65,21 @@
 	.hcb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; row-gap: 20px; }
 	.hcb-cell { grid-row: auto; grid-template-rows: none; }
 	.hcb-card { grid-row: auto; grid-template-rows: auto auto auto 1fr auto; }
-	.hcb.hcb.hcb .hcb-card { border-radius: 22px !important; } .hcb-media { border-radius: 14px; }
-	.hcb-card > :not(.hcb-media) { margin-inline: 8px; }
+	.hcb.hcb.hcb .hcb-card { border-radius: 22px !important; } .hcb-media { border-radius: 14px; } .hcb:not(.hcb-list) .hcb-media { border-radius: 22px 22px 0 0; }
+	.hcb:not(.hcb-list) .hcb-card > :not(.hcb-media) { margin-inline: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.hcb-all *, .hcb-card, .hcb-card *, .hcb-card *::before { transition: none !important; }
-	.hcb-card:hover, .hcb-card:hover .hcb-media img { translate: none; scale: none; }
+	.hcb-card:hover, .hcb-list .hcb-card:hover .hcb-media img { translate: none; scale: none; }
 }
 
 /* Case study library (CaseStudyLibrary): the same cards, as many as there are */
-.hcb.hcb.hcb-list { --ratio: 16 / 9; padding: 0 !important; }
+.hcb.hcb.hcb-list { padding: 0 !important; }
 .hcb-list .hcb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; row-gap: clamp(20px, 2vw, 28px); }
 .hcb-list .hcb-card { display: flex; flex-direction: column; grid-row: auto; padding-bottom: 0; }
 .hcb-list .hcb-card > :not(.hcb-media) { margin-inline: 14px; }
-.hcb-list .hcb-media { align-self: stretch; }
+.hcb-list .hcb-media { align-self: stretch; aspect-ratio: 16 / 9; }
+.hcb-list .hcb-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--sc-ease); }
 .hcb.hcb.hcb-list h3 { margin-block: 20px 22px; font-size: 19px; }
 .hcb-list .hcb-foot { margin-top: auto; padding-block: 16px 20px; }
 @media (max-width: 1023px) { .hcb-list .hcb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

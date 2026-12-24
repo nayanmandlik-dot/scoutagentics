@@ -10,6 +10,8 @@ export type CaseStory = {
   text?: string;
   href?: string;
   image?: string;
+  /** Shape of the picture (width / height in pixels) when it is not 3 / 2, so that it is shown whole. */
+  ratio?: string;
   /** Part of the picture to keep when it is cropped, e.g. "right". */
   focus?: string;
   /** Short result and what it means. */
@@ -53,7 +55,7 @@ export const CASES = {
     ...one('score', 'across clouds and tools'),
   },
   downtime: {
-    href: '/SecuringHealthcareCaseStudy.html', image: '/Images/case-studies/Case-study-4-meta.jpg', focus: 'right',
+    href: '/SecuringHealthcareCaseStudy.html', image: '/Images/case-studies/Case-study-4-meta.jpg', ratio: '1200 / 630', focus: 'right',
     title: 'Reducing Downtime for a Manufacturing Company',
     text: 'Scout and Amazon Bedrock reduced alert fatigue, improved uptime, and strengthened compliance across a demanding operational environment.',
     ...less(47, 'fewer alerts reaching people'),
@@ -65,19 +67,19 @@ export const CASES = {
     ...less(30, 'lower customer churn'),
   },
   multiAgents: {
-    href: '/multiagentpromisethoerycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-3.webp',
+    href: '/multiagentpromisethoerycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-3.webp', ratio: '2048 / 1076',
     title: 'Coordinating Multi-Agents with Promise Theory',
     text: 'Scout used Promise Theory to coordinate autonomous AI agents through verifiable promises and continuous trust verification.',
     ...less(78, 'of workflows run without human touch'),
   },
   agentDrift: {
-    href: '/agentdriftpromisetheorycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-1.webp',
+    href: '/agentdriftpromisetheorycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-1.webp', ratio: '2500 / 1313',
     title: 'Stopping Agent Drift with Promise Theory Governance',
     text: 'Scout used Promise Theory governance to detect agent drift, prevent out-of-scope actions, and verify autonomous decisions before execution.',
     ...less(60, 'less manual oversight', true),
   },
   swarm: {
-    href: '/swarmagentpromisetheorycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-4.webp',
+    href: '/swarmagentpromisetheorycasestudy.html', image: '/Images/case-studies/meta-image-promise-theory-case-study-4.webp', ratio: '1672 / 941',
     title: 'Scaling Swarm Agents Using Promise Theory',
     text: 'A US pharma distributor scaled from 25 to over 1,000 swarm agents with Promise Theory, cutting coordination latency from 9.1s to 220ms.',
     result: '1,000+', label: 'swarm agents, up from 25', ring: { text: '1,000+' },
@@ -107,13 +109,13 @@ export const CASES = {
     ...one('view', 'of apps, cloud, and networks'),
   },
   msp: {
-    href: '/sladrivenreliabilitycasestudy.html', image: '/Images/case-studies/meta-image-rpi-case-study-5.jpg',
+    href: '/sladrivenreliabilitycasestudy.html', image: '/Images/case-studies/meta-image-rpi-case-study-5.jpg', ratio: '1200 / 630',
     title: 'SLA-Driven Reliability Insights for MSPs',
     text: "A growing MSP used Scout's RI² score and AI-driven insights to standardize reliability reporting across cloud, networks, and apps.",
     ...one('method', 'to score every client'),
   },
   maintenance: {
-    href: '/predictivemaintenancecasestudy.html', image: '/Images/case-studies/meta-image-rpi-case-study-7.jpg',
+    href: '/predictivemaintenancecasestudy.html', image: '/Images/case-studies/meta-image-rpi-case-study-7.jpg', ratio: '1214 / 814',
     title: 'Predictive Maintenance with AI Observability',
     text: "A manufacturer used Scout's RI² Index and AI reliability analytics to predict failures, cut downtime, and align ops with business risk.",
     ...one('metric', 'the whole team trusts'),
@@ -131,7 +133,7 @@ export const CASES = {
     ...less(71, 'lower MTTR'),
   },
   onePlatform: {
-    href: '/eistoolstoplatformcasestudy.html', image: '/Images/case-studies/meta-image-eis-case-study-10.webp',
+    href: '/eistoolstoplatformcasestudy.html', image: '/Images/case-studies/meta-image-eis-case-study-10.webp', ratio: '2048 / 1076',
     title: 'Event Intelligence Systems: From 50 Tools to One Platform',
     text: 'See how event intelligence systems unify 50+ monitoring tools into one platform for faster incident response and reduced alert noise.',
     ...one('platform', 'instead of 50+ tools'),
@@ -143,19 +145,19 @@ export const CASES = {
     ...less(97, 'less alert noise'),
   },
   atScale: {
-    href: '/Network%20Reliability-Case-study.html', image: '/Images/case-studies/Case-study-1-meta.jpg',
+    href: '/Network%20Reliability-Case-study.html', image: '/Images/case-studies/Case-study-1-meta.jpg', ratio: '1200 / 630',
     title: 'Intelligent Observability at Scale',
     text: 'A global MSP layered Scout across Broadcom NetOps and AppNeta to turn raw telemetry into contextual, AI-powered insight.',
     ...tick('Unified insight', 'across customers and tools'),
   },
   coty: {
-    href: '/IT%20Operations-Case-study.html', image: '/Images/case-studies/Case-study-2-meta.jpg',
+    href: '/IT%20Operations-Case-study.html', image: '/Images/case-studies/Case-study-2-meta.jpg', ratio: '1200 / 630',
     title: 'Unifying AI & Observability at Coty',
     text: 'Coty combined Scout with Broadcom DX NetOps to cut alert noise and accelerate decisions across its global IT footprint.',
     ...less(9, 'faster time to triage'),
   },
   publicSafety: {
-    href: '/Application%20Performance-Case-study.html', image: '/Images/case-studies/Case-study-3-meta.jpg',
+    href: '/Application%20Performance-Case-study.html', image: '/Images/case-studies/Case-study-3-meta.jpg', ratio: '1038 / 630',
     title: 'AI-Driven Public Safety',
     text: 'A national emergency communications provider used Scout and Amazon Bedrock to shift from reactive response to proactive, autonomous resolution while maintaining 99.999% uptime.',
     ...less(83, 'less manual triage'),
@@ -219,7 +221,7 @@ const landingNumbers = [{ value: '50%', label: 'Increase in Latency Time' }, { v
 /** "Success Stories" on the advert landing pages. The result repeats the figure in the title. */
 export const LANDING_STORIES: CaseStory[] = [
   {
-    tag: 'Enhanced Efficiency', image: '/Images/case-ad-demo.png',
+    tag: 'Enhanced Efficiency', image: '/Images/case-ad-demo.png', ratio: '578 / 277',
     title: 'How Financial Firm reduced its Latency time by 50% in 6 months with Scout’s application manager',
     ...less(50, 'lower latency'),
     facts: [
@@ -229,7 +231,7 @@ export const LANDING_STORIES: CaseStory[] = [
     numbers: landingNumbers,
   },
   {
-    tag: 'Reduced Costs', image: '/Images/case-ad-demo2.png',
+    tag: 'Reduced Costs', image: '/Images/case-ad-demo2.png', ratio: '578 / 276',
     title: 'A struggling SaaS company boosted app reliability by 40% in 5 months.',
     ...less(40, 'better app reliability'),
     facts: [
@@ -239,7 +241,7 @@ export const LANDING_STORIES: CaseStory[] = [
     numbers: landingNumbers,
   },
   {
-    tag: 'Seamless User Experience', image: '/Images/case-ad-demo3.png',
+    tag: 'Seamless User Experience', image: '/Images/case-ad-demo3.png', ratio: '578 / 276',
     title: 'A Global E-Commerce Firm improved User Experience by 30% with Scout.',
     ...less(30, 'better user experience'),
     facts: [

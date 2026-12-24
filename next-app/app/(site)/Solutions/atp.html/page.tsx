@@ -169,7 +169,6 @@ export default function Page() {
           title={<>Latest insights on <span>agentic transformation</span></>}
           lead="Explore expert perspectives on governing AI agents, proving business impact, and building trust into your AI transformation."
           slugs={['promise-theory-for-achieving-iso-42001-compliance-in-agents', 'ai-agent-governance-enterprise-framework', 'bridging-the-gap-between-it-metrics-and-business-outcomes']}
-          ratio="16 / 9"
         />
         <LiveProof
           title={<>Proof that <span>agentic transformation</span> works</>}

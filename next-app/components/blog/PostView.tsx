@@ -82,7 +82,7 @@ export default function PostView({ post }: { post: Post }) {
         <section className="b-related" aria-labelledby="related-title">
           <div className="sc-wrap">
             <h2 id="related-title">Related Articles</h2>
-            <div className="b-grid b-grid-4">{related.map((p, i) => <PostCard key={p.slug} post={p} image={(chosen.length && post.relatedImages?.[i]) || p.card.img} />)}</div>
+            <div className="b-grid b-grid-4">{related.map((p) => <PostCard key={p.slug} post={p} short />)}</div>
           </div>
         </section>
       )}

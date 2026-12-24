@@ -177,7 +177,6 @@ export default function Page() {
           title={<>Latest insights on <span>legacy applications</span></>}
           lead="Explore expert perspectives on hybrid environments, dependency visibility, and modernizing with less risk."
           slugs={['event-intelligence-system-for-hybrid-cloud-monitoring', 'bridging-the-gap-between-it-metrics-and-business-outcomes', 'ai-agent-governance-enterprise-framework']}
-          ratio="16 / 9"
         />
         <LiveProof
           title={<>Real-world results <span>with RecodeIT</span></>}

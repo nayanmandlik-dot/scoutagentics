@@ -6,7 +6,7 @@ import DemoButton from '../../components/ds/DemoButton';
 import Icon from '../../components/ds/Icon';
 import { BackToTop, RevealOnScroll } from '../../components/ds/Motion';
 import SiteHeader from '../../components/ds/SiteHeader';
-import { Challenge, Closing, Faq, Hero, Insights, MissionControl, Pillars, PromiseTheory, Proof, WhyScout } from '../../components/home/HomeSections';
+import { Challenge, Closing, Faq, Hero, Insights, MissionControl, Pillars, PromiseTheory, Proof, Recognition, WhyScout } from '../../components/home/HomeSections';
 import SiteFooter from '../../components/site/SiteFooter';
 import { SCRIPTS } from '../../lib/site-scripts';
 import GtmNoScript from '../../components/runtime/GtmNoScript';
@@ -57,6 +57,7 @@ export default function Page() {
           <Hero />
           <MissionControl />
           <WhyScout />
+          <Recognition />
           <Challenge />
           <PromiseTheory />
           <Pillars />

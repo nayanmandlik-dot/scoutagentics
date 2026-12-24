@@ -1,21 +1,20 @@
-import { type Attrs, type Post, postUrl, taxonomy } from '@/lib/blog';
+import { type Post, postUrl, taxonomy } from '@/lib/blog';
 import Icon from '../ds/Icon';
-import { img } from './images';
+import CardPicture from './CardPicture';
 
 const line = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
-/** The three-card design of the other pages (sections/BlogCards) in the blog's light colours. `lead` is the wide card at the top of the blog home page. */
-export default function PostCard({ post, lead = false, tag = false, eager = false, image }: { post: Post; lead?: boolean; tag?: boolean; eager?: boolean; image?: Attrs }) {
+/** The three-card design of the other pages (sections/BlogCards) in the blog's light colours. `lead` is the wide card at the top of the blog home page, `short` leaves out the text. */
+export default function PostCard({ post, lead = false, tag = false, eager = false, short = false }: { post: Post; lead?: boolean; tag?: boolean; eager?: boolean; short?: boolean }) {
   const category = post.card.badge ?? taxonomy().categories[post.primaryCategory];
   const excerpt = (tag && post.card.tagExcerpt) || post.card.excerpt || post.card.listExcerpt;
-  const sizes = lead ? '(max-width: 899px) 100vw, 806px' : '(max-width: 699px) 100vw, (max-width: 899px) 50vw, 464px';
   return (
     <a href={postUrl(post.slug)} className={`sc-card b-card${lead ? ' b-card-lead' : ''}`} data-reveal="">
-      <span className="b-media">{img({ ...(image ?? post.card.img), sizes, ...(eager ? {} : { loading: 'lazy' }) })}</span>
+      <CardPicture post={post} className="b-media" eager={eager} />
       <span className="b-card-copy">
         {category && <span className="sc-tag">{category.name}</span>}
         <h2>{post.title}</h2>
-        {!image && excerpt && <p>{excerpt}</p>}
+        {!short && excerpt && <p>{excerpt}</p>}
         <span className="b-card-foot">
           <span className="b-card-meta">
             <span>{taxonomy().authors[post.author].name}</span>

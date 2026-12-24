@@ -1,0 +1,27 @@
+/* "Why Scout" on the home page: a glass panel with the key capabilities, and the words beside it. */
+.sc .why { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: clamp(44px, 7vw, 104px); align-items: center; }
+.why-words h2 span { display: block; } .sc .why-words h2 { font-size: clamp(30px, 3.1vw, 46px); font-weight: 500; }
+.sc .why-words p { font-size: 18px; line-height: 1.65; } .sc .why-words .sc-lead { margin: 24px 0 14px; font-size: 21px; line-height: 1.55; color: var(--sc-ink); }
+.why-words .sc-btn { margin-top: 32px; font-size: 17px; }
+
+.why-glass { position: relative; border-radius: 30px; padding-top: 34px; background: linear-gradient(165deg, #14566c, #082a3b 58%); box-shadow: inset 0 0 0 1px rgba(190, 236, 247, .2), 0 44px 80px -44px #000; }
+.why-glass::before { content: ""; position: absolute; z-index: -1; inset: -60px -8% 20%; background: radial-gradient(closest-side, rgba(56, 213, 245, .24), transparent); pointer-events: none; }
+.sc .why-glass h3 { padding: 0 40px; font-size: 28px; font-weight: 600; letter-spacing: -.026em; }
+.why-glass ul { margin-top: 12px; padding: 0 40px; }
+.why-glass li { display: flex; align-items: center; gap: 15px; min-height: 52px; font-size: 19px; font-weight: 500; line-height: 1.35; color: #eaf6fa; }
+.why-glass li .sc-icon { flex: none; width: 24px; height: 24px; color: #38d5f5; }
+/* the last one carries the others */
+.why-glass li:last-child { min-height: 70px; padding: 0 40px; margin: 16px -40px 0; border-radius: 0 0 30px 30px; background: linear-gradient(90deg, rgba(56, 213, 245, .07), rgba(56, 213, 245, .22), rgba(56, 213, 245, .07)); font-weight: 600; color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* the icons light up one after the other */
+	.why-glass li .sc-icon { animation: why-light 7s ease-in-out infinite; }
+	.why-glass li:nth-child(2) .sc-icon { animation-delay: .5s; } .why-glass li:nth-child(3) .sc-icon { animation-delay: 1s; } .why-glass li:nth-child(4) .sc-icon { animation-delay: 1.5s; } .why-glass li:nth-child(5) .sc-icon { animation-delay: 2s; } .why-glass li:nth-child(6) .sc-icon { animation-delay: 2.5s; } .why-glass li:nth-child(7) .sc-icon { animation-delay: 3s; }
+	.why-side:not([data-play]) * { animation-play-state: paused; }
+	@keyframes why-light { 0%, 16%, 100% { color: #38d5f5; filter: none; } 7% { color: #d6f8ff; filter: drop-shadow(0 0 7px #38d5f5); } }
+}
+
+@media (max-width: 1439px) { .sc .why { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } }
+@media (max-width: 1199px) { .sc .why { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
+@media (max-width: 1023px) { .sc .why { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 620px; } .why-side { order: 1; } }
+@media (max-width: 639px) { .why-glass { padding-top: 28px; } .sc .why-glass h3 { padding-inline: 24px; } .why-glass ul { padding-inline: 24px; } .why-glass li { font-size: 17px; } .why-glass li:last-child { margin-inline: -24px; padding-inline: 24px; } .sc .why-words p { font-size: 17px; } .sc .why-words .sc-lead { font-size: 18.5px; } .sc .why-words .sc-btn { max-width: 100%; padding-inline: 14px; font-size: 15px; white-space: normal; } }

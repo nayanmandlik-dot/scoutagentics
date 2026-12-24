@@ -1,19 +1,8 @@
-import { existsSync } from 'node:fs';
 import type { CSSProperties, ReactNode } from 'react';
 import { allPosts, type Post, postUrl, taxonomy } from '@/lib/blog';
+import CardPicture from '../blog/CardPicture';
 import Icon from '../ds/Icon';
 import './blog-cards.css';
-
-/** Pictures in posts end in their size, e.g. "-390x220.jpg". */
-const SIZE = /-\d+x\d+(?=\.\w+$)/;
-
-/** The large version of the small card picture: the article's first picture when it is the same one, else the original upload. */
-function picture(post: Post) {
-  const small = post.card.img.src;
-  const first = post.contentHtml.match(/<img[^>]*?\ssrc="([^"]+)"/)?.[1].replace(/^https?:\/\/[^/]+(?=\/blog\/)/, '');
-  const large = first && SIZE.test(first) && first.replace(SIZE, '') === small.replace(SIZE, '') ? first : small.replace(SIZE, '');
-  return existsSync(`public${large}`) ? large : small;
-}
 
 /** The post's short description, or the opening sentence of the article when that description breaks off half-way. */
 function summary(post: Post) {
@@ -29,14 +18,13 @@ const cards = (slugs: string[]) => {
     if (!post) throw new Error(`BlogCards: no blog post called "${slug}"`);
     return {
       slug,
+      post,
       title: post.title,
       text: summary(post),
       category: categories[post.primaryCategory].name,
       day: post.date.slice(0, 10),
       date: post.dateText,
       reading: `${parseInt(post.readingTime, 10)} min read`,
-      image: picture(post),
-      alt: post.card.img.alt ?? '',
     };
   });
 };
@@ -49,16 +37,14 @@ type Props = {
   lead: string;
   /** Three articles, by the last part of their address. Everything on the cards comes from the blog. */
   slugs: [string, string, string];
-  /** Shape of the pictures. "16 / 9" suits a mix of older and newer blog pictures. */
-  ratio?: string;
   /** Show the "View more blogs" button. */
   more?: boolean;
 };
 
 /** "Latest insights …": three equal blog cards, used on every page with a blog section. */
-export default function BlogCards({ title, lead, slugs, ratio = '3 / 2', more = false }: Props) {
+export default function BlogCards({ title, lead, slugs, more = false }: Props) {
   return (
-    <section className="hcb" aria-labelledby="hcb-title" style={{ '--ratio': ratio } as CSSProperties}>
+    <section className="hcb" aria-labelledby="hcb-title">
       <div className="hcb-wrap">
         <div className="hcb-head" data-reveal="">
           <h2 id="hcb-title">{title}</h2>
@@ -68,7 +54,7 @@ export default function BlogCards({ title, lead, slugs, ratio = '3 / 2', more = 
           {cards(slugs).map((c, i) => (
             <div key={c.slug} className="hcb-cell" data-reveal="" style={{ '--i': i } as CSSProperties}>
               <article className="hcb-card">
-                <div className="hcb-media"><img src={c.image} alt={c.alt} width={1024} height={683} loading="lazy" decoding="async" /></div>
+                <CardPicture post={c.post} className="hcb-media" />
                 <p className="hcb-tag">{c.category}</p>
                 <h3><a href={postUrl(c.slug)}>{c.title}</a></h3>
                 <p className="hcb-text">{c.text}</p>

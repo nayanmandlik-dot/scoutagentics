@@ -377,7 +377,6 @@ export default function Page() {
           title={<>Latest insights on <span>agent governance</span></>}
           lead="Explore expert perspectives on building, securing, and governing AI agents in the enterprise."
           slugs={['ai-agent-governance-enterprise-framework', 'trusted-ai-agents-framework-enterprise-teams', 'ai-agent-security-enterprise-trust-gap']}
-          ratio="16 / 9"
           more
         />
         <LiveProof

@@ -144,7 +144,6 @@ export default function Page() {
           title="Latest insights from scout"
           lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
           slugs={['promise-theory-for-multi-agent-ai-systems', 'promise-theory-governing-agentic-ai-systems', 'promise-theory-for-agent-coordination-and-accountability']}
-          ratio="1024 / 538"
           more
         />
         <LiveProof

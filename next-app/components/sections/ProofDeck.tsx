@@ -84,19 +84,20 @@ export default function ProofDeck({ title, size, lead, stories, more = true, id 
           >
             {stories.map((s, i) => {
               const open = all || i === on;
+              const number = <span className="hcp-count"><b>{two(i + 1)}</b> / {two(count)}</span>;
               const place = i === on ? 'front' : i === (on + 1) % count ? 'next' : 'out';
               return (
                 <article key={s.title} data-place={place} data-on={open || undefined}>
                   <div className={s.image ? 'hcp-body' : 'hcp-body hcp-quote'} inert={!open}>
-                    {s.image && <img src={s.image} alt="" width={1200} height={800} loading="lazy" style={{ objectPosition: s.focus }} />}
+                    {s.image && <img src={s.image} alt="" loading="lazy" style={{ aspectRatio: s.ratio ?? '3 / 2' }} />}
                     <div className="hcp-words">
-                      <div className="hcp-row"><Result story={s} /><span className="hcp-count"><b>{two(i + 1)}</b> / {two(count)}</span></div>
+                      {!s.href && <div className="hcp-row"><Result story={s} />{number}</div>}
                       {s.tag && <span className="hcp-tag">{s.tag}</span>}
                       <h3>{s.title}</h3>
                       {(s.text ?? s.by) && <p>{s.text ?? s.by}</p>}
                       {s.facts && <dl className="hcp-facts">{s.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>)}</dl>}
                       {s.numbers && <ul className="hcp-numbers">{s.numbers.map((n) => <li key={n.label}><b>{n.value}</b><span>{n.label}</span></li>)}</ul>}
-                      {s.href && <a className="hcp-more" href={s.href} aria-label={`Read the full story: ${s.title}`}>Read the full story<span><Icon name="arrow" /></span></a>}
+                      {s.href && <div className="hcp-foot"><a className="hcp-more" href={s.href} aria-label={`Read the full story: ${s.title}`}>Read the full story<span><Icon name="arrow" /></span></a>{number}</div>}
                     </div>
                   </div>
                   {!all && place === 'next' && <button type="button" className="hcp-show" onClick={() => go(1)} aria-label={`Show: ${s.title}`} />}

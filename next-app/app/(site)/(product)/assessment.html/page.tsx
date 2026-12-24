@@ -109,7 +109,6 @@ export default function Page() {
           title={<>Latest insights <span>from Scout</span></>}
           lead="Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies."
           slugs={['bridging-the-gap-between-it-metrics-and-business-outcomes', 'promise-theory-for-achieving-iso-42001-compliance-in-agents', 'ai-agent-governance-enterprise-framework']}
-          ratio="16 / 9"
           more
         />
         <LiveProof

@@ -1,0 +1,8 @@
+/* Blog card pictures (CardPicture). 1200 x 630 is the shape of most blog pictures, they fill the frame exactly. */
+.whole-pic.whole-pic { display: flex; justify-content: center; overflow: hidden; isolation: isolate; aspect-ratio: 1200 / 630; }
+.whole-pic.whole-pic.whole-pic img { flex: none; width: auto; height: 100%; max-width: none; margin: 0; border-radius: 0; }
+/* The two copies are mirrored and stretched, so that only the outermost edge of the picture runs on, no words or icons.
+   They reach a little under the picture and past the frame, so that no seam or light edge shows. */
+.whole-pic.whole-pic.whole-pic img:not(:nth-child(2)) { z-index: -1; margin-inline: -34px; filter: blur(4px); }
+.whole-pic.whole-pic.whole-pic img:first-child { transform-origin: 100% 50%; transform: translateX(-300%) scale(-3, 1.12); }
+.whole-pic.whole-pic.whole-pic img:last-child { transform-origin: 0 50%; transform: translateX(300%) scale(-3, 1.12); }

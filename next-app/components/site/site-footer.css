@@ -173,6 +173,15 @@
 .sf .sf-link { color: var(--sf-text); font-size: 16px; line-height: 1.5; transition: color 0.2s ease; }
 .sf .sf-link:hover { color: var(--sf-accent); }
 
+/* the last three columns share one block, with one logo below each: AWS, HIPAA, SOC 2 */
+.sf-last { grid-column: span 3; display: grid; grid-template-columns: repeat(3, auto); grid-template-columns: subgrid; align-content: start; }
+.sf .sf-badges { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto); grid-template-columns: subgrid; align-items: center; justify-items: start; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--sf-line); }
+.sf-badges li { flex: none; }
+.sf-badges a { display: block; border-radius: 4px; }
+.sf .sf-badges img { display: block; width: auto; height: 82px; max-width: none; margin: 0; transition: transform 0.3s ease, filter 0.3s ease; }
+.sf .sf-badges li:nth-child(2) img { height: 70px; }
+.sf .sf-badges li:hover img { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)); }
+
 /* ---------------------------------------------------------------- legal line */
 .sf-bottom {
 	display: flex;
@@ -192,9 +201,16 @@
 	.sf-brand { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; }
 	.sf .sf-tagline { grid-row: 2; max-width: none; margin-top: 14px; }
 	.sf .sf-socials { grid-row: 1 / span 2; grid-column: 2; margin-top: 0; }
+	.sf .sf-badges img { height: 68px; }
+	.sf .sf-badges li:nth-child(2) img { height: 58px; }
 }
 @media (max-width: 1099px) {
 	.sf-main { grid-template-columns: repeat(3, auto); gap: 52px 40px; }
+	/* the badges get a row of their own */
+	.sf-last { display: contents; }
+	.sf .sf-badges { display: flex; flex-wrap: wrap; gap: 16px; margin-top: -24px; }
+	.sf .sf-badges img { height: 88px; }
+	.sf .sf-badges li:nth-child(2) img { height: 72px; }
 }
 @media (max-width: 899px) {
 	.sf { padding: 64px 0 28px; }
@@ -214,6 +230,9 @@
 	.sf .sf-socials { margin-top: 22px; }
 	.sf .sf-column-title { margin-bottom: 10px; }
 	.sf-links { gap: 2px; }
+	.sf .sf-badges { gap: 14px; margin-top: -12px; }
+	.sf .sf-badges img { height: 78px; }
+	.sf .sf-badges li:nth-child(2) img { height: 64px; }
 	.sf .sf-link { display: inline-flex; align-items: center; min-height: 40px; line-height: 1.35; }
 }
 @media (max-width: 419px) {

@@ -18,7 +18,7 @@ const textOf = (node: ReactNode): string => Array.isArray(node) ? node.map(textO
 /**
  * "Proof that … works", used on every page with a case study section: words on the left, one story in front on the right
  * and the next one fading off the edge. Stories follow each other until the visitor uses a control; "View all" lays them side by side.
- * Stories without a picture (customer quotes) show their words and facts only.
+ * Case studies show no result figures; customer quotes and the advert pages, which have no page of their own to link to, do.
  */
 export default function LiveProof(props: LiveProofProps) {
   // Longer headings are set smaller, so that they also take two lines. Worked out here, not in ProofDeck: the browser cannot always read a heading that came from the server.
