@@ -17,7 +17,7 @@ import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 import HookBanner from '../../../../components/sections/HookBanner';
 import Icon from '../../../../components/ds/Icon';
 import DemoButton from '../../../../components/ds/DemoButton';

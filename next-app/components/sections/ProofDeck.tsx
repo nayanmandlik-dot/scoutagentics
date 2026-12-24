@@ -2,7 +2,7 @@
 
 import './live-proof.css';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
-import type { CaseStory } from '../../data/case-stories';
+import type { CaseStory } from '../../data/proof-stories';
 import Icon from '../ds/Icon';
 import type { LiveProofProps } from './LiveProof';
 

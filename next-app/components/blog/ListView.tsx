@@ -1,50 +1,56 @@
-import { type LayoutProps, postsFor, taxonomy, termUrl } from '@/lib/blog';
-import { img } from './images';
-import Icon from '../ds/Icon';
-import TrialButton from '../ds/TrialButton';
+import type { ListPage } from '@/lib/blog-routes';
+import { termUrl, type WpTerm } from '@/lib/wordpress';
 import Pagination from './Pagination';
-import PostCard from './PostCard';
-import NetworkDots from '../ds/NetworkDots';
+import PostRow from './PostRow';
+import PromoBanner from './PromoBanner';
 
-function Categories({ current }: { current?: string }) {
-  const list = Object.entries(taxonomy().categories)
-    .filter(([slug]) => postsFor('category', slug).length)
-    .sort(([, a], [, b]) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+/** The sidebar's category list. `current` is the open category's slug, '' on tag and author pages, undefined on the blog home. */
+function Categories({ list, current }: { list: WpTerm[]; current?: string }) {
+  if (!list.length) return null;
   return (
-    <nav className="b-cats" aria-label="Categories">
-      {list.map(([slug, c]) => <a key={slug} href={termUrl('category', slug)} aria-current={slug === current ? 'page' : undefined}>{c.name}</a>)}
+    <nav className="b-catlist" aria-labelledby="b-catlist-title">
+      <p id="b-catlist-title" className="b-side-title">Categories</p>
+      <ul>
+        <li><a href="/blog/" aria-current={current === undefined ? 'page' : undefined}>All articles</a></li>
+        {list.map((c) => <li key={c.slug}><a href={termUrl('category', c.slug)} aria-current={c.slug === current ? 'page' : undefined}>{c.name}</a></li>)}
+      </ul>
     </nav>
   );
 }
 
-/** Blog home page, and the category, tag and author archives. */
-export default function ListView({ posts, kind, term = '', page, pages }: LayoutProps) {
-  const { categories, tags, authors } = taxonomy();
-  const author = kind === 'author' ? authors[term] : undefined;
-  const title = author?.name ?? (kind ? (kind === 'category' ? categories : tags)[term].name : 'Latest insights from scout');
+const EYEBROW = { category: 'Category', tag: 'Topic', author: 'Author' } as const;
+
+/** Blog home page, and the category, tag and author archives: a list of articles with a sidebar. */
+export default function ListView({ kind, term, author, posts, page, pages, categories }: ListPage & { categories: WpTerm[] }) {
+  const slug = term?.slug ?? author?.slug ?? '';
+  const title = author?.name ?? term?.name;
+  const intro = term?.description || author?.description;
   return (
     <div className="sc-wrap">
-      <header className="b-head">
-        {author && <span className="b-avatar">{img(author.avatar)}</span>}
-        <h1>{title}</h1>
-        {!kind && <p className="sc-lead">Explore expert-written blogs on IT monitoring, network security, and infrastructure optimization — helping your team stay ahead with the latest insights and strategies.</p>}
-        {author?.bioHtml && <div dangerouslySetInnerHTML={{ __html: author.bioHtml }} />}
-        <Categories current={kind === 'category' ? term : undefined} />
-      </header>
-      <div className={kind ? 'b-grid' : 'b-grid b-grid-home'}>
-        {posts.map((post, i) => <PostCard key={post.slug} post={post} lead={!kind && i === 0} tag={kind === 'tag'} eager={i < 3} />)}
-      </div>
-      {kind && (
-        <div className="b-promo b-promo-wide">
-          <NetworkDots />
-          <div>
-            <p className="b-promo-title">Build, Deploy &amp; Command AI Agents</p>
-            <p>Explore how Scout governs enterprise AI knowledge and agents from one platform.</p>
-          </div>
-          <TrialButton className="sc-btn sc-btn-light">Explore the Platform<Icon name="arrow" /></TrialButton>
-        </div>
+      {kind ? (
+        <header className="b-head">
+          {author?.avatar && <span className="b-avatar"><img src={author.avatar} alt="" width={96} height={96} /></span>}
+          <p className="b-eyebrow">{EYEBROW[kind]}</p>
+          <h1>{title}</h1>
+          {intro && <p className="sc-lead">{intro}</p>}
+        </header>
+      ) : (
+        // The blog home has no visible heading; this one is for screen readers and search engines.
+        <h1 className="b-sr">Latest insights from Scout</h1>
       )}
-      <Pagination root={kind ? termUrl(kind, term) : '/blog/'} page={page} pages={pages} />
+      <div className={kind ? 'b-listing' : 'b-listing b-listing-home'}>
+        <div className="b-list-col">
+          <div className="b-list">
+            {posts.map((post, i) => <PostRow key={post.id} post={post} eager={i < 2} />)}
+          </div>
+          <Pagination root={kind ? termUrl(kind, slug) : '/blog/'} page={page} pages={pages} />
+          <PromoBanner wide className="b-promo-bottom" />
+        </div>
+        <aside className="b-list-side">
+          <Categories list={categories} current={kind === 'category' ? slug : kind ? '' : undefined} />
+          <PromoBanner className="b-list-promo" />
+        </aside>
+      </div>
     </div>
   );
 }

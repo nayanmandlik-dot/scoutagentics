@@ -1,15 +1,6 @@
 import type { Metadata } from 'next';
-import '../../../../components/ds/scout.css';
-import { RevealOnScroll } from '../../../../components/ds/Motion';
-import SiteHeader from '../../../../components/ds/SiteHeader';
-import FeatureHighlights from '../../../../components/sections/FeatureHighlights';
-import SiteFooter from '../../../../components/site/SiteFooter';
-import TrialModal from '../../../../components/modals/TrialModal';
-import { SCRIPTS } from '../../../../lib/site-scripts';
-import BackToTop from '../../../../components/interactive/BackToTop';
-import GtmNoScript from '../../../../components/runtime/GtmNoScript';
-import SiteScripts from '../../../../components/runtime/SiteScripts';
-import { BookDemoButton, BookDemoLink } from '../../../../components/ds/BookDemo';
+import CaseStudyPage from '@/components/case-study/CaseStudyPage';
+import { BookDemoLink } from '@/components/ds/BookDemo';
 
 export const metadata: Metadata = {
   title: 'IT Reliability Reporting for Financial Firms | Scout',
@@ -40,200 +31,145 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.scoutagentics.com/\" },\n        { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"Improving IT Reliability Reporting for a Financial Institution\" }\n      ]\n    },\n    {\n      \"@type\": \"Article\",\n      \"mainEntityOfPage\": {\n        \"@type\": \"WebPage\",\n        \"@id\": \"https://www.scoutagentics.com/itreliabilityreporting.html\"\n      },\n      \"headline\": \"IT Reliability Reporting for Financial Firms | Scout\",\n      \"description\": \"A large financial institution unified fragmented uptime reporting into a single RI² score, giving executives real-time reliability visibility across IT.\",\n      \"image\": {\n        \"@type\": \"ImageObject\",\n        \"url\": \"https://www.scoutagentics.com/Images/case-studies/meta-image-rpi-case-study-6.jpg\",\n        \"width\": 1200,\n        \"height\": 800\n      },\n      \"author\": {\n        \"@id\": \"https://www.scoutagentics.com/#organization\",\n        \"@type\": \"Organization\",\n        \"name\": \"Scout\",\n        \"url\": \"https://www.scoutagentics.com/\"\n      },\n      \"publisher\": {\n        \"@id\": \"https://www.scoutagentics.com/#organization\",\n        \"@type\": \"Organization\",\n        \"name\": \"Scout\",\n        \"logo\": {\n          \"@type\": \"ImageObject\",\n          \"url\": \"https://www.scoutagentics.com/Images/Scout.webp\"\n        }\n      },\n      \"datePublished\": \"2026-02-26\",\n      \"dateModified\": \"2026-09-23\"\n    }\n  ]\n}\n" }} />
-      <link rel="stylesheet" href="/site/css/pages.css" />
-      <div className="sc">
-        <SiteHeader />
-      </div>
-      <main className="pg pg-article" id="pg-itreliabilityreporting">
-      <div className="cs-page-bg">
-        <section className="cs-hero-band" style={{"padding":"80px","marginTop":"10px"}}>
-          <div className="container">
-            <div>
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb">
-                  <li className="breadcrumb-item">
-                    <a href="/" style={{"color":"#c3c3c3"}}>
-                      <i className="fa-solid fa-house"></i>
-                      {" Home"}
-                    </a>
-                  </li>
-                  <li className="breadcrumb-item active" aria-current="page" style={{"color":"white","textDecoration":"none"}}>
-                    Improving IT Reliability Reporting for a Financial Institution
-                  </li>
-                </ol>
-              </nav>
-            </div>
-            <div className="row mt-4">
-              <div className="col text-center">
-                <div>
-                  <p className="sub-title">
-                    Product Case Study
-                  </p>
-                  <h1 className="case-study-main-heading">
-                    Improving IT Reliability Reporting for a Financial Institution
-                  </h1>
-                  <p className="sub-title-1">
-                    Streamlining IT Reliability for a Financial Institution
-                  </p>
-                  <span className="case-study-published-date">
-                    Feb 26, 2026
-                  </span>
-                  {" "}
-                  <button type="button" className="btn btn-primary book-a-demo-usecase" title="Schedule a Demo">
-                    <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-                      Take a Product Tour
-                    </BookDemoLink>
-                  </button>
-                </div>
+    <CaseStudyPage
+      href="/itreliabilityreporting.html"
+      title="Improving IT Reliability Reporting for a Financial Institution"
+      subtitle="Streamlining IT Reliability for a Financial Institution"
+      metadata={metadata}
+    >
+      <section className="Dashboard-overview-section">
+        <div className="container">
+          <div className="dashboard-title pt-3 cs-shortdesc cs-long">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-6">
+                <h2>
+                  Overview
+                </h2>
+                <p>
+                  {"A mid-to-large financial institution (obscured name), like many financial firms, ran a hybrid set-up with on-prem core services and cloud-native digital banking apps, as well as a wide area network that covered branches, call centres and home office staff. But its reliability reporting system was the weak link. Teams had plenty of monitoring tools and a whole load of data, yet they couldn't agree on what was meant by 'reliable'. Their monthly service reliability reports were manually cobbled together from a load of different providers and teams. Here's what had been going on: each team (app, network, infrastructure) was producing their own reliability KPIs that painted slightly different pictures. By the time executives got their regular updates, they were often late, a bit too techie for them, and frequently up for discussion rather than action. Leadership were crying out for a standardised, auditable reliability score that worked across the lot - apps, network, cloud and on-prem. It needed to give them clear drivers, trends and accountability, without any of the tech speak."}
+                </p>
+              </div>
+              <div className="col-lg-6">
+                <img src="/Images/case-studies/meta-image-rpi-case-study-6.jpg" alt="Improving IT Reliability Reporting" className="sd-img" />
               </div>
             </div>
           </div>
-        </section>
-        <section className="Dashboard-overview-section">
-          <div className="container">
-            <div className="dashboard-title pt-3">
-              <h2>
-                Overview
-              </h2>
-              <p>
-                {"A mid-to-large financial institution (obscured name), like many financial firms, ran a hybrid set-up with on-prem core services and cloud-native digital banking apps, as well as a wide area network that covered branches, call centres and home office staff. But its reliability reporting system was the weak link. Teams had plenty of monitoring tools and a whole load of data, yet they couldn't agree on what was meant by 'reliable'. Their monthly service reliability reports were manually cobbled together from a load of different providers and teams. Here's what had been going on: each team (app, network, infrastructure) was producing their own reliability KPIs that painted slightly different pictures. By the time executives got their regular updates, they were often late, a bit too techie for them, and frequently up for discussion rather than action. Leadership were crying out for a standardised, auditable reliability score that worked across the lot - apps, network, cloud and on-prem. It needed to give them clear drivers, trends and accountability, without any of the tech speak."}
-              </p>
-            </div>
-            <div className="dashboard-title">
-              <h2>
-                Solution Overview
-              </h2>
-              <p>
-                This financial institution implemented Scout - a cloud-based Event Intelligence Service that translates complex telemetry into plain English and tells the business what to do.
-              </p>
-              <p>
-                {"The centrepiece of the rollout was the "}
-                <a href="/feature/RPI-index.html" style={{"textDecoration":"none","color":"#0669ff"}}>
-                  {" RI²"}
-                </a>
-                {" which provides a unified Reliability Intelligence Index score for each critical service. This enables teams to measure reliability consistently, rather than debating definitions."}
-              </p>
-              <p>
+          <div className="dashboard-title">
+            <h2>
+              Solution Overview
+            </h2>
+            <p>
+              This financial institution implemented Scout - a cloud-based Event Intelligence Service that translates complex telemetry into plain English and tells the business what to do.
+            </p>
+            <p>
+              {"The centrepiece of the rollout was the "}
+              <a href="/feature/RPI-index.html" style={{"textDecoration":"none","color":"#0669ff"}}>
+                {" RI²"}
+              </a>
+              {" which provides a unified Reliability Intelligence Index score for each critical service. This enables teams to measure reliability consistently, rather than debating definitions."}
+            </p>
+            <p>
+              <b>
+                What changed in practice
+              </b>
+            </p>
+            <p>
+              Scout gave the business a reliability operating model that they could really work with:
+            </p>
+            <ul>
+              <li>
                 <b>
-                  What changed in practice
+                  One single reliability KPI per service:
                 </b>
-              </p>
-              <p>
-                Scout gave the business a reliability operating model that they could really work with:
-              </p>
-              <ul>
-                <li>
-                  <b>
-                    One single reliability KPI per service:
-                  </b>
-                  {" that is, the RI² score - designed to tell you how reliable a service actually is."}
-                </li>
-                <li>
-                  <b>
-                    Explainable drivers:
-                  </b>
-                  {" the RI² score breaks down which bits have had an effect on overall performance (this is shown as a percentage of total impact)."}
-                </li>
-                <li>
-                  <b>
-                    Predictive reliability analysis:
-                  </b>
-                  {" the team used forecasting to predict how much of an impact specific fixes would have on future reliability - so they could have a sensible conversation about whether the investment was worth it."}
-                </li>
-                <li>
-                  <b>
-                    Reliable reporting:
-                  </b>
-                  {" weekly and monthly reports were written up for IT leaders and executives that were all about business service reliability - they didn't need to spend time poring over raw numbers."}
-                </li>
-              </ul>
-            </div>
-            <div className="dashboard-title">
-              <h2>
-                Architecture
-              </h2>
-              <p>
-                {"Scout was layered on top of the institution's existing monitoring set-up - no wholesale replacement. It uncovered all the hidden signals, filtered out the noise and produced a single reliability dashboard that worked for both day-to-day troubleshooting and continuous improvement work."}
-              </p>
-              <ul>
-                <li>
-                  <b>
-                    Existing telemetry sources:
-                  </b>
-                  {" gets data from APM (performance tracing), network monitoring (latency/jitter/packet loss), infrastructure and cloud metrics, logs/events/alerts, and on-prem and multi-cloud set-ups."}
-                </li>
-                <li>
-                  <b>
-                    Scout Event Intelligence Service (EIS):
-                  </b>
-                  {" normalises all the signals from the end-to-end service path, then calculates a single Reliability Intelligence Index (RI²) using the RI² 13 bucket model. It adds trend tracking over 100 days and predictive reliability scoring (predicting RI² after you've fixed whatever was broken). It also gives you clear, plain-language insights from GenAI, along with some guided root cause analysis."}
-                </li>
-                <li>
-                  <b>
-                    Reliability outputs:
-                  </b>
-                  {" gives the business a reliability dashboard, weekly/monthly reporting, top drivers analysis and reliability impact analysis and integrates with their existing alerts and dashboards."}
-                </li>
-              </ul>
-            </div>
-            <div className="dashboard-title">
-              <h2>
-                Results
-              </h2>
-              <p>
-                Within their initial rollout window, the financial institution moved from debating reliability to actually acting on it. Before Scout, reporting was a manual exercise that was late and confusing, and often argued over. Different teams (apps, network and infrastructure) were relying on different KPIs and different tools. After implementing the Scout RI², reporting became standardised and reliable (ha!), with one clear RI² score per service. Both IT and business stakeholders could understand it.
-              </p>
-              <p>
-                {"Operationally, root cause analysis improved because teams stopped jumping between different tools. They started using what really mattered - the RI² scores and the 'top drivers' that were impacted - to pinpoint what was really impacting service reliability. Executive updates also became clearer and more consistent as they were based on plain English reliability and performance insights. And finally, when it came to planning improvements, teams could justify their priorities because they could forecast exactly how much of an impact specific fixes would have on future reliability scores. That meant they could track continuous reliability improvements across application, network, cloud and on-prem environments with much more confidence."}
-              </p>
-            </div>
-            <div className="dashboard-title">
-              <h2>
-                Lessons Learned
-              </h2>
-              <ul>
-                <li>
-                  <p>
-                    {"A shared reliability language beats more dashboards. If your reliability reporting still depends on manual rollups, competing dashboards, or “SLA theater,” you’re not missing data, you're missing a reliability language everyone can share."}
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    {"One score, clear drivers, faster action. Scout delivers that language through the Reliability Intelligence Index (RI²) and plain-language reliability & performance insights. That means you can measure business service reliability in real time, explain the “why,” and forecast the impact of fixes before shipping."}
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    {"Looking to see what Scout can do for you? "}
-                    <BookDemoLink style={{"textDecoration":"none","color":"#0669ff"}}>
-                      Book a demo
-                    </BookDemoLink>
-                    {" and take a closer look at the Scout RI²."}
-                  </p>
-                </li>
-              </ul>
-            </div>
+                {" that is, the RI² score - designed to tell you how reliable a service actually is."}
+              </li>
+              <li>
+                <b>
+                  Explainable drivers:
+                </b>
+                {" the RI² score breaks down which bits have had an effect on overall performance (this is shown as a percentage of total impact)."}
+              </li>
+              <li>
+                <b>
+                  Predictive reliability analysis:
+                </b>
+                {" the team used forecasting to predict how much of an impact specific fixes would have on future reliability - so they could have a sensible conversation about whether the investment was worth it."}
+              </li>
+              <li>
+                <b>
+                  Reliable reporting:
+                </b>
+                {" weekly and monthly reports were written up for IT leaders and executives that were all about business service reliability - they didn't need to spend time poring over raw numbers."}
+              </li>
+            </ul>
           </div>
-        </section>
-        <FeatureHighlights />
-      </div>
-      </main>
-      <SiteFooter />
-      <div className="sticky-contact-button">
-        <BookDemoButton className="sticky-button">
-          Book a Scout Demo
-        </BookDemoButton>
-      </div>
-      <BackToTop alwaysVisible />
-      <GtmNoScript />
-      <TrialModal />
-      <RevealOnScroll auto />
-      <SiteScripts scripts={SCRIPTS.standard} />
-    </>
+          <div className="dashboard-title">
+            <h2>
+              Architecture
+            </h2>
+            <p>
+              {"Scout was layered on top of the institution's existing monitoring set-up - no wholesale replacement. It uncovered all the hidden signals, filtered out the noise and produced a single reliability dashboard that worked for both day-to-day troubleshooting and continuous improvement work."}
+            </p>
+            <ul>
+              <li>
+                <b>
+                  Existing telemetry sources:
+                </b>
+                {" gets data from APM (performance tracing), network monitoring (latency/jitter/packet loss), infrastructure and cloud metrics, logs/events/alerts, and on-prem and multi-cloud set-ups."}
+              </li>
+              <li>
+                <b>
+                  Scout Event Intelligence Service (EIS):
+                </b>
+                {" normalises all the signals from the end-to-end service path, then calculates a single Reliability Intelligence Index (RI²) using the RI² 13 bucket model. It adds trend tracking over 100 days and predictive reliability scoring (predicting RI² after you've fixed whatever was broken). It also gives you clear, plain-language insights from GenAI, along with some guided root cause analysis."}
+              </li>
+              <li>
+                <b>
+                  Reliability outputs:
+                </b>
+                {" gives the business a reliability dashboard, weekly/monthly reporting, top drivers analysis and reliability impact analysis and integrates with their existing alerts and dashboards."}
+              </li>
+            </ul>
+          </div>
+          <div className="dashboard-title">
+            <h2>
+              Results
+            </h2>
+            <p>
+              Within their initial rollout window, the financial institution moved from debating reliability to actually acting on it. Before Scout, reporting was a manual exercise that was late and confusing, and often argued over. Different teams (apps, network and infrastructure) were relying on different KPIs and different tools. After implementing the Scout RI², reporting became standardised and reliable (ha!), with one clear RI² score per service. Both IT and business stakeholders could understand it.
+            </p>
+            <p>
+              {"Operationally, root cause analysis improved because teams stopped jumping between different tools. They started using what really mattered - the RI² scores and the 'top drivers' that were impacted - to pinpoint what was really impacting service reliability. Executive updates also became clearer and more consistent as they were based on plain English reliability and performance insights. And finally, when it came to planning improvements, teams could justify their priorities because they could forecast exactly how much of an impact specific fixes would have on future reliability scores. That meant they could track continuous reliability improvements across application, network, cloud and on-prem environments with much more confidence."}
+            </p>
+          </div>
+          <div className="dashboard-title">
+            <h2>
+              Lessons Learned
+            </h2>
+            <ul>
+              <li>
+                <p>
+                  {"A shared reliability language beats more dashboards. If your reliability reporting still depends on manual rollups, competing dashboards, or “SLA theater,” you’re not missing data, you're missing a reliability language everyone can share."}
+                </p>
+              </li>
+              <li>
+                <p>
+                  {"One score, clear drivers, faster action. Scout delivers that language through the Reliability Intelligence Index (RI²) and plain-language reliability & performance insights. That means you can measure business service reliability in real time, explain the “why,” and forecast the impact of fixes before shipping."}
+                </p>
+              </li>
+              <li>
+                <p>
+                  {"Looking to see what Scout can do for you? "}
+                  <BookDemoLink style={{"textDecoration":"none","color":"#0669ff"}}>
+                    Book a demo
+                  </BookDemoLink>
+                  {" and take a closer look at the Scout RI²."}
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </CaseStudyPage>
   );
 }

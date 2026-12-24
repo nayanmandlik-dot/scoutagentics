@@ -17,7 +17,7 @@ import '../../../../components/recodeit/recodeit-approach.css';
 import RecodeItFaq from '../../../../components/recodeit/RecodeItFaq';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 import HookBanner from '../../../../components/sections/HookBanner';
 import Icon from '../../../../components/ds/Icon';
 

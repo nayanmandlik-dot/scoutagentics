@@ -15,7 +15,7 @@ import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
 import LiveProof from '../../../../components/sections/LiveProof';
-import { CASES } from '../../../../data/case-stories';
+import { CASES } from '../../../../data/proof-stories';
 
 export const metadata: Metadata = {
   title: 'Mission Control See Your Entire AI Workforce | Scout',

@@ -1,12 +1,12 @@
 import { isValidElement, type ReactNode } from 'react';
-import type { CaseStory } from '../../data/case-stories';
+import type { CaseStory } from '../../data/proof-stories';
 import ProofDeck from './ProofDeck';
 
 export type LiveProofProps = {
   /** Put the coloured part in a <span>. */
   title: ReactNode;
   lead: string;
-  /** Three stories from data/case-stories.ts, first one shown first. */
+  /** Three stories from data/proof-stories.ts, first one shown first. */
   stories: CaseStory[];
   /** Show the "Read more case studies" button. */
   more?: boolean;

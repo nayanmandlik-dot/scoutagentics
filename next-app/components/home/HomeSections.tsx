@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { agents } from '../../data/home';
 import { TrustBar } from './TrustBar';
-import { CASES } from '../../data/case-stories';
+import { CASES } from '../../data/proof-stories';
 import BlogCards from '../sections/BlogCards';
 import HookBanner from '../sections/HookBanner';
 import LiveProof from '../sections/LiveProof';

@@ -8,7 +8,7 @@ import { SCRIPTS } from '../../../../lib/site-scripts';
 import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
-import { CaseStudyLibrary, CaseStudyList, CaseStudySearch } from '../../../../components/sections/CaseStudyLibrary';
+import { CaseStudyLibrary, CaseStudyList, CaseStudySearch } from '@/components/case-study/CaseStudyLibrary';
 import { BookDemoButton } from '../../../../components/ds/BookDemo';
 
 export const metadata: Metadata = {

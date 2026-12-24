@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm --prefix next-app run dev",
     "build": "npm --prefix next-app run build",
-    "preview": "npm --prefix next-app run preview",
+    "start": "npm --prefix next-app run start",
     "typecheck": "npm --prefix next-app run typecheck",
     "install:app": "npm --prefix next-app install"
   }

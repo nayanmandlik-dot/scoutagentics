@@ -17,10 +17,9 @@ Or from this folder (`next-app/`): `npm install`, then `npm run dev`.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server with live reload, http://localhost:3000 |
-| `npm run build` | Static site in `out/`, ready to upload to S3 |
-| `npm run preview` | Serves `out/` at http://127.0.0.1:4321, behaving like production |
+| `npm run build` | Production build (needs to reach WordPress to prebuild the blog; builds without it if it cannot) |
+| `npm run start` | Serves the production build at http://localhost:3000 |
 | `npm run typecheck` | TypeScript check |
-| `npm run blog:import` | Copies new posts from WordPress into `content/blog/` |
 
 Pages keep their live URLs, for example http://localhost:3000/contact-us.html and http://localhost:3000/blog/.
 Forms and tracking in a local copy still reach the real HubSpot and analytics accounts.
@@ -34,7 +33,7 @@ next-app/
 │   │   ├── layout.tsx             <html> and <body>
 │   │   ├── page.tsx               /
 │   │   ├── (product)/             /AI-feature.html, /Pricing-Page.html, /assessment.html, ...
-│   │   ├── (case-studies)/        Case study pages, e.g. /eisroicasestudy.html
+│   │   ├── (case-studies)/        All 48 case study pages, e.g. /eisroicasestudy.html (each is its article inside CaseStudyPage)
 │   │   ├── (company)/             /contact-us.html, /executiveleadership.html, ...
 │   │   ├── (legal)/               /Privacy-policy.html, /Term-condition.html, /legalnotice.html
 │   │   ├── legal/                 /legal/subprocessors.html
@@ -42,37 +41,41 @@ next-app/
 │   │   ├── feature/               /feature/*.html
 │   │   ├── Solutions/             /Solutions/*.html
 │   │   ├── lu/                    /lu/*.html landing pages
-│   │   └── dev-alias/             Dev-only aliases for URLs with spaces (removed from builds)
-│   └── (blog)/blog/[[...path]]/   Every /blog/ URL: home, posts, categories, tags, authors, pages
+│   │   ├── dev-alias/             Aliases for the case study URLs with spaces (see next.config.mjs)
+│   │   └── design-previews/       Design options for review on the dev server (hidden in production by proxy.ts)
+│   ├── (blog)/blog/[[...path]]/   Every /blog/ URL: home, posts, categories, tags, authors, pages (live from WordPress)
+│   ├── (blog)/blog/feed/, post-sitemap.xml/, sitemap_index.xml/   RSS and sitemaps, live from WordPress
+│   ├── api/revalidate/            Called by WordPress when content changes
+│   └── global-not-found.tsx       404 page for URLs no page matches
 ├── components/
 │   ├── ds/                        Design system: SiteHeader, buttons, BookDemo, booking popup, icons
 │   ├── site/                      SiteFooter and its newsletter form
 │   ├── layout/                    LandingNavbar, for the lu/ pages
-│   ├── sections/                  Page sections used by several pages: CaseStudyHero, FaqSection, ProductFeature, ...
+│   ├── sections/                  Page sections used by several pages: BlogCards, FaqSection, ProductFeature, ...
+│   ├── case-study/                Case study pages: CaseStudyPage (everything around the article), hero, share, related cards, library
 │   ├── interactive/               Small behaviours: BackToTop, FeatureTabs, VideoModal, ImageAccordion, ...
 │   ├── governance/, docs/         AI governance assessment, documentation menu
 │   ├── home/, eis/, agent-studio/, mission-control/, ...   Sections belonging to one page
 │   ├── forms/, modals/            HubSpotForm, DemoRequestForm, ContactModal, TrialModal
-│   ├── blog/, seo/                Blog pages and their SEO tags
+│   ├── blog/                      Blog pages
 │   └── runtime/                   SiteScripts (loads third-party scripts), GtmNoScript
-├── data/                          Content kept apart from layout: case studies, FAQs, assessment, menus
-├── content/blog/                  Blog posts (one JSON each), categories, tags, authors, SEO tags
-├── lib/                           Blog data access, third-party script lists, shared hooks
-├── public/                        Stylesheets, images, fonts, robots.txt, sitemap.xml, llms.txt
-│   └── scripts/                   Start-up snippets for Google, Hotjar and LinkedIn
-└── scripts/                       Build, preview, blog import and the missing-file check
+├── data/                          Content kept apart from layout: case studies, proof stories, FAQs, assessment, menus
+├── lib/                           WordPress client (wordpress.ts, blog-routes.ts, wp-content.ts), script lists
+├── wordpress/                     WordPress plugin that tells the site when content changes
+└── public/                        Stylesheets, images, fonts, robots.txt, sitemap.xml, llms.txt
+    └── scripts/                   Start-up snippets for Google, Hotjar and LinkedIn
 ```
 
 ## Editing
 
 - **Header, menus, footer:** `components/ds/SiteHeader.tsx`, `data/navigation.ts` and `components/site/SiteFooter.tsx`. The `lu/` pages use `LandingNavbar` and `LandingFooter`.
 - **Title, description, social tags:** the `metadata` export at the top of each `page.tsx`. Icons and the font are in `app/(site)/layout.tsx`.
-- **New case study:** copy an existing page in `(case-studies)` and add it to `data/case-studies.ts`.
+- **New case study:** add it to `data/case-studies.ts` (title, picture, date; `listed: false` keeps it off /Case-Studies.html), then copy a page in `(case-studies)` and change its `metadata`, `href`, `title`, `subtitle` and article. `CaseStudyPage` adds the breadcrumb, date, JSON-LD, share buttons, related case studies, footer and scripts. Values that differ from the live site are listed under `differs` in the data file.
 - **Demo buttons:** `BookDemoLink` and `BookDemoButton` in `components/ds/BookDemo.tsx`.
 - **Third-party scripts:** `lib/site-scripts.ts`.
 - **One page:** its `page.tsx`, for example `app/(site)/(company)/contact-us.html/page.tsx`.
 - **Styles:** the original stylesheets in `public/CSS/`, loaded by each page in the original order.
-- **Blog post:** `content/blog/posts/<slug>.json`. Copy an existing post as a template for a new one.
+- **Blog posts:** write and publish them in WordPress. The blog pages read the WordPress REST API (`lib/wordpress.ts`) and update without a deploy; see Deploying.
 
 Markup follows the original HTML (same classes and structure), which is what keeps the design identical.
 Pages are rendered to static HTML and React hydrates them. Behaviour is written in React; `SiteScripts` then loads the
@@ -83,12 +86,17 @@ third-party libraries a page needs (Bootstrap, analytics, and slick on the AI pa
 ```bash
 npm run typecheck
 npm run lint
-npm run build && node scripts/verify-assets.mjs   # every file the pages and stylesheets refer to exists
+npm run build
 ```
 
 ## Deploying
 
-Not done. This project changes nothing on the live site, hosting or WordPress.
+Not done yet. The site now needs a Node.js host (for example Vercel, with Root Directory `next-app`); the blog is rendered from WordPress and kept fresh by incremental static regeneration.
+
+1. **Environment:** set `REVALIDATE_SECRET` to a long random value (see `.env.example`). `WP_API_BASE` is optional.
+2. **WordPress:** copy `wordpress/scout-revalidate.php` to `wp-content/mu-plugins/` and add `SCOUT_REVALIDATE_URL` and `SCOUT_REVALIDATE_SECRET` to `wp-config.php` (instructions at the top of the file). Publishing, updating, unpublishing or deleting a post then refreshes the blog within seconds; without it, pages refresh within 5 minutes. The same plugin adds each post's view count to the WordPress API and lets the site add one per reader (`/api/views`, using the same secret); until it is installed, the view counts are hidden.
+3. **CloudFront:** send `/blog/wp-json/*`, `/blog/wp-content/*`, `/blog/wp-admin/*`, `/blog/wp-includes/*`, `/blog/wp-login.php` and `/blog/xmlrpc.php` to WordPress and everything else to the Next.js host. Do not cache `/blog/wp-json/*` (it is not cached today), or new posts appear only when that cache expires.
+4. **Optional, SEO:** in Rank Math, General Settings > Others, switch on Headless CMS Support. Posts then use Rank Math's own titles and descriptions instead of ones built from the post.
 
 ## Design
 
@@ -96,7 +104,7 @@ Every page uses the Scout design system.
 
 - `components/ds/`: shared pieces (header, buttons, icons, dialogs, accordion, scroll reveals). `scout.css` holds the colours and type.
 - `components/home/`, `data/home.ts`, `data/navigation.ts`: home page and header menus.
-- `components/blog/`: blog lists and articles. Posts stay in `content/blog`.
+- `components/blog/`: blog lists and articles. Posts come live from WordPress.
 - All other pages keep their original markup and load `public/site/css/pages.css` (the theme) after recoloured copies of the old stylesheets. Edit both by hand.
 - Content is at most 1440px wide everywhere: `--sc-width` and `--sc-gutter` in `components/ds/scout.css`.
 - Font: Manrope for headings (600/700) and text (400), set by `--sc-display` and `--sc-text` in `scout.css`. The Agent Builder screen keeps Red Hat Text to match its reference picture.
@@ -109,15 +117,15 @@ Every page uses the Scout design system.
 - Healthcare page, "Start with the workflow": texts and pictures in `components/healthcare/StartPaths.tsx`.
 - Healthcare page, pictures around the assess card and in the AWS and privacy cards: `components/healthcare/AssessArt.tsx`.
 - Healthcare page, first section picture: `components/healthcare/DraftFlow.tsx` (agent names at the top of the file).
-- **Case study sections (every page):** use `components/sections/LiveProof.tsx`; the design is in `ProofDeck.tsx` and `live-proof.css` next to it. One story is in front and the next one fades off the right edge; "View all" shows the three side by side. Pictures are always shown whole: give a story `ratio` (width / height) in the data when its picture is not 3 / 2. Case studies show no result figures (user's choice, the results stay in the data); customer quotes and the advert pages do. Longer headings are set smaller so that they also take two lines. All stories and their results are in `data/case-stories.ts`; each page picks three by name. Results must come from the case study page the story links to.
-- **Blog sections (every page):** design in `components/sections/BlogCards.tsx`. Each page lists three article `slugs`; titles, texts, dates and pictures come from the blog data. Pictures on every blog card (also the blog list and related articles) come from `components/blog/CardPicture.tsx`: one 1200 x 630 frame, picture always whole. New blog pictures in that shape fill it exactly.
+- **Case study sections (every page):** use `components/sections/LiveProof.tsx`; the design is in `ProofDeck.tsx` and `live-proof.css` next to it. One story is in front and the next one fades off the right edge; "View all" shows the three side by side. Pictures are always shown whole: give a story `ratio` (width / height) in the data when its picture is not 3 / 2. Case studies show no result figures (user's choice, the results stay in the data); customer quotes and the advert pages do. Longer headings are set smaller so that they also take two lines. All stories and their results are in `data/proof-stories.ts`; each page picks three by name. Results must come from the case study page the story links to.
+- **Blog sections (every page):** design in `components/sections/BlogCards.tsx`. Each page lists three article `slugs`; titles, texts, dates and pictures come live from WordPress, like the blog. A post that is taken down is replaced by the newest one. Card styles are in `components/sections/cards.css`, shared with the case study cards. Pictures on the blog cards (these and the related articles) come from `components/blog/CardPicture.tsx`: one 1200 x 630 frame, picture always whole (the original upload, since some of WordPress's smaller copies are cropped). New blog pictures in that shape fill it exactly.
 - **FAQ sections (every page):** design in `components/eis/FaqSplit.tsx`. Pages use `components/sections/FaqSection.tsx` with questions from `data/faqs.ts` or their own list; Homepage and healthcare questions are in `data/home.ts`. The speech bubbles on the left are drawn in `components/eis/FaqBubbles.tsx`; the earlier 3D pictures (`faq-scenes.tsx`, `home-faq-scenes.tsx`, `recodeit-faq-scenes.tsx` and the `scene` names) are no longer shown.
 - These three sections are dark on light pages too (`components/ds/scout.css`, "shared FAQ, blog and case study sections"). The blog list, related articles, article FAQs (`components/blog/blog.css`) and the case study library use the same style.
 - Agent Studio "The build problem" section: `components/agent-studio/BuildProblem.tsx` (text and numbers at the top of the file), drawings in `iso.tsx`.
 - Agent Studio "The fix" section: layout in `components/agent-studio/fix-story.css`. Its animated visuals are the live site's originals; do not change `.ags-fix-visual` or `.agsv-*`.
 - Agent Studio "The full lifecycle" section: `components/agent-studio/Lifecycle.tsx` (text at the top of the file).
 - Agent Studio "Design & Build" section: `components/agent-studio/ConnectedCanvas.tsx` (steps and features at the top of the file).
-- **Hook banners (calls to action, every page):** design in `components/sections/HookBanner.tsx` and `hook-banner.css`; each page passes its own title, text and buttons. `SuccessCta.tsx` (solution pages) and `TrialBanner.tsx` (`/lu/` pages) are ready-made versions. Colours are in `components/ds/network-dots.css`, the drifting dots in `network-dots.ts`. Banners inside blog articles (`.network-section` in the stored article) get the same look from `components/blog/blog.css`. The dots stand still for visitors who ask for reduced motion.
+- **Hook banners (calls to action, every page):** design in `components/sections/HookBanner.tsx` and `hook-banner.css`; each page passes its own title, text and buttons. `SuccessCta.tsx` (solution pages) and `TrialBanner.tsx` (`/lu/` pages) are ready-made versions. Colours are in `components/ds/network-dots.css`, the drifting dots in `network-dots.ts`. Banners inside blog articles (`.network-section` in the article) and the blog's own banner (`components/blog/PromoBanner.tsx`) get the same look from `components/blog/blog.css`. The dots stand still for visitors who ask for reduced motion.
 - Footer newsletter: text on the left, sign-up on the right; the words are in `components/site/footer-data.ts`, the look in `components/site/site-footer.css`.
 - Agent Studio "Governed by default" section: `components/agent-studio/ControlCheck.tsx` (controls and numbers at the top of the file).
 - Alternating section backgrounds: rules and shades (`--sc-shade-dark`, `--sc-shade-light`) are at the end of `scout.css` and apply to every page.

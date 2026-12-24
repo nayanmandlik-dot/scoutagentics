@@ -14,6 +14,7 @@ export default defineConfig([
       'app/(blog)/**',
       'components/layout/**',
       'components/sections/**',
+      'components/case-study/**',
       'components/modals/**',
       // The site footer is used on the migrated pages, so it follows the same rules.
       'components/site/**',
