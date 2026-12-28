@@ -1,0 +1,1206 @@
+/* ==========================================================================
+   Mission Control Google Ads landing page
+   Scout brand tokens (DM Sans, flat navy, cyan accent). Flat, editorial system:
+   open layouts instead of card grids, small radii, solid surfaces (no image
+   backgrounds, no glass), minimal shadow. One primary action, used everywhere:
+   "Request a Mission Control Demo".
+
+   Every selector is scoped under .mc-page and prefixed mc-, so the file can be
+   dropped into the existing site without touching its global styles.
+
+   Next.js copy of CSS/mission-control-ai-workforce.css (ScoutIT-Marketing), used by
+   /lu/mission-control-ai-workforce.html and /lu/agentic-ai-workforce.html. Changes from the original:
+   - html/body rules apply only while a .mc-page is on the page (html:has(.mc-page)).
+   - Scroll reveals follow RevealOnScroll (components/ds/Motion.tsx): data-reveal="wait" until seen,
+     then "in", instead of the .mc-js and .is-in classes the original inline script added.
+   - Image URLs point to /lu/.
+   ========================================================================== */
+.mc-page {
+    --mc-bg: #071823;
+    --mc-band: #0c2231;
+    --mc-surface: #0a1b27;
+    --mc-surface-2: #12212e;
+    --mc-ink: #f0f9ff;
+    --mc-body: #cbd5e1;
+    --mc-muted: #a4b6c4;
+    --mc-cyan: #22d3ee;
+    --mc-cyan-hi: #73fdff;
+    --mc-line: rgba(255, 255, 255, 0.12);
+    --mc-line-strong: rgba(255, 255, 255, 0.22);
+    --mc-btn: linear-gradient(135deg, #0369a1 0%, #0e7490 100%);
+    --mc-btn-hover: linear-gradient(135deg, #0378b8 0%, #0f8aa9 100%);
+    --mc-header-h: 72px;
+    --mc-r: 6px;
+
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--mc-body);
+    background-color: var(--mc-bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+
+.mc-page *,
+.mc-page *::before,
+.mc-page *::after {
+    box-sizing: border-box;
+}
+/* Resets use :where() so they have zero specificity and never beat the component classes below. */
+:where(.mc-page) :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+}
+:where(.mc-page) :is(ul, ol) {
+    list-style: none;
+}
+:where(.mc-page) img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+:where(.mc-page) svg {
+    display: block;
+}
+:where(.mc-page) :is(button, input) {
+    font: inherit;
+    color: inherit;
+}
+
+/* container: Bootstrap .container.lu-container (widths and side padding come from CSS/lu-common.css, as on the other lu pages) */
+.mc-wrap {
+    position: relative;
+}
+.mc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.mc-page :focus-visible {
+    outline: 3px solid var(--mc-cyan-hi);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- Type ---------- */
+.mc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    margin-bottom: 22px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--mc-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.mc-eyebrow::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .mc-eyebrow::before {
+        animation: mc-blink 1.5s infinite;
+    }
+}
+@keyframes mc-blink {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+    50% {
+        opacity: 0.6;
+        box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.08);
+    }
+}
+.mc-h2 {
+    text-wrap: balance;
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.18;
+    letter-spacing: -1px;
+    color: var(--mc-ink);
+}
+.mc-h2 em {
+    font-style: normal;
+    color: var(--mc-cyan);
+}
+.mc-h3 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    color: var(--mc-ink);
+}
+.mc-lead {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--mc-muted);
+    /* max-width: 620px; */
+}
+.mc-section {
+    padding: 70px 0;
+}
+.mc-section {
+    position: relative;
+    border-top: 1px solid var(--mc-line);
+}
+.mc-section::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: min(560px, 60%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.55), transparent);
+    pointer-events: none;
+}
+.mc-band {
+    background: linear-gradient(180deg, #0d2535 0%, #0b202e 100%);
+}
+.mc-head {
+    margin-bottom: 52px;
+    max-width: 760px;
+}
+.mc-head .mc-h2 {
+    margin-bottom: 16px;
+}
+.mc-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* ---------- Button (one primary action) ---------- */
+.mc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(115, 253, 255, 0.35);
+    background: var(--mc-btn);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(2, 12, 18, 0.4);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.mc-btn:hover {
+    background: var(--mc-btn-hover);
+    transform: translateY(-1px);
+}
+.mc-btn:active {
+    transform: none;
+}
+.mc-btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
+}
+.mc-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+.mc-btn-sm {
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 15px;
+}
+.mc-btn-block {
+    width: 100%;
+}
+
+/* ---------- Header: same glass pill as the site header, logo + the one action ---------- */
+.mc-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 14px 0;
+    background: transparent;
+}
+.mc-header-bar {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 20px 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    box-shadow: 0 10px 34px rgba(2, 12, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+/* blur on a pseudo-element, same as the site navbar */
+.mc-header-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50px;
+    background: linear-gradient(180deg, rgba(16, 46, 60, 0.6) 0%, rgba(8, 28, 38, 0.62) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+}
+/* desktop navigation inside the pill */
+.mc-brand {
+    display: inline-flex;
+    flex: none;
+}
+.mc-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+.mc-nav-link {
+    padding: 8px 14px;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+.mc-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.mc-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url('/lu/whitehamburger.svg');
+    background-size: cover;
+    cursor: pointer;
+}
+
+/* mobile offcanvas menu */
+.mc-offcanvas-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: rgba(2, 12, 18, 0.6);
+}
+.mc-offcanvas {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    width: min(320px, 85vw);
+    padding: 16px 20px 24px;
+    background: linear-gradient(180deg, #002e45 0%, #474747 100%);
+    border-left: 1px solid rgba(12, 105, 131, 0.35);
+    color: #e6edf3;
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.2s ease-out, visibility 0.2s;
+}
+.mc-offcanvas.is-open {
+    transform: none;
+    visibility: visible;
+}
+.mc-offcanvas:focus {
+    outline: none;
+}
+.mc-offcanvas-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mc-offcanvas-close {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.85;
+}
+.mc-offcanvas-close:hover {
+    opacity: 1;
+}
+.mc-offcanvas-close::before,
+.mc-offcanvas-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.mc-offcanvas-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+.mc-offcanvas-body {
+    gap: 4px;
+    padding-top: 14px;
+}
+.mc-offcanvas-link {
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.mc-offcanvas-link:hover {
+    background: rgba(12, 105, 131, 0.18);
+}
+.mc-offcanvas-body .mc-btn {
+    margin-top: 16px;
+}
+.mc-no-scroll {
+    overflow: hidden;
+}
+
+/* anchored sections clear the fixed header */
+.mc-hero,
+.mc-section {
+    scroll-margin-top: var(--mc-header-h);
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.mc-page) {
+        scroll-behavior: smooth;
+    }
+}
+
+.mc-logo {
+    height: 36px;
+    width: auto;
+}
+
+/* ---------- 1. Hero ---------- */
+.mc-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(56px + var(--mc-header-h)) 0 72px;
+}
+.mc-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(640px 380px at 80% 40%, rgba(34, 211, 238, 0.1), transparent 70%), radial-gradient(520px 300px at 6% 0%, rgba(3, 105, 161, 0.14), transparent 70%);
+}
+.mc-hero > .mc-wrap {
+    position: relative;
+}
+.mc-hero-row {
+    --bs-gutter-x: 56px;
+    --bs-gutter-y: 40px;
+}
+.mc-h1 {
+    /* text-wrap: balance; */
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--mc-ink);
+    margin-bottom: 22px;
+}
+.mc-hero .mc-lead {
+    margin-bottom: 30px;
+}
+.mc-checks {
+    gap: 10px;
+    margin-top: 26px;
+}
+.mc-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--mc-body);
+}
+.mc-checks svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    margin-top: 3px;
+    color: var(--mc-cyan);
+}
+.mc-hero-art {
+    position: relative;
+    /* max-width: 560px; */
+    margin-left: auto;
+    padding: 14px;
+    line-height: 0;
+    /* border: 1px solid var(--mc-line-strong); */
+    border-radius: var(--mc-r);
+    /* background: radial-gradient(circle at 50% 46%, #1b3548 0%, #0e1b28 62%, #09131c 100%);
+    box-shadow: 0 16px 40px rgba(2, 12, 18, 0.5); */
+}
+
+.mc-hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.2) 0%, rgba(34, 211, 238, 0) 65%);
+    pointer-events: none;
+}
+.mc-hero-art-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: 92%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+    pointer-events: none;
+}
+.mc-hero-art img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- 2. Challenge: circuit traces fading in from the right ---------- */
+#mc-challenge {
+    overflow: hidden;
+}
+#mc-challenge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: min(70%, 1000px);
+    background: url('/lu/circuit-traces-edges.webp') right center / auto 100% no-repeat;
+    opacity: 0.75;
+    pointer-events: none;
+}
+#mc-challenge > .mc-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- 2. Challenge: four open columns ---------- */
+.mc-asks {
+    --bs-gutter-x: 32px;
+    --bs-gutter-y: 36px;
+    margin-top: calc(8px - var(--bs-gutter-y));
+}
+.mc-ask .mc-num {
+    display: block;
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--mc-cyan);
+    opacity: 0.85;
+    margin-bottom: 18px;
+}
+.mc-ask .mc-h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.mc-ask p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mc-muted);
+}
+.mc-bridge {
+    margin-top: 52px;
+    padding: 30px 36px;
+    border-radius: 8px;
+    background: #123142;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+}
+.mc-bridge-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 520px;
+}
+.mc-bridge p {
+    max-width: 520px;
+    font-size: 16px;
+    color: var(--mc-muted);
+}
+.mc-bridge strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+    font-weight: 700;
+    color: var(--mc-ink);
+    max-width: 520px;
+}
+
+/* ---------- 4. Chat ---------- */
+.mc-chat {
+    --bs-gutter-x: 72px;
+    --bs-gutter-y: 40px;
+}
+.mc-chat .mc-h2 {
+    margin-bottom: 18px;
+}
+.mc-agents {
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 0;
+}
+.mc-agents li {
+    padding: 7px 14px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.08);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mc-cyan-hi);
+}
+.mc-modes {
+    gap: 14px;
+    margin-top: 26px;
+    max-width: 520px;
+}
+.mc-mode {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 20px;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.mc-mode:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    transform: translateY(-2px);
+}
+.mc-mode-icon {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #22d3ee;
+    border-radius: 50%;
+    background: #0b3643;
+    color: var(--mc-cyan-hi);
+}
+.mc-mode-icon svg {
+    width: 22px;
+    height: 22px;
+}
+.mc-modes dt {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: var(--mc-ink);
+    margin-bottom: 4px;
+}
+.mc-modes dd {
+    font-size: 15.5px;
+    color: var(--mc-muted);
+    line-height: 1.6;
+}
+.mc-chat-note {
+    margin-top: 24px;
+    max-width: 520px;
+    font-size: 15.5px;
+    color: var(--mc-body);
+}
+.mc-chat-cta {
+    gap: 14px 18px;
+    margin-top: 28px;
+}
+.mc-chat-cta span {
+    font-size: 14px;
+    color: var(--mc-muted);
+}
+.mc-chat-art {
+    position: relative;
+    /* max-width: 520px; */
+    width: 100%;
+    border-radius: 8px;
+    line-height: 0;
+}
+.mc-chat-art::before {
+    content: "";
+    position: absolute;
+    inset: -8% -10%;
+    z-index: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(34, 211, 238, 0.22) 0%, rgba(34, 211, 238, 0) 68%);
+    pointer-events: none;
+}
+.mc-chat-art img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    /* border: 1px solid rgba(34, 211, 238, 0.3);
+    box-shadow: 0 20px 50px rgba(2, 12, 18, 0.6); */
+}
+
+/* ---------- 3. Capabilities + action panel ---------- */
+.mc-svg-edge {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1.4;
+}
+.mc-svg-edge-hi {
+    fill: none;
+    stroke: rgba(34, 211, 238, 0.7);
+    stroke-width: 1.5;
+}
+.mc-svg-hi {
+    fill: #0b3643;
+    stroke: #22d3ee;
+    stroke-width: 1.5;
+}
+.mc-svg-node {
+    fill: #0d2a38;
+    stroke: #22d3ee;
+    stroke-width: 1.5;
+}
+.mc-svg-glyph {
+    fill: none;
+    stroke: #73fdff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.mc-svg-dot {
+    fill: #22d3ee;
+}
+.mc-pillars {
+    --bs-gutter-x: 24px;
+    --bs-gutter-y: 24px;
+}
+.mc-pillar {
+    display: flex;
+    flex-direction: column;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.mc-pillar-art {
+    padding: 26px 22px 18px;
+    background: radial-gradient(ellipse at 50% 55%, #123142 0%, #0a1b27 72%);
+}
+.mc-pillar-art svg {
+    width: 100%;
+    height: auto;
+}
+.mc-pillar-body {
+    padding: 24px 28px 30px;
+}
+.mc-pillar .mc-h3 {
+    font-size: 26px;
+    letter-spacing: -0.6px;
+    margin-bottom: 20px;
+}
+.mc-pillar dl div + div {
+    margin-top: 20px;
+}
+.mc-pillar dt {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+    color: var(--mc-ink);
+    margin-bottom: 4px;
+}
+.mc-pillar dd {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mc-muted);
+}
+.mc-panel {
+    margin-top: 40px;
+    padding: 36px 44px;
+    border-radius: 8px;
+    background: #0a2230;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+.mc-panel strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+    color: var(--mc-ink);
+    margin-bottom: 6px;
+}
+.mc-panel p {
+    font-size: 16px;
+    color: var(--mc-muted);
+    max-width: 560px;
+}
+.mc-panel .mc-btn {
+    flex: none;
+}
+
+/* ---------- 6. FAQ ---------- */
+.mc-faq {
+    max-width: 860px;
+    margin: 0 auto;
+    gap: 10px;
+}
+.mc-faq details {
+    border-radius: var(--mc-r);
+    background: var(--mc-surface-2);
+    transition: background 0.2s ease;
+}
+.mc-faq details:hover,
+.mc-faq details[open] {
+    background: #172a3a;
+}
+.mc-faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--mc-ink);
+}
+.mc-faq summary::-webkit-details-marker {
+    display: none;
+}
+.mc-faq summary svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--mc-cyan);
+    transition: transform 0.2s ease;
+}
+.mc-faq details[open] summary svg {
+    transform: rotate(180deg);
+}
+.mc-faq .mc-ans {
+    padding: 0 24px 24px;
+    max-width: 720px;
+    font-size: 16px;
+    color: var(--mc-muted);
+}
+
+/* ---------- 7. Conversion + lead form ---------- */
+.mc-final {
+    --bs-gutter-x: 72px;
+    --bs-gutter-y: 40px;
+}
+.mc-final .mc-h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+.mc-next {
+    gap: 18px;
+    margin-top: 30px;
+    max-width: 520px;
+}
+.mc-next li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--mc-body);
+}
+.mc-next b {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--mc-cyan);
+    color: var(--mc-cyan);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: -1px;
+}
+.mc-form-card {
+    border: 1px solid var(--mc-line-strong);
+    border-radius: var(--mc-r);
+    background: var(--mc-surface);
+    padding: 34px 32px 28px;
+}
+.mc-form-card h3 {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+    color: var(--mc-ink);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.mc-form-card .mc-sub {
+    font-size: 15px;
+    color: var(--mc-muted);
+    margin-bottom: 22px;
+}
+
+/* ---------- Footer (text only) ---------- */
+.mc-footer {
+    padding: 40px 0 48px;
+    text-align: center;
+    background: #040e15;
+}
+.mc-footer img {
+    height: 32px;
+    width: auto;
+    margin: 0 auto 14px;
+    opacity: 0.9;
+}
+.mc-footer p {
+    font-size: 14px;
+    color: var(--mc-muted);
+}
+.mc-footer p + p {
+    margin-top: 4px;
+}
+
+/* ---------- Mobile sticky action ---------- */
+.mc-sticky {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: #071823;
+    border-top: 1px solid var(--mc-line-strong);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+}
+.mc-sticky.is-on {
+    transform: none;
+}
+
+/* ---------- Motion (opt-in: skipped entirely for visitors who prefer reduced motion) ----------
+   Looping animations run once their block is on screen (not data-reveal="wait"). Reveals only hide
+   what RevealOnScroll has marked "wait", so the page is fully visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes mc-fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .mc-page .mc-hero-art {
+        animation: mc-fade 0.9s ease both;
+    }
+
+    /* hero org view: soft breathing glow, radar-style rings from the Director, gentle float */
+    @keyframes mc-glow {
+        0%,
+        100% {
+            opacity: 0.55;
+            transform: scale(0.96);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.04);
+        }
+    }
+    @keyframes mc-ring {
+        0% {
+            opacity: 0.55;
+            transform: translate(-50%, -50%) scale(0.35);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+    @keyframes mc-float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+    .mc-hero-art::before {
+        animation: mc-glow 6s ease-in-out infinite;
+    }
+    .mc-hero-art-ring {
+        animation: mc-ring 4.5s ease-out infinite;
+    }
+    .mc-hero-art-ring:nth-of-type(2) {
+        animation-delay: 1.5s;
+    }
+    .mc-hero-art-ring:nth-of-type(3) {
+        animation-delay: 3s;
+    }
+    .mc-hero-art img {
+        animation: mc-float 7s ease-in-out infinite;
+    }
+    .mc-page [data-reveal] {
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        transition-delay: calc(var(--i, 0) * 90ms);
+    }
+    .mc-page [data-reveal="wait"] {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    /* capability pillars: a quiet loop that runs once the pillar is on screen */
+    @keyframes mc-trace {
+        from {
+            stroke-dashoffset: 0.3;
+        }
+        to {
+            stroke-dashoffset: -1;
+        }
+    }
+    @keyframes mc-tick {
+        0%,
+        8% {
+            stroke-dashoffset: 1;
+        }
+        30%,
+        88% {
+            stroke-dashoffset: 0;
+        }
+        100% {
+            stroke-dashoffset: 1;
+        }
+    }
+    .mc-trace {
+        stroke-dasharray: 0.3 1;
+        stroke-dashoffset: 0.3;
+        animation: mc-trace 3.4s linear infinite;
+        animation-play-state: paused;
+    }
+    .mc-tick {
+        stroke-dasharray: 1;
+        animation: mc-tick 4.2s ease-in-out infinite;
+        animation-play-state: paused;
+    }
+    .mc-pillar:not([data-reveal="wait"]) .mc-trace,
+    .mc-pillar:not([data-reveal="wait"]) .mc-tick {
+        animation-play-state: running;
+    }
+
+    /* Launch: one dot makes a single continuous pass (x 68 > 244) at one steady speed. It fades out as it enters the
+       agent circle, crosses the circle quickly while hidden, and fades back in as it leaves, at the same steady speed. */
+    @keyframes mc-hop {
+        0% {
+            opacity: 0;
+            transform: translateX(0);
+        }
+        6% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        29% {
+            opacity: 1;
+        }
+        37% {
+            opacity: 0;
+        }
+        41.5% {
+            opacity: 0;
+            transform: translateX(92px);
+        }
+        43.5% {
+            opacity: 0;
+            transform: translateX(112px);
+        }
+        49.7% {
+            opacity: 1;
+        }
+        68.2% {
+            opacity: 1;
+            transform: translateX(176px);
+        }
+        73%,
+        100% {
+            opacity: 0;
+            transform: translateX(176px);
+        }
+    }
+    .mc-dot {
+        opacity: 0;
+        animation: mc-hop 6s linear infinite;
+        animation-play-state: paused;
+    }
+    .mc-pillar:not([data-reveal="wait"]) .mc-dot {
+        animation-play-state: running;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mc-dot {
+        display: none;
+    }
+    .mc-page * {
+        transition: none !important;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .mc-h1 {
+        font-size: 40px;
+        letter-spacing: -1.2px;
+    }
+    .mc-h2 {
+        font-size: 34px;
+    }
+    .mc-final .mc-h2 {
+        font-size: 36px;
+    }
+    .mc-chat,
+    .mc-final {
+        --bs-gutter-x: 48px;
+    }
+    .mc-pillars {
+        --bs-gutter-x: 18px;
+        --bs-gutter-y: 18px;
+    }
+    .mc-pillar-body {
+        padding: 22px 22px 26px;
+    }
+}
+@media (max-width: 991px) {
+    .mc-section {
+        padding: 64px 0;
+    }
+    .mc-hero {
+        padding: calc(36px + var(--mc-header-h)) 0 48px;
+    }
+    .mc-pillar-art svg {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+    .mc-hero-art {
+        margin: 0 auto;
+        max-width: 520px;
+    }
+    .mc-chat-art {
+        max-width: 520px;
+    }
+    .mc-h1 {
+        font-size: 38px;
+        letter-spacing: -1.1px;
+    }
+    .mc-bridge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px;
+    }
+    .mc-panel {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 30px 26px;
+        margin-top: 56px;
+    }
+    .mc-header .mc-btn,
+    .mc-nav {
+        display: none;
+    }
+    .mc-burger {
+        display: block;
+    }
+    .mc-sticky {
+        display: block;
+    }
+    .mc-page {
+        padding-bottom: 76px;
+    }
+}
+@media (max-width: 600px) {
+    .mc-h1 {
+        font-size: 33px;
+        letter-spacing: -0.9px;
+    }
+    .mc-h2,
+    .mc-final .mc-h2 {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+    }
+    .mc-lead {
+        font-size: 16px;
+    }
+    .mc-form-card {
+        padding: 26px 20px 22px;
+    }
+    .mc-btn {
+        width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    .mc-faq summary {
+        font-size: 17px;
+    }
+    .mc-panel strong {
+        font-size: 21px;
+    }
+}
+
+/* ---------- page shell: keep the dark background edge-to-edge (no white border) ----------
+   Only while a .mc-page is rendered, so other routes keep their own html/body styles. */
+html:has(.mc-page),
+html:has(.mc-page) body {
+    margin: 0;
+    padding: 0;
+    background-color: #071823;
+    overflow-x: clip;
+}

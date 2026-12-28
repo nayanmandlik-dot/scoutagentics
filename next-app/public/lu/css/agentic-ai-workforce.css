@@ -1,0 +1,134 @@
+/* Agent Studio capability illustrations; the shared landing-page design stays in
+   mission-control-ai-workforce.css. All artwork is complete without animation. */
+.mc-page .aw-art svg {
+    overflow: visible;
+}
+.mc-page .aw-wire,
+.mc-page .aw-policy-line {
+    fill: none;
+    stroke: var(--mc-muted);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+}
+.mc-page .aw-tile {
+    fill: #0c2634;
+    stroke: var(--mc-cyan);
+    stroke-opacity: 0.65;
+    stroke-width: 1.4;
+}
+.mc-page .aw-tile-active {
+    fill: #0b3643;
+    stroke-opacity: 1;
+}
+.mc-page .aw-icon,
+.mc-page .aw-approval-tick {
+    fill: none;
+    stroke: var(--mc-cyan-hi);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.mc-page .aw-label {
+    fill: var(--mc-body);
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+}
+.mc-page .aw-eye,
+.mc-page .aw-approval-dot {
+    fill: var(--mc-cyan);
+}
+.mc-page .aw-approval-tick {
+    stroke: var(--mc-bg);
+    stroke-width: 1.4;
+}
+.mc-page .aw-flow {
+    fill: none;
+    stroke: var(--mc-cyan);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 0.15 0.85;
+}
+.mc-page .aw-agent-halo {
+    fill: none;
+    stroke: var(--mc-cyan);
+    stroke-width: 1;
+    opacity: 0.2;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.mc-page .aw-scan {
+    fill: none;
+    stroke: var(--mc-cyan);
+    stroke-width: 2;
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .mc-page .aw-module {
+        animation: aw-assemble 6s ease-in-out infinite;
+    }
+    .mc-page .aw-module-two { animation-delay: 0.35s; }
+    .mc-page .aw-module-three { animation-delay: 0.7s; }
+    .mc-page .aw-built-agent,
+    .mc-page .aw-build-ready {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: aw-ready 6s ease-in-out infinite;
+        animation-delay: 1.2s;
+    }
+    .mc-page .aw-build-ready { animation-delay: 1.8s; }
+    .mc-page .aw-flow { animation: aw-transfer 3s linear infinite; }
+    .mc-page .aw-build-output { animation-delay: 1.2s; }
+    .mc-page .aw-policy-check {
+        stroke-dasharray: 1;
+        animation: aw-policy 6s ease-in-out infinite;
+    }
+    .mc-page .aw-check-two { animation-delay: 0.65s; }
+    .mc-page .aw-check-three { animation-delay: 1.3s; }
+    .mc-page .aw-scan { animation: aw-scan 6s ease-in-out infinite; }
+    .mc-page .aw-approved { animation: aw-approve 6s ease-in-out infinite; }
+    .mc-page .aw-agent-halo { animation: aw-broadcast 3s ease-out infinite; }
+    .mc-page .aw-route-two { animation-delay: 0.65s; }
+    .mc-page .aw-route-three { animation-delay: 1.3s; }
+    .mc-page .aw-endpoint { animation: aw-connected 3s ease-in-out infinite; }
+    .mc-page .aw-endpoint-two { animation-delay: 0.65s; }
+    .mc-page .aw-endpoint-three { animation-delay: 1.3s; }
+    /* Start when scroll reveals bring the cards into view. No-JS stays animated.
+       (Next.js copy: RevealOnScroll marks cards still below the fold data-reveal="wait".) */
+    .mc-page .mc-pillar[data-reveal="wait"] .aw-art * { animation-play-state: paused; }
+    @keyframes aw-assemble {
+        0%, 6%, 100% { opacity: 0.25; transform: translateX(-8px); }
+        18%, 85% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes aw-ready {
+        0%, 8%, 100% { opacity: 0.45; transform: scale(0.92); }
+        22%, 84% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes aw-transfer {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+    @keyframes aw-policy {
+        0%, 8%, 100% { stroke-dashoffset: 1; opacity: 0.3; }
+        22%, 80% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes aw-scan {
+        0%, 5% { opacity: 0; transform: translateY(0); }
+        12% { opacity: 0.6; }
+        52% { opacity: 0.6; transform: translateY(58px); }
+        60%, 100% { opacity: 0; transform: translateY(58px); }
+    }
+    @keyframes aw-approve {
+        0%, 40%, 100% { opacity: 0.35; }
+        55%, 88% { opacity: 1; }
+    }
+    @keyframes aw-broadcast {
+        0% { opacity: 0.5; transform: scale(0.85); }
+        100% { opacity: 0; transform: scale(1.3); }
+    }
+    @keyframes aw-connected {
+        0%, 35%, 100% { opacity: 0.6; }
+        55%, 80% { opacity: 1; }
+    }
+}

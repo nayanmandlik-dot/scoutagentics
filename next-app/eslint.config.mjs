@@ -26,6 +26,8 @@ export default defineConfig([
       'components/agent-studio/**', 'components/mission-control/**',
       'components/home/**',
       'components/blog/**',
+      // The Mission Control, Agent Studio and RecodeIT campaign pages under /lu/, copied markup for markup.
+      'components/lu/**',
       'components/RawHtml.tsx',
       'components/runtime/**',
       'components/seo/**',

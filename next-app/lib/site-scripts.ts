@@ -19,6 +19,8 @@ export const SCRIPTS = {
   home: [...GTAG, HOTJAR, GTM],
   /** Campaign landing pages under /lu/. */
   landing: [HOTJAR, GTM, BOOTSTRAP],
+  /** The Mission Control, Agent Studio and RecodeIT pages under /lu/: Google tag too, and no Bootstrap components. */
+  campaign: [...GTAG, HOTJAR, GTM],
   /** Error pages. */
   error: [...GTAG, GTM, ...LINKEDIN, BOOTSTRAP],
   /** AI feature page, for its picture slider. */

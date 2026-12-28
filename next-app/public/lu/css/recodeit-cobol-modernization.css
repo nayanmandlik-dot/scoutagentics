@@ -1,0 +1,1441 @@
+/* ==========================================================================
+   RecodeIT Google Ads landing page, variation 4 (variation 3 on a flat background)
+   Scout brand tokens (DM Sans, flat navy, cyan accent) in a flatter,
+   more editorial system: hairline rules and open layouts instead of card grids,
+   small radii, no glass, minimal shadow. One primary action, used everywhere:
+   "Discuss Your Modernization Project".
+
+   Every selector is scoped under .rl-page and prefixed rl-, so the file can be
+   dropped into the existing site without touching its global styles.
+
+   Next.js copy of CSS/recodeit-cobol-modernization.css (ScoutIT-Marketing), used by
+   /lu/recodeit-cobol-modernization.html. Changes from the original:
+   - html/body rules apply only while an .rl-page is on the page (html:has(.rl-page)).
+   - The step styles the original gated behind .rl-js (added by an inline script) key off .rl-page: the
+     React page renders the stepper's first state on the server (components/lu/HowItWorks.tsx).
+   - Image URLs point to /lu/.
+   ========================================================================== */
+.rl-page {
+    --rl-bg: #071823;
+    --rl-ink: #f0f9ff;
+    --rl-body: #cbd5e1;
+    --rl-muted: #a4b6c4;
+    --rl-cyan: #22d3ee;
+    --rl-cyan-hi: #73fdff;
+    --rl-line: rgba(255, 255, 255, 0.12);
+    --rl-line-strong: rgba(255, 255, 255, 0.22);
+    --rl-btn: linear-gradient(135deg, #0369a1 0%, #0e7490 100%);
+    --rl-btn-hover: linear-gradient(135deg, #0378b8 0%, #0f8aa9 100%);
+    --rl-header-h: 72px;
+    --rl-r: 6px;
+
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--rl-body);
+    background-color: var(--rl-bg); /* flat navy: no image dependency, so it renders the same everywhere */ min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+
+.rl-page *,
+.rl-page *::before,
+.rl-page *::after {
+    box-sizing: border-box;
+}
+/* Resets use :where() so they have zero specificity and never beat the component classes below. */
+:where(.rl-page) :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+}
+:where(.rl-page) :is(ul, ol) {
+    list-style: none;
+}
+:where(.rl-page) img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+:where(.rl-page) svg {
+    display: block;
+}
+:where(.rl-page) :is(button, input) {
+    font: inherit;
+    color: inherit;
+}
+
+/* container: Bootstrap .container.lu-container (widths and side padding come from CSS/lu-common.css, as on the other lu pages) */
+.rl-wrap {
+    position: relative;
+}
+.rl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.rl-page :focus-visible {
+    outline: 3px solid var(--rl-cyan-hi);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- Type ---------- */
+.rl-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    margin-bottom: 22px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--rl-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.rl-eyebrow::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .rl-eyebrow::before {
+        animation: rl-blink 1.5s infinite;
+    }
+}
+@keyframes rl-blink {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+    50% {
+        opacity: 0.6;
+        box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.08);
+    }
+}
+.rl-h2 {
+    text-wrap: balance;
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.18;
+    letter-spacing: -1px;
+    color: var(--rl-ink);
+}
+.rl-h2 em {
+    font-style: normal;
+    color: var(--rl-cyan);
+}
+.rl-h3 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    color: var(--rl-ink);
+}
+.rl-lead {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--rl-muted);
+    max-width: 620px;
+}
+.rl-section {
+    padding: 88px 0;
+}
+.rl-band {
+    background: #061520;
+}
+#rl-challenge {
+    position: relative;
+    overflow: hidden;
+}
+#rl-challenge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: min(70%, 1000px);
+    background: url('/lu/circuit-traces-edges.webp') right center / auto 100% no-repeat;
+    opacity: 0.5;
+    pointer-events: none;
+}
+#rl-challenge > .rl-wrap {
+    position: relative;
+    z-index: 1;
+}
+.rl-head {
+    margin-bottom: 52px;
+    max-width: 760px;
+}
+.rl-head .rl-h2 {
+    margin-bottom: 16px;
+}
+
+/* ---------- Button (one primary action) ---------- */
+.rl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(115, 253, 255, 0.35);
+    background: var(--rl-btn);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(2, 12, 18, 0.4);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.rl-btn:hover {
+    background: var(--rl-btn-hover);
+    transform: translateY(-1px);
+}
+.rl-btn:active {
+    transform: none;
+}
+.rl-btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
+}
+.rl-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+.rl-btn-sm {
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 15px;
+}
+.rl-btn-block {
+    width: 100%;
+}
+
+/* ---------- Header: same glass pill as the site header, logo + the one action ---------- */
+.rl-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 14px 0;
+    background: transparent;
+}
+.rl-header-bar {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 20px 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    box-shadow: 0 10px 34px rgba(2, 12, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+/* blur on a pseudo-element, same as the site navbar */
+.rl-header-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50px;
+    background: linear-gradient(180deg, rgba(16, 46, 60, 0.6) 0%, rgba(8, 28, 38, 0.62) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+}
+/* desktop navigation inside the pill */
+.rl-brand {
+    display: inline-flex;
+    flex: none;
+}
+.rl-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+.rl-nav-link {
+    padding: 8px 14px;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+.rl-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.rl-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url('/lu/whitehamburger.svg');
+    background-size: cover;
+    cursor: pointer;
+}
+
+/* mobile offcanvas menu */
+.rl-offcanvas-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: rgba(2, 12, 18, 0.6);
+}
+.rl-offcanvas {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    width: min(320px, 85vw);
+    padding: 16px 20px 24px;
+    background: linear-gradient(180deg, #002e45 0%, #474747 100%);
+    border-left: 1px solid rgba(12, 105, 131, 0.35);
+    color: #e6edf3;
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.2s ease-out, visibility 0.2s;
+}
+.rl-offcanvas.is-open {
+    transform: none;
+    visibility: visible;
+}
+.rl-offcanvas:focus {
+    outline: none;
+}
+.rl-offcanvas-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rl-offcanvas-close {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.85;
+}
+.rl-offcanvas-close:hover {
+    opacity: 1;
+}
+.rl-offcanvas-close::before,
+.rl-offcanvas-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.rl-offcanvas-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+.rl-offcanvas-body {
+    gap: 4px;
+    padding-top: 14px;
+}
+.rl-offcanvas-link {
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.rl-offcanvas-link:hover {
+    background: rgba(12, 105, 131, 0.18);
+}
+.rl-offcanvas-body .rl-btn {
+    margin-top: 16px;
+}
+.rl-no-scroll {
+    overflow: hidden;
+}
+
+/* anchored sections clear the fixed header */
+.rl-hero,
+.rl-section,
+.rl-usecase {
+    scroll-margin-top: var(--rl-header-h);
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.rl-page) {
+        scroll-behavior: smooth;
+    }
+}
+
+.rl-logo {
+    height: 36px;
+    width: auto;
+}
+
+/* ---------- 1. Hero ---------- */
+.rl-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(56px + var(--rl-header-h)) 0 72px;
+}
+.rl-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(640px 360px at 82% 38%, rgba(34, 211, 238, 0.1), transparent 70%), radial-gradient(520px 300px at 8% 0%, rgba(3, 105, 161, 0.14), transparent 70%);
+}
+.rl-hero > .rl-wrap {
+    position: relative;
+}
+.rl-hero-row {
+    --bs-gutter-x: 56px;
+    --bs-gutter-y: 40px;
+}
+.rl-h1 {
+    text-wrap: balance;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--rl-ink);
+    margin-bottom: 22px;
+}
+.rl-hero .rl-lead {
+    margin-bottom: 30px;
+}
+.rl-checks {
+    gap: 10px;
+    margin-top: 26px;
+}
+.rl-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--rl-body);
+}
+.rl-checks svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    margin-top: 3px;
+    color: var(--rl-cyan);
+}
+.rl-next {
+    gap: 18px;
+    margin-top: 30px;
+    max-width: 520px;
+}
+.rl-next li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--rl-body);
+}
+.rl-next b {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--rl-cyan);
+    color: var(--rl-cyan);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: -1px;
+}
+.rl-trust {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    max-width: 520px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--rl-muted);
+}
+.rl-trust svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin-top: 2px;
+    color: var(--rl-cyan);
+}
+.rl-hero-art {
+    /* border: 1px solid var(--rl-line-strong); */
+    border-radius: var(--rl-r);
+    overflow: hidden;
+    line-height: 0;
+    /* box-shadow: 0 16px 40px rgba(2, 12, 18, 0.5); */
+}
+
+/* ---------- 2. Challenge: four open columns, hairline-topped ---------- */
+.rl-pains {
+    --bs-gutter-x: 32px;
+    --bs-gutter-y: 36px;
+    margin-top: calc(8px - var(--bs-gutter-y));
+}
+.rl-pain {
+    padding-top: 0;
+}
+.rl-pain .rl-num {
+    display: block;
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--rl-cyan);
+    opacity: 0.85;
+    margin-bottom: 18px;
+}
+.rl-pain .rl-h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.rl-pain p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--rl-muted);
+}
+.rl-bridge {
+    margin-top: 52px;
+    padding: 30px 36px;
+    border-radius: 8px;
+    background: #08222e;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+}
+.rl-bridge p {
+    max-width: 560px;
+    font-size: 16px;
+    color: var(--rl-muted);
+}
+.rl-bridge strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+    font-weight: 700;
+    color: var(--rl-ink);
+    max-width: 520px;
+}
+
+/* ---------- 4. Capabilities: alternating text + technical visual ---------- */
+.rl-feature {
+    --bs-gutter-x: 72px;
+    --bs-gutter-y: 32px;
+    padding: 44px 0;
+}
+.rl-head + .rl-feature {
+    padding-top: 0;
+}
+.rl-feature .rl-h3 {
+    font-size: 28px;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+.rl-feature p {
+    color: var(--rl-muted);
+    font-size: 16.5px;
+    line-height: 1.65;
+}
+.rl-feature p + p {
+    margin-top: 12px;
+}
+.rl-why {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--rl-body);
+}
+.rl-why b {
+    color: var(--rl-cyan);
+    font-weight: 700;
+    margin-right: 6px;
+}
+.rl-visual {
+    border: 1px solid var(--rl-line);
+    border-radius: var(--rl-r);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 22px 22px 16px;
+}
+.rl-visual svg {
+    width: 100%;
+    height: auto;
+}
+.rl-visual figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--rl-muted);
+    text-align: center;
+}
+.rl-svg-box {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1.2;
+}
+.rl-svg-hi {
+    fill: rgba(34, 211, 238, 0.1);
+    stroke: #22d3ee;
+    stroke-width: 1.4;
+}
+.rl-svg-line {
+    fill: none;
+    stroke: #22d3ee;
+    stroke-width: 1.6;
+}
+.rl-svg-text {
+    fill: #f0f9ff;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+.rl-svg-sub {
+    fill: #a4b6c4;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 14px;
+}
+.rl-svg-bar {
+    fill: rgba(255, 255, 255, 0.22);
+}
+
+.rl-also {
+    --bs-gutter-x: 56px;
+    --bs-gutter-y: 0;
+    margin-top: 16px;
+    padding-top: 24px;
+}
+.rl-also .rl-h3 {
+    font-size: 18px;
+    letter-spacing: -0.2px;
+    margin-bottom: 8px;
+}
+.rl-also p {
+    font-size: 15.5px;
+    color: var(--rl-muted);
+}
+.rl-also-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--rl-cyan);
+    margin-bottom: 18px;
+}
+
+/* ---------- 5. How it works: numbered steps on one rule ---------- */
+.rl-how-grid {
+    --bs-gutter-x: 64px;
+    --bs-gutter-y: 28px;
+}
+.rl-step {
+    position: relative;
+    padding: 0 0 34px 64px;
+}
+.rl-step:last-child {
+    padding-bottom: 0;
+}
+.rl-step .rl-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--rl-bg);
+    border: 1px solid var(--rl-cyan);
+    color: var(--rl-cyan);
+    font-size: 14px;
+    font-weight: 700;
+    transition: border-color 0.4s ease, color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.rl-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 46px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--rl-line-strong);
+}
+.rl-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 46px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--rl-cyan);
+    z-index: 1;
+    transform-origin: center top;
+    transition: transform 0.6s ease;
+}
+.rl-step .rl-h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    padding-top: 5px;
+    transition: color 0.4s ease;
+}
+.rl-step p {
+    font-size: 15.5px;
+    color: var(--rl-muted);
+    line-height: 1.6;
+    max-width: 480px;
+}
+.rl-page .rl-step {
+    cursor: pointer;
+}
+.rl-page .rl-step:not(:last-child)::before {
+    transform: scaleY(0);
+}
+.rl-page .rl-step.is-done:not(:last-child)::before {
+    transform: scaleY(1);
+}
+.rl-page .rl-step .rl-num {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--rl-muted);
+}
+.rl-page .rl-step.is-done .rl-num {
+    border-color: var(--rl-cyan);
+    color: var(--rl-cyan);
+}
+.rl-page .rl-step.is-active .rl-num {
+    border-color: var(--rl-cyan-hi);
+    color: #fff;
+    background-color: #0b3643;
+    box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.14);
+}
+.rl-page .rl-step .rl-h3 {
+    color: var(--rl-body);
+}
+.rl-page .rl-step.is-active .rl-h3 {
+    color: var(--rl-ink);
+}
+
+/* Stage: decorative scenes that follow the active step */
+.rl-stage {
+    border: 1px solid var(--rl-line);
+    border-radius: var(--rl-r);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 18px 20px 16px;
+}
+.rl-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    min-height: 28px;
+}
+.rl-stage-tag {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--rl-cyan);
+}
+.rl-stage-tag span {
+    display: none;
+}
+.rl-stage[data-step="1"] .t1,
+.rl-stage[data-step="2"] .t2,
+.rl-stage[data-step="3"] .t3,
+.rl-stage[data-step="4"] .t4 {
+    display: inline;
+}
+.rl-stage-dots {
+    display: flex;
+    gap: 6px;
+}
+.rl-stage-dots i {
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: background-color 0.4s ease;
+}
+.rl-stage[data-step="1"] .rl-stage-dots i:nth-child(1),
+.rl-stage[data-step="2"] .rl-stage-dots i:nth-child(2),
+.rl-stage[data-step="3"] .rl-stage-dots i:nth-child(3),
+.rl-stage[data-step="4"] .rl-stage-dots i:nth-child(4) {
+    background: var(--rl-cyan);
+}
+.rl-stage svg {
+    width: 100%;
+    height: auto;
+}
+.rl-sc {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+.rl-stage[data-step="1"] .rl-sc1,
+.rl-stage[data-step="2"] .rl-sc2,
+.rl-stage[data-step="3"] .rl-sc3,
+.rl-stage[data-step="4"] .rl-sc4 {
+    opacity: 1;
+}
+.rl-svg-t {
+    fill: #f0f9ff;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+.rl-svg-t15 {
+    fill: #f0f9ff;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+.rl-svg-m {
+    fill: #a4b6c4;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 14px;
+}
+.rl-svg-bar-hi {
+    fill: rgba(34, 211, 238, 0.55);
+}
+.rl-svg-edge {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1.4;
+}
+.rl-svg-node {
+    fill: #0d2a38;
+    stroke: #22d3ee;
+    stroke-width: 1.5;
+}
+.rl-svg-dot {
+    fill: #22d3ee;
+}
+.rl-svg-ring {
+    fill: rgba(34, 211, 238, 0.05);
+    stroke: rgba(34, 211, 238, 0.55);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 5;
+}
+.rl-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.rl-grow {
+    transform-box: fill-box;
+    transform-origin: left center;
+}
+
+/* ---------- 5b. How it works: pinned while the page scroll drives the steps (wide screens only, set by the script) ---------- */
+.rl-how.is-pinned {
+    padding: 0;
+}
+.rl-how.is-pinned > .rl-wrap {
+    position: sticky;
+    top: var(--rl-header-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100vh - var(--rl-header-h));
+}
+/* short screens: tighter spacing so the whole block still fits under the header while pinned */
+.rl-how.is-compact .rl-head {
+    margin-bottom: 24px;
+}
+.rl-how.is-compact .rl-h2 {
+    font-size: 30px;
+}
+.rl-how.is-compact .rl-step {
+    padding-bottom: 20px;
+}
+.rl-how.is-compact .rl-stage {
+    padding: 12px 16px 10px;
+}
+.rl-how.is-compact .rl-stage svg {
+    max-height: 300px;
+}
+
+/* ---------- 6. Why RecodeIT: definition list + use case ---------- */
+.rl-why-grid {
+    --bs-gutter-x: 72px;
+    --bs-gutter-y: 40px;
+}
+.rl-why-grid .rl-h2 {
+    margin-bottom: 18px;
+}
+.rl-defs div {
+    padding: 0 0 26px;
+}
+.rl-defs div:last-child {
+    padding-bottom: 0;
+}
+.rl-defs dt {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: var(--rl-ink);
+    margin-bottom: 6px;
+}
+.rl-defs dd {
+    font-size: 15.5px;
+    color: var(--rl-muted);
+    line-height: 1.6;
+}
+
+.rl-usecase {
+    margin-top: 64px;
+    padding: 44px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+.rl-usecase-row {
+    --bs-gutter-x: 40px;
+    --bs-gutter-y: 40px;
+}
+.rl-usecase h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--rl-muted);
+    margin-bottom: 12px;
+}
+.rl-usecase .rl-h3 {
+    font-size: 26px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    text-transform: none;
+    color: var(--rl-ink);
+    margin-bottom: 0;
+}
+.rl-usecase p {
+    font-size: 15.5px;
+    color: var(--rl-muted);
+}
+.rl-usecase ul li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15.5px;
+    color: var(--rl-body);
+    padding: 5px 0;
+}
+.rl-usecase-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 28px;
+    margin-top: calc(var(--bs-gutter-y) + 4px);
+}
+.rl-usecase-cta p {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--rl-ink);
+}
+.rl-usecase ul svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin-top: 5px;
+    color: var(--rl-cyan);
+}
+
+/* ---------- 7. FAQ ---------- */
+.rl-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+.rl-faq {
+    max-width: 860px;
+    margin: 0 auto;
+    gap: 10px;
+}
+.rl-faq details {
+    border-radius: var(--rl-r);
+    background: rgba(255, 255, 255, 0.045);
+    transition: background 0.2s ease;
+}
+.rl-faq details:hover,
+.rl-faq details[open] {
+    background: rgba(255, 255, 255, 0.07);
+}
+.rl-faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--rl-ink);
+}
+.rl-faq summary::-webkit-details-marker {
+    display: none;
+}
+.rl-faq summary svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--rl-cyan);
+    transition: transform 0.2s ease;
+}
+.rl-faq details[open] summary svg {
+    transform: rotate(180deg);
+}
+.rl-faq .rl-ans {
+    padding: 0 24px 24px;
+    max-width: 720px;
+    font-size: 16px;
+    color: var(--rl-muted);
+}
+
+/* ---------- 8. Conversion + lead form ---------- */
+.rl-final {
+    --bs-gutter-x: 72px;
+    --bs-gutter-y: 40px;
+}
+.rl-final .rl-h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+.rl-final .rl-trust {
+    margin-top: 28px;
+}
+.rl-form-card {
+    border: 1px solid var(--rl-line-strong);
+    border-radius: var(--rl-r);
+    background: rgba(7, 24, 35, 0.78);
+    padding: 34px 32px 28px;
+}
+.rl-form-card h3 {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+    color: var(--rl-ink);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.rl-form-card .rl-sub {
+    font-size: 15px;
+    color: var(--rl-muted);
+    margin-bottom: 22px;
+}
+
+/* ---------- Footer (text only) ---------- */
+.rl-footer {
+    padding: 40px 0 48px;
+    text-align: center;
+    background: rgba(4, 14, 21, 0.7);
+}
+.rl-footer img {
+    height: 32px;
+    width: auto;
+    margin: 0 auto 14px;
+    opacity: 0.9;
+}
+.rl-footer p {
+    font-size: 14px;
+    color: var(--rl-muted);
+}
+.rl-footer p + p {
+    margin-top: 4px;
+}
+
+/* ---------- Mobile sticky action ---------- */
+.rl-sticky {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(7, 24, 35, 0.96);
+    border-top: 1px solid var(--rl-line-strong);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+}
+.rl-sticky.is-on {
+    transform: none;
+}
+
+/* ---------- Motion (opt-in: skipped entirely for visitors who prefer reduced motion) ----------
+   Each animation reads --rl-ps, which the script flips to "running" only while the block is on screen,
+   so nothing animates off-screen. Reveals are gated by .rl-js so the page is fully visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes rl-rise {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes rl-fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes rl-march {
+        to {
+            stroke-dashoffset: -11;
+        }
+    }
+    @keyframes rl-docbar {
+        0%,
+        16%,
+        100% {
+            fill: rgba(255, 255, 255, 0.22);
+        }
+        4%,
+        10% {
+            fill: #22d3ee;
+        }
+    }
+    @keyframes rl-dochl {
+        0%,
+        34%,
+        100% {
+            fill: rgba(34, 211, 238, 0.1);
+        }
+        4%,
+        24% {
+            fill: rgba(34, 211, 238, 0.3);
+        }
+    }
+    @keyframes rl-docexp {
+        0%,
+        36%,
+        100% {
+            opacity: 0.45;
+        }
+        6%,
+        28% {
+            opacity: 1;
+        }
+    }
+    @keyframes rl-arrive {
+        0%,
+        46%,
+        94%,
+        100% {
+            fill: rgba(255, 255, 255, 0.04);
+            stroke: rgba(255, 255, 255, 0.28);
+        }
+        52%,
+        82% {
+            fill: rgba(34, 211, 238, 0.18);
+            stroke: #22d3ee;
+        }
+    }
+
+    /* pipeline: reveal once, then a gentle loop */
+
+    /* capability diagrams */
+    .rl-march {
+        stroke-dasharray: 6 5;
+        animation: rl-march 1s linear infinite;
+        animation-play-state: var(--rl-ps, paused);
+    }
+    .rl-docbar {
+        animation: rl-docbar 8s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 0.28s);
+        animation-play-state: var(--rl-ps, paused);
+    }
+    .rl-dochl {
+        animation: rl-dochl 8s ease-in-out infinite;
+        animation-delay: calc(2.4s + var(--i) * 0.7s);
+        animation-play-state: var(--rl-ps, paused);
+    }
+    .rl-docexp {
+        animation: rl-docexp 8s ease-in-out infinite;
+        animation-delay: 4.6s;
+        animation-play-state: var(--rl-ps, paused);
+    }
+    .rl-forkbox {
+        animation: rl-arrive 5s ease-in-out infinite;
+        animation-play-state: var(--rl-ps, paused);
+    }
+
+    /* how it works: each scene plays when its step becomes active */
+    @keyframes rl-row {
+        from {
+            opacity: 0;
+            transform: translateX(-18px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes rl-pop-s {
+        from {
+            opacity: 0;
+            transform: scale(0.6);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes rl-draw {
+        from {
+            stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    @keyframes rl-growx {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
+    .rl-stage[data-step="1"] .rl-sc1 .rl-row {
+        animation: rl-row 0.55s var(--rl-e, ease) both;
+        animation-delay: calc(var(--i) * 0.4s);
+    }
+    .rl-stage[data-step="1"] .rl-sc1 .rl-tick {
+        animation: rl-pop-s 0.4s var(--rl-e, ease) both;
+        animation-delay: calc(var(--i) * 0.4s + 0.55s);
+    }
+    .rl-stage[data-step="1"] .rl-sc1 .rl-late {
+        animation: rl-fade 0.6s ease both;
+        animation-delay: 2.3s;
+    }
+    .rl-stage[data-step="2"] .rl-sc2 .rl-edge {
+        stroke-dasharray: 1;
+        animation: rl-draw 0.9s ease both;
+        animation-delay: calc(0.5s + var(--i) * 0.12s);
+    }
+    .rl-stage[data-step="2"] .rl-sc2 .rl-pnode {
+        animation: rl-pop-s 0.45s var(--rl-e, ease) both;
+        animation-delay: calc(var(--i) * 0.1s);
+    }
+    .rl-stage[data-step="2"] .rl-sc2 .rl-late {
+        animation: rl-fade 0.6s ease both;
+        animation-delay: 2.2s;
+    }
+    .rl-stage[data-step="3"] .rl-sc3 .rl-src {
+        animation: rl-growx 0.5s ease both;
+        animation-delay: calc(var(--i) * 0.12s);
+    }
+    .rl-stage[data-step="3"] .rl-sc3 .rl-exp {
+        animation: rl-growx 0.6s ease both;
+        animation-delay: calc(1s + var(--i) * 0.22s);
+    }
+    .rl-stage[data-step="3"] .rl-sc3 .rl-chip {
+        animation: rl-rise 0.5s var(--rl-e, ease) both;
+        animation-delay: calc(2.3s + var(--i) * 0.22s);
+    }
+    .rl-stage[data-step="3"] .rl-sc3 .rl-late {
+        animation: rl-fade 0.6s ease both;
+        animation-delay: 3s;
+    }
+    .rl-stage[data-step="4"] .rl-sc4 .rl-ring {
+        animation: rl-pop-s 0.6s var(--rl-e, ease) both;
+        animation-delay: calc(var(--i) * 0.2s);
+    }
+    .rl-stage[data-step="4"] .rl-sc4 .rl-edge {
+        stroke-dasharray: 1;
+        animation: rl-draw 0.8s ease both;
+        animation-delay: calc(1.1s + var(--i) * 0.15s);
+    }
+    .rl-stage[data-step="4"] .rl-sc4 .rl-chip {
+        animation: rl-rise 0.5s var(--rl-e, ease) both;
+        animation-delay: calc(1.7s + var(--i) * 0.2s);
+    }
+    .rl-stage[data-step="4"] .rl-sc4 .rl-late {
+        animation: rl-fade 0.6s ease both;
+        animation-delay: 2.6s;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rl-sc,
+    .rl-step .rl-num,
+    .rl-step::before,
+    .rl-step .rl-h3,
+    .rl-stage-dots i {
+        transition: none;
+    }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+}
+@media (prefers-reduced-motion: reduce) {
+    .rl-dot {
+        display: none;
+    }
+    .rl-march {
+        stroke-dasharray: 6 5;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .rl-h1 {
+        font-size: 40px;
+        letter-spacing: -1.2px;
+    }
+    .rl-h2 {
+        font-size: 34px;
+    }
+    .rl-final .rl-h2 {
+        font-size: 36px;
+    }
+    .rl-feature {
+        --bs-gutter-x: 48px;
+    }
+    .rl-why-grid,
+    .rl-final {
+        --bs-gutter-x: 48px;
+    }
+}
+@media (max-width: 991px) {
+    .rl-section {
+        padding: 64px 0;
+    }
+    .rl-hero {
+        padding: calc(36px + var(--rl-header-h)) 0 52px;
+    }
+    .rl-h1 {
+        font-size: 38px;
+        letter-spacing: -1.1px;
+    }
+    .rl-bridge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .rl-feature,
+    .rl-feature.rl-flip {
+        padding: 40px 0;
+    }
+    .rl-feature .rl-h3 {
+        font-size: 24px;
+    }
+    .rl-stage {
+        margin-bottom: 40px;
+    }
+    .rl-usecase {
+        padding: 32px 26px;
+    }
+    .rl-usecase-row {
+        --bs-gutter-y: 28px;
+    }
+    .rl-usecase-cta {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+        gap: 16px;
+    }
+    .rl-bridge {
+        padding: 24px;
+    }
+    .rl-header .rl-btn,
+    .rl-nav {
+        display: none;
+    }
+    .rl-burger {
+        display: block;
+    }
+    .rl-sticky {
+        display: block;
+    }
+    .rl-page {
+        padding-bottom: 76px;
+    }
+}
+@media (max-width: 600px) {
+    .rl-h1 {
+        font-size: 33px;
+        letter-spacing: -0.9px;
+    }
+    .rl-h2,
+    .rl-final .rl-h2 {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+    }
+    .rl-lead {
+        font-size: 16px;
+    }
+    .rl-form-card {
+        padding: 26px 20px 22px;
+    }
+    .rl-btn {
+        width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    .rl-faq summary {
+        font-size: 17px;
+    }
+}
+@media (max-width: 767px) {
+    .rl-also > div + div {
+        margin-top: 24px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rl-page * {
+        transition: none !important;
+    }
+}
+
+/* ---------- page shell: keep the dark background edge-to-edge (no white border) ----------
+   Only while an .rl-page is rendered, so other routes keep their own html/body styles. */
+html:has(.rl-page),
+html:has(.rl-page) body {
+    margin: 0;
+    padding: 0;
+    background-color: #071823;
+    overflow-x: clip;
+}
