@@ -23,5 +23,6 @@
 
 @media (max-width: 1439px) { .sc .why { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } }
 @media (max-width: 1199px) { .sc .why { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
-@media (max-width: 1023px) { .sc .why { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 620px; } .why-side { order: 1; } }
-@media (max-width: 639px) { .why-glass { padding-top: 28px; } .sc .why-glass h3 { padding-inline: 24px; } .why-glass ul { padding-inline: 24px; } .why-glass li { font-size: 17px; } .why-glass li:last-child { margin-inline: -24px; padding-inline: 24px; } .sc .why-words p { font-size: 17px; } .sc .why-words .sc-lead { font-size: 18.5px; } .sc .why-words .sc-btn { max-width: 100%; padding-inline: 14px; font-size: 15px; white-space: normal; } }
+@media (max-width: 1023px) { .sc .why { grid-template-columns: minmax(0, 1fr); gap: 40px; } .why-side { order: 1; } .why-words { max-width: 720px; } }
+@media (min-width: 640px) and (max-width: 1023px) { .why-glass ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } .why-glass li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .why-glass { padding-top: 28px; } .sc .why-glass h3 { padding-inline: 24px; } .why-glass ul { padding-inline: 24px; } .why-glass li { font-size: 17px; } .why-glass li:last-child { margin-inline: -24px; padding-inline: 24px; } .sc .why-words p { font-size: 17px; } .sc .why-words .sc-lead { margin-top: 14px; font-size: 18.5px; } .sc .why-words .sc-btn { max-width: 100%; padding-inline: 14px; font-size: 15px; white-space: normal; } }

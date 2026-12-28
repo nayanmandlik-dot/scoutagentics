@@ -61,8 +61,10 @@
 	.hcb-foot { column-gap: 10px; margin-top: 18px; padding-block: 16px 8px; }
 	.hcb.hcb .hcb-meta { column-gap: 12px; }
 }
+/* "Read More" on its own line in every card, not only in those with a long date */
+@media (min-width: 768px) and (max-width: 1199px), (max-width: 479px) { .hcb-more { flex-basis: 100%; } }
 @media (max-width: 767px) {
-	.hcb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; row-gap: 20px; }
+	.hcb-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; row-gap: 20px; } /* one below the other: each as tall as its own text */
 	.hcb-cell { grid-row: auto; grid-template-rows: none; }
 	.hcb-card { grid-row: auto; grid-template-rows: auto auto auto 1fr auto; }
 	.hcb.hcb.hcb .hcb-card { border-radius: 22px !important; } .hcb-media { border-radius: 14px; } .hcb:not(.hcb-list) .hcb-media { border-radius: 22px 22px 0 0; }

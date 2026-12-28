@@ -32,20 +32,20 @@
 .fx-art text { fill: #f3fafc; stroke: none; font: 600 16px var(--sc-text); }
 
 @container (max-width: 1300px) { .fx-art { --fade: 90deg, #000 50%, transparent 74%; top: 9%; height: 82%; } .fx-right { --fade: 270deg, #000 50%, transparent 74%; } .fx-left { left: -20px; } .fx-right { right: -20px; } .fx-middle { width: min(520px, 100%); } }
+/* Tablets: the two halves meet in the middle and make one drawing, above the text */
 @container (max-width: 1080px) {
-	.fx-board { min-height: 0; }
-	.fx-middle { padding: 318px 24px; }
-	.fx-art { --fade: 180deg, #000 80%, transparent; height: 330px; }
-	.fx-left { top: -6px; left: -20px; }
-	.fx-right { --fade: 0deg, #000 80%, transparent; top: auto; right: -20px; bottom: -6px; }
+	.fx-board { grid-template-columns: 1fr 1fr; min-height: 0; }
+	.fx-art, .fx-right { --fade: 180deg, #000 82%, transparent 97%; position: static; width: 100%; height: auto; margin: -2.5cqi 0 -1.6cqi; }
+	.fx-middle { grid-column: 1 / -1; width: min(620px, 100%); padding: 0 24px 56px; }
 }
+/* Phones: one half above the text, one below, each as wide as the panel; 24px of its empty edge stays outside */
 @container (max-width: 680px) {
-	.fx-board { border-radius: 28px; }
-	.fx-middle { padding: 262px 20px; }
-	.fx-art { height: 270px; }
-	.fx.fx .fx-lead { font-size: 16.8px; }
+	.fx-board { grid-template-columns: minmax(0, 1fr); border-radius: 28px; }
+	.fx-art, .fx-right { --fade: 180deg, transparent, #000 12%, #000 88%, transparent; width: max(100% + 24px, 352px); margin: -22px 0 -16px -24px; justify-self: start; }
+	.fx-right { order: 1; margin: -14px -24px -22px 0; justify-self: end; }
+	.fx-middle { padding: 0 20px; }
 	.fx-actions { gap: 10px; margin-top: 24px; }
-	.fx.fx .fx-main { width: 100%; }
+	.fx.fx .fx-main { width: 100%; text-wrap: balance; }
 }
 @media (max-width: 767px) { .fx.fx { padding: 32px 0 72px !important; } }
 @media (prefers-reduced-motion: no-preference) { .fx-pulse { animation: fx-pulse 5.2s linear infinite; } @keyframes fx-pulse { to { stroke-dashoffset: -1.05; } } }

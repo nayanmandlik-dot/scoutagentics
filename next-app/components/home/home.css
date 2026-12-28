@@ -1,5 +1,12 @@
 /* Home page sections (h-). Shared pieces live in components/ds/scout.css. */
 
+/* Tablets and phones: side margins of 32 and 20px (header and footer included), and body text that is never smaller than 15px */
+@media (max-width: 1199px) { body:has(.h-page) { --sc-gutter: 32px; } }
+@media (max-width: 1023px) { .h-page { --t-card: 16px; --t-small: 15px; } }
+@media (max-width: 599px) { body:has(.h-page) { --sc-gutter: 20px; } .h-page ~ .sc-mobile-cta { padding-inline: var(--sc-gutter); } }
+@media (max-width: 359px) { .h-page { --t-head: 20px; } }
+@media (max-width: 767px) { .h-page h2 { text-wrap: balance; } .sc .h-page .sc-lead { margin-top: 14px; } }
+
 /* hero: copy on the left, looping film on the right */
 .h-hero {
 	position: relative; display: flex; flex-direction: column; justify-content: space-between;
@@ -205,19 +212,36 @@
 	.h-builder-grid { gap: 12px; }
 	.sc .h-builder-grid p { padding: 0 10px; font-size: 13px; }
 }
+@media (max-width: 599px) {
+	.h-product-copy { padding-inline: 20px; }
+	/* the steps picture fills its box (its right edge is empty), so its labels stay readable */
+	.h-product-flip .h-product-art { padding: 20px 4px 20px 12px; }
+	.h-product .ei-visual { width: 105%; }
+	.h-product .ei-diagram .ei-small { font-size: 22px; }
+}
+@media (max-width: 359px) {
+	.h-product-art { padding-inline: 10px; } .h-builder { padding: 14px 12px; }
+	.sc .h-builder-go { gap: 6px; font-size: 13px; white-space: nowrap; }
+	.h-product .ei-diagram text { font-size: 26px; letter-spacing: -.035em; }
+	.h-product .ei-diagram :is(.ei-small, .ei-group) { font-size: 24px; }
+}
 
 
 @media (max-width: 1099px) {
 	.h-mission-grid { grid-template-columns: minmax(0, 1fr); }
-	/* Why Scout: still side by side, with the text under each icon and a slim upright gate */
 }
-@media (max-width: 999px) { .h-hero-btn { min-width: 196px; padding-inline: 20px; font-size: 15px; } }
+@media (max-width: 1199px) {
+	/* upright tablets: no taller than its content needs; the heading still fits the left half */
+	.h-hero { min-height: min(100vh, 780px); }
+	.h-hero-copy { --title: calc(4.05vw - 2.8px); }
+}
+@media (max-width: 999px) { .h-hero-btn { min-width: 184px; padding-inline: 20px; font-size: 15px; } }
 @media (max-width: 899px) {
 	.h-hero { min-height: 0; padding-block: 110px 24px; justify-content: flex-start; }
 	.h-hero-halves { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-block: 0; }
 	.h-hero-art { width: min(110%, 560px); margin: 0 -5%; }
 	.h-hero-shade { display: none; }
-	.h-hero-copy { --title: min(44px, 7.45vw); }
+	.h-hero-copy { --title: min(44px, calc((100vw - 2 * var(--sc-gutter)) / 12)); }
 }
 @media (max-width: 699px) {
 	/* The org chart becomes a grid of portraits. */
