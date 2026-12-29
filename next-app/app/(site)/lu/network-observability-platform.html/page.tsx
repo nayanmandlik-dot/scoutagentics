@@ -1,19 +1,27 @@
 import type { Metadata } from 'next';
-import '../../../../components/ds/scout.css';
-import { RevealOnScroll } from '../../../../components/ds/Motion';
-import FeatureHighlights from '../../../../components/sections/FeatureHighlights';
-import HubSpotForm from '../../../../components/forms/HubSpotForm';
-import SiteFooter from '../../../../components/site/SiteFooter';
-import { SCRIPTS } from '../../../../lib/site-scripts';
-import ImageAccordion from '../../../../components/interactive/ImageAccordion';
-import MobileCarousel from '../../../../components/interactive/MobileCarousel';
-import BackToTop from '../../../../components/interactive/BackToTop';
-import GtmNoScript from '../../../../components/runtime/GtmNoScript';
-import SiteScripts from '../../../../components/runtime/SiteScripts';
-import { BookDemoButton, BookDemoLink } from '../../../../components/ds/BookDemo';
-import FaqSection from '../../../../components/sections/FaqSection';
-import { MONITORING_FAQS } from '../../../../data/faqs';
-import TrialBanner from '../../../../components/sections/TrialBanner';
+// Network observability platform advert landing page, built from the parts of the monitoring advert pages (components/lu).
+// Its own: one picture for every point of the four features, three quotes, and the full site footer.
+import '@/components/ds/scout.css';
+import '@/components/lu/ad-page.css';
+import { BookDemoButton } from '@/components/ds/BookDemo';
+import Icon, { type IconName } from '@/components/ds/Icon';
+import { RevealOnScroll } from '@/components/ds/Motion';
+import TestimonialDeck, { type Quote } from '@/components/eis/TestimonialDeck';
+import BackToTop from '@/components/interactive/BackToTop';
+import AdHeader from '@/components/lu/AdHeader';
+import AdHero from '@/components/lu/AdHero';
+import FeatureStory from '@/components/lu/FeatureStory';
+import { DashboardScreen, OverviewScreen } from '@/components/lu/MonitoringScenes';
+import { AccessScreen, AlertLogScreen, CatalogScreen, ChannelsScreen, ChartScreen, CompareScreen, ControlScreen, DevicesScreen, HealthScreen, HistoryScreen, IndexScreen, RulesScreen, ThresholdScreen, TrendScreen, WidgetScreen } from '@/components/lu/PlatformScenes';
+import StandsOut from '@/components/lu/StandsOut';
+import TrialModal from '@/components/lu/TrialModal';
+import GtmNoScript from '@/components/runtime/GtmNoScript';
+import SiteScripts from '@/components/runtime/SiteScripts';
+import FaqSection from '@/components/sections/FaqSection';
+import TrialBanner from '@/components/sections/TrialBanner';
+import SiteFooter from '@/components/site/SiteFooter';
+import { MONITORING_FAQS } from '@/data/faqs';
+import { SCRIPTS } from '@/lib/site-scripts';
 
 export const metadata: Metadata = {
   title: 'Scout - Premier Network Observability Platform for Enhanced Insights',
@@ -24,647 +32,144 @@ export const metadata: Metadata = {
   other: { title: 'Scout -Premier Network Observability Platform for Enhanced Insights' },
 };
 
+const QUOTES: Quote[] = [
+  { quote: 'Unique to Scout, our proprietary Reliability Path Index© shows you both the real-time and historical resilience of your business services, providing you the metrics to make decisions, triage adjustments, and quality improvements over time.', name: 'IT Application Analyst', role: 'National Retail Chain', initials: 'NRC', stars: 5 },
+  { quote: 'We switched to the RPI(c) score to improve customer experience. Within a month, we found a key issue causing 50% of our problems. A simple change improved our daily score by 5 points. Now, we’re rolling out RPI(c) to our top 5 applications.', name: 'IT Ops Manager', role: 'Canadian Financial Services', initials: 'CFS', stars: 5 },
+  { quote: 'What initially struck me is that the formula driving RPI(c) is surprisingly simple but highly accurate. I am mad at myself for not coming up with it, but now it is our continuous improvement standard', name: 'CIO', role: 'Fortune 100 Pharma', initials: 'CIO', stars: 5 },
+];
+
+const HIGHLIGHTS: { icon: IconName; name: string; title: string }[] = [
+  { icon: 'pulse', name: 'Simplified Analytics', title: 'Get Support for Simplified Analytics' },
+  { icon: 'bolt', name: 'Fast Setup', title: 'Quick Installation Assistance' },
+  { icon: 'award', name: 'Instant Savings', title: 'Instant Savings Through Support Services' },
+  { icon: 'chat', name: '24x7 Support', title: '24/7 Customer Service' },
+];
+
 export default function Page() {
   return (
     <>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-      <link rel="stylesheet" href="/site/css/marketing-ad.css" />
-      <link rel="stylesheet" href="/site/css/media.css" />
-      <link rel="stylesheet" href="/site/css/faq.css" />
+      <link rel="stylesheet" href="/site/css/agentstudio.css" />
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
       <link rel="stylesheet" href="/site/css/pages.css" />
-      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div className="container">
-          <a className="navbar-brand">
-            {" "}
-            <img src="/Images/Scout.webp" alt="Logo" className="img-fluid logo" />
-            {" "}
-          </a>
-          <div className="d-flex d-lg-none d-md-none menubtn d-inline-block getquote-btn" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-            30-Days Free Trial
-          </div>
-          <button className="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" style={{"backgroundImage":"url('/Images/menub.svg')","backgroundSize":"cover","width":"40px","height":"40px","border":"none","backgroundColor":"transparent"}}></button>
-          <div className="collapse navbar-collapse">
-            <ul className="navbar-nav mb-0 d-flex align-items-center ms-auto">
-              <li className="nav-item pad">
-                <a className="nav-link header-a" href="#RPI-ad" title="Pricing - Scout Plans and Pricing Details">
-                  Features
-                </a>
-              </li>
-              <li className="nav-item pad">
-                <a className="nav-link header-a" href="#why-choose-scouitIt" title="Pricing - Scout Plans and Pricing Details">
-                  Why Scout
-                </a>
-              </li>
-              <li className="nav-item pad">
-                <a className="nav-link header-a" href="#testomonial" title="Testomonials">
-                  Testimonial
-                </a>
-              </li>
-              <li className="nav-item pad">
-                <a className="nav-link header-a" href="#FAQ" title="Pricing - Scout Plans and Pricing Details">
-                  FAQs
-                </a>
-              </li>
-            </ul>
-            <div className="d-flex align-items-center ms-3">
-              <button type="button" className="btn btn-outline-primary me-2 start-your-free" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                Start Free Trial
-              </button>
-              {" "}
-              <button type="button" className="btn book-a-demo" title="Schedule a Demo">
-                <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-                  {" Book a Demo  "}
-                  <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-                  {" "}
-                </BookDemoLink>
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-      <main className="pg pg-landing" id="pg-network-observability-platform">
-      <div className="offcanvas offcanvas-end d-lg-none" tabIndex={-1} id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-        <div className="offcanvas-header">
-          <h5 className="offcanvas-title" id="offcanvasRightLabel">
-            <a className="navbar-brand">
-              {" "}
-              <img src="/Images/ScoutIT-AI-Main-Logo.svg" alt="Logo" className="img-fluid logo" />
-              {" "}
-            </a>
-          </h5>
-          <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <hr />
-        <div className="offcanvas-body">
-          <ul className="navbar-nav">
-            <li className="nav-item pad">
-              <a className="nav-link header-a" href="#RPI-ad" title="Features">
-                Features
-              </a>
-            </li>
-            <li className="nav-item pad">
-              <a className="nav-link header-a" href="#why-choose-scouitIt" title="Why Scout">
-                Why Scout
-              </a>
-            </li>
-            <li className="nav-item pad">
-              <a className="nav-link header-a" href="#testomonial" title="Testimonials">
-                Testimonial
-              </a>
-            </li>
-            <li className="nav-item pad">
-              <a className="nav-link header-a" href="#integration" title="Integration">
-                Integration
-              </a>
-            </li>
-            <li className="nav-item pad">
-              <a className="nav-link header-a" href="#FAQ" title="FAQs">
-                FAQs
-              </a>
-            </li>
-          </ul>
-          <div className="d-flex flex-column mt-3">
-            <button type="button" className="btn btn-outline-primary me-2 start-your-free mb-2" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-              Start Free Trial
-            </button>
-            {" "}
-            <button type="button" className="btn book-a-demo" title="Schedule a Demo">
-              <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-                {" Book a Demo  "}
-                <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-                {" "}
-              </BookDemoLink>
-            </button>
-          </div>
-        </div>
+      <div className="sc">
+        <AdHeader
+          trial="Start Free Trial"
+          demo="Book a Demo"
+          links={[
+            { href: '#RPI-ad', label: 'Features' },
+            { href: '#why-choose-scouitIt', label: 'Why Scout' },
+            { href: '#testomonial', label: 'Testimonial' },
+            { href: '#integration', label: 'Integration' },
+            { href: '#FAQ', label: 'FAQs' },
+          ]}
+        />
       </div>
-      <section className="banner-section">
-        <div className="banner-container container">
-          <div className="row">
-            <div className="col-lg-7 col-md-9 col-sm-12 col-xl-7">
-              <div className="banner-left">
-                <h1>
-                  Rapid Onboarding,
-                  <br />
-                  Streamlined Monitoring
-                </h1>
-                <p className="h1-subheading">
-                  {"Get up and running fast with Scout's easy setup, and enjoy"}
-                  <br />
-                  simplified, effective monitoring for your network and applications.
-                </p>
-              </div>
-              <div className="onboarding-cta">
-                <button type="button" className="btn btn-outline-primary me-2 ms-0 start-your-free-1 m-2" {...{ alt: "Start your 30-Days Free Trial" }} title="Start your 30-Days Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">
-                  Start Free Trial
-                </button>
-                {" "}
-                <button type="button" className="btn book-a-demo-1" title="Schedule a Demo">
-                  <BookDemoLink style={{"textDecoration":"none","color":"white"}}>
-                    {" Book a Scout Demo  "}
-                    <img src="/Images/Vector.svg" alt="Schedule a Demo" className="img-fluid" />
-                    {" "}
-                  </BookDemoLink>
-                </button>
-              </div>
-              <p className="trial-note">
-                <img src="/Images/Ad-marketing/check-circle.svg" alt="" />
-                 30-Days Free Trial 
-                <img src="/Images/Ad-marketing/check-circle.svg" alt="" />
-                 No credit card required
-              </p>
-              <div className="image-group">
-                <div className="image-container">
-                  <img src="/Images/Ad-marketing/capterra-shortlist-2024.svg" alt="" className="auth-img" />
-                  {" "}
-                  <img src="/Images/Ad-marketing/capterra2.svg" alt="Badge 2" className="auth-img" />
-                </div>
-                <div className="vertical-line"></div>
-                <img src="/Images/Ad-marketing/capterra3.svg" alt="Badge 3" />
-              </div>
-              <div className=" row">
-                <div className="col-10 col-md-12 p-0">
-                  <div className="banner-right-mob p-0">
-                    <picture>
-                      <source data-srcset="/Images/Ad-marketing/small-intro-imgae.png" />
-                      <source data-srcset="/Images/Ad-marketing/small-intro-imgae.png" type="image/jpeg" />
-                      <img src="/Images/Ad-marketing/small-intro-imgae.png" className="img-fluid" alt="EHR-image" />
-                    </picture>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="banner-right p-0">
-              <div className="banner-right-img">
-                <picture>
-                  <source data-srcset="/Images/Ad-marketing/marketing-image.png" type="image/jpeg" />
-                  <img src="/Images/Ad-marketing/marketing-image.png" alt="(RPI) Score chart" />
-                </picture>
-                <div className="css-imgsupport">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="Location-usecase mt-5 py-5" id="RPI-ad">
-        <div className="container">
-          <div className="main-adv text-center justify-content-center feature-mob-desk-img">
-            <div className="ad-logo">
-              <img src="/Images/Ad-marketing/RPI_ad.svg" alt="" className="img-fluid pb-2" />
-            </div>
-            <div className="ad-content">
-              <h3>
-                Reliability Path Index©
-              </h3>
-              <p>
-                Advanced Reliability Path Index© for Accurate Performance Measurement
-              </p>
-            </div>
-          </div>
-          <ImageAccordion
-            index={1}
-            imageAlt="Actionable Scores"
+      <main className="pg pg-page adp" id="pg-network-observability-platform">
+        <div className="ags-page-bg">
+          <AdHero
+            title="Rapid Onboarding,"
+            accent="Streamlined Monitoring"
+            intro="Get up and running fast with Scout's easy setup, and enjoy simplified, effective monitoring for your network and applications."
+            points={['30-Days Free Trial', 'No credit card required']}
+            trial="Start Free Trial"
+            demo="Book a Scout Demo"
+            trust={(
+              <>
+                <img src="/Images/Ad-marketing/capterra-shortlist-2024.svg" alt="Capterra Shortlist 2024" />
+                <img src="/Images/Ad-marketing/capterra2.svg" alt="Capterra award badge" />
+                <img src="/Images/Ad-marketing/capterra3.svg" alt="Capterra rating" />
+              </>
+            )}
+          >
+            <OverviewScreen />
+          </AdHero>
+
+          <FeatureStory
+            id="RPI-ad"
+            icon="gauge"
+            title="Reliability Path Index©"
+            lead="Advanced Reliability Path Index© for Accurate Performance Measurement"
             items={[
-              { title: 'Service Reliability Scores', text: 'Provides clear and actionable scores that reflect the performance and reliability of your services, helping you understand their effectiveness.', image: '/Images/Ad-marketing/RPI-ad_db1.png', large: true },
-              { title: 'Trend Analysis', text: 'Analyzes performance trends over time, providing insights into patterns and helping you proactively address reliability issues before they escalate.', image: '/Images/Ad-marketing/RPI_ad_db2_.png' },
-              { title: 'Comparative Metrics', text: 'Enables you to compare service reliability across timeframes, services, or locations, identifying gaps and areas needing improvement.', image: '/Images/Ad-marketing/RPI-ad_db3.png' },
-              { title: 'Historical Data', text: 'Provides historical performance data, enabling analysis of long-term trends, understanding challenges, and making data-driven decisions for future reliability.', image: '/Images/Ad-marketing/RPI-ad_db4.png' },
+              { title: 'Service Reliability Scores', text: 'Provides clear and actionable scores that reflect the performance and reliability of your services, helping you understand their effectiveness.' },
+              { title: 'Trend Analysis', text: 'Analyzes performance trends over time, providing insights into patterns and helping you proactively address reliability issues before they escalate.' },
+              { title: 'Comparative Metrics', text: 'Enables you to compare service reliability across timeframes, services, or locations, identifying gaps and areas needing improvement.' },
+              { title: 'Historical Data', text: 'Provides historical performance data, enabling analysis of long-term trends, understanding challenges, and making data-driven decisions for future reliability.' },
             ]}
-          />
-        </div>
-      </section>
-      <section className="Location-usecase mt-5" style={{"marginTop":"88px"}}>
-        <div className="container">
-          <div className="main-adv text-center justify-content-center feature-mob-desk-img">
-            <div className="ad-logo">
-              <img src="/Images/Ad-marketing/dashboard_ad.svg" alt="" className="img-fluid pb-2" />
-            </div>
-            <div className="ad-content">
-              <h3>
-                Dashboard
-              </h3>
-              <p>
-                All-in-One Interface for Real-Time Monitoring and Insights
-              </p>
-            </div>
-          </div>
-          <ImageAccordion
-            index={2}
-            imageAlt="image"
+          >
+            {[<IndexScreen key="0" />, <TrendScreen key="1" />, <CompareScreen key="2" />, <HistoryScreen key="3" />]}
+          </FeatureStory>
+
+          <FeatureStory
+            id="dashboard"
+            icon="layers"
+            title="Dashboard"
+            lead="All-in-One Interface for Real-Time Monitoring and Insights"
             items={[
-              { title: 'Unified View', text: 'Gives you a comprehensive overview of all network and application data in a single interface, making it easy to monitor everything at a glance.', image: '/Images/Ad-marketing/dashboard1.png' },
-              { title: 'Customizable Widgets', text: 'Allows you to configure widgets to display the most relevant metrics, tailoring the dashboard to your specific monitoring needs', image: '/Images/Ad-marketing/dashboard2.png' },
-              { title: 'Interactive Charts', text: 'Provides visual representations of data with interactive capabilities, enabling you to drill down into specific metrics for deeper analysis.', image: '/Images/Ad-marketing/dashboard3.png' },
-              { title: 'Multi-Device Support', text: 'Enables swift resolution by delivering timely, detailed alerts, minimizing downtime, and ensuring applications meet service level expectations.', image: '/Images/Ad-marketing/dashboard4.png' },
+              { title: 'Unified View', text: 'Gives you a comprehensive overview of all network and application data in a single interface, making it easy to monitor everything at a glance.' },
+              { title: 'Customizable Widgets', text: 'Allows you to configure widgets to display the most relevant metrics, tailoring the dashboard to your specific monitoring needs' },
+              { title: 'Interactive Charts', text: 'Provides visual representations of data with interactive capabilities, enabling you to drill down into specific metrics for deeper analysis.' },
+              { title: 'Multi-Device Support', text: 'Enables swift resolution by delivering timely, detailed alerts, minimizing downtime, and ensuring applications meet service level expectations.' },
             ]}
-          />
-        </div>
-      </section>
-      <section className="Location-usecase" style={{"marginTop":"88px"}}>
-        <div className="container">
-          <div className="main-adv text-center justify-content-center feature-mob-desk-img">
-            <div className="ad-logo">
-              <img src="/Images/Ad-marketing/alerts_ad.svg" alt="" className="img-fluid pb-2" />
-            </div>
-            <div className="ad-content">
-              <h3>
-                Alerts
-              </h3>
-              <p>
-                Customized Notifications to Keep You Ahead of Critical Issues
-              </p>
-            </div>
-          </div>
-          <ImageAccordion
-            index={3}
-            imageAlt="image"
+            flip
+          >
+            {[<DashboardScreen key="0" />, <WidgetScreen key="1" />, <ChartScreen key="2" />, <DevicesScreen key="3" />]}
+          </FeatureStory>
+
+          <FeatureStory
+            id="alerts"
+            icon="bell"
+            title="Alerts"
+            lead="Customized Notifications to Keep You Ahead of Critical Issues"
             items={[
-              { title: 'Threshold-Based Notifications', text: 'Alerts you when application performance crosses thresholds, allowing you to address issues before they affect users and ensuring consistent reliability.', image: '/Images/Ad-marketing/alerts1.png' },
-              { title: 'Custom Alert Rules', text: "Allows you to set specific conditions for alerts, ensuring you're always informed about critical network and application issues.", image: '/Images/Ad-marketing/alerts2.png' },
-              { title: 'Multi-Channel Alerts', text: 'Offers flexible notification options via email, SMS, or in-app alerts, ensuring you stay informed regardless of location or device', image: '/Images/Ad-marketing/alerts3.png' },
-              { title: 'Alert History', text: 'Maintains a detailed log of past alerts, allowing you to review incidents, track recurring issues, and refine your monitoring strategies', image: '/Images/Ad-marketing/alerts4.png' },
+              { title: 'Threshold-Based Notifications', text: 'Alerts you when application performance crosses thresholds, allowing you to address issues before they affect users and ensuring consistent reliability.' },
+              { title: 'Custom Alert Rules', text: "Allows you to set specific conditions for alerts, ensuring you're always informed about critical network and application issues." },
+              { title: 'Multi-Channel Alerts', text: 'Offers flexible notification options via email, SMS, or in-app alerts, ensuring you stay informed regardless of location or device' },
+              { title: 'Alert History', text: 'Maintains a detailed log of past alerts, allowing you to review incidents, track recurring issues, and refine your monitoring strategies' },
             ]}
-          />
-        </div>
-      </section>
-      <section className="Location-usecase" style={{"marginTop":"88px"}}>
-        <div className="container">
-          <div className="main-adv text-center justify-content-center feature-mob-desk-img">
-            <div className="ad-logo">
-              <img src="/Images/Ad-marketing/application-ad.svg" alt="" className="img-fluid pb-2" />
-            </div>
-            <div className="ad-content">
-              <h3>
-                Application Management
-              </h3>
-              <p>
-                Centralized Control for Efficient Application Oversight
-              </p>
-            </div>
-          </div>
-          <ImageAccordion
-            index={4}
-            imageAlt="Integration Management"
+          >
+            {[<ThresholdScreen key="0" />, <RulesScreen key="1" />, <ChannelsScreen key="2" />, <AlertLogScreen key="3" />]}
+          </FeatureStory>
+
+          <FeatureStory
+            id="integration"
+            icon="cube"
+            title="Application Management"
+            lead="Centralized Control for Efficient Application Oversight"
             items={[
-              { title: 'Simplified Integration', text: 'Enables easy integration and management of your applications within the monitoring system, reducing setup time and complexity.', image: '/Images/Ad-marketing/appmanage1.png' },
-              { title: 'Centralized Control', text: 'Offers a single interface to manage all applications, simplifying administration and ensuring consistent performance monitoring.', image: '/Images/Ad-marketing/appmanage2.png' },
-              { title: 'Health Monitoring', text: 'Constantly tracks the health of your applications, providing real-time insights and alerts to ensure optimal performance.', image: '/Images/Ad-marketing/appmanage3.png' },
-              { title: 'Access Management', text: 'Allows you to control user access and permissions, ensuring that only authorized personnel can manage or view specific applications.', image: '/Images/Ad-marketing/appmanage4.png' },
+              { title: 'Simplified Integration', text: 'Enables easy integration and management of your applications within the monitoring system, reducing setup time and complexity.' },
+              { title: 'Centralized Control', text: 'Offers a single interface to manage all applications, simplifying administration and ensuring consistent performance monitoring.' },
+              { title: 'Health Monitoring', text: 'Constantly tracks the health of your applications, providing real-time insights and alerts to ensure optimal performance.' },
+              { title: 'Access Management', text: 'Allows you to control user access and permissions, ensuring that only authorized personnel can manage or view specific applications.' },
             ]}
+            flip
+          >
+            {[<CatalogScreen key="0" />, <ControlScreen key="1" />, <HealthScreen key="2" />, <AccessScreen key="3" />]}
+          </FeatureStory>
+
+          <StandsOut />
+          <TestimonialDeck
+            id="testomonial"
+            title="Testimonial"
+            quotes={QUOTES}
+            aside={<div className="adp-clients"><h3 className="form-heading">Discover what customers are saying about Scout</h3></div>}
           />
+          <FaqSection id="FAQ" title="FAQs" items={MONITORING_FAQS} />
+          <TrialBanner title="Simplify your Network Monitoring with Scout" lead="Affordable cloud intelligence at your fingertips" demo="Book a Scout Demo" points={[]} />
+
+          <section className="mobile-align adp-quick" aria-label="What you get">
+            <ul className="sc-wrap">{HIGHLIGHTS.map(({ icon, name, title }) => <li key={name} title={title}><Icon name={icon} />{name}</li>)}</ul>
+          </section>
         </div>
-      </section>
-      <section style={{"backgroundColor":"#E3EFF2"}} className="mt-5 py-5" id="why-choose-scouitIt">
-        <div className="container highlight-section py-5">
-          <h2 className="text-center">
-            Why Scout Stands Out
-          </h2>
-          <p className="text-center para">
-            See how Scout excels with cutting-edge features, ease of use, and seamless integrations.
-          </p>
-          <div className="row g-4 mt-5" style={{"paddingTop":"50px"}}>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/Comprehensive-Monitoring.svg" alt="" />
-                </div>
-                <h3>
-                  Comprehensive Monitoring
-                </h3>
-                <p>
-                  Get complete visibility across your network and applications with our all-in-one monitoring solution, ensuring you never miss critical performance data.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/Advanced-Reliability-Tracking.svg" alt="" />
-                </div>
-                <h3>
-                  Advanced Reliability Tracking
-                </h3>
-                <p>
-                  Utilize our proprietary Reliability Path Index® (RPI) for precise performance measurements and trend analysis, helping you stay ahead of potential issues.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/Customizable-Alerts.svg" alt="" />
-                </div>
-                <h3>
-                  Customizable Alerts
-                </h3>
-                <p>
-                  Tailor alert settings to your specific needs, ensuring you receive timely notifications about important events and performance anomalies.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/User-Friendly-Dashboard.svg" alt="" />
-                </div>
-                <h3>
-                  User-Friendly Dashboard
-                </h3>
-                <p>
-                  Benefit from an intuitive, customizable dashboard that provides a real-time overview and interactive charts for easy data interpretation.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/Seamless-Integrations.svg" alt="" />
-                </div>
-                <h3>
-                  Seamless Integrations
-                </h3>
-                <p>
-                  Integrate effortlessly with popular platforms and tools, streamlining your workflow and enhancing your monitoring capabilities.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="feature-card">
-                <div className="icon-wrapper">
-                  <img src="/Images/Ad-marketing/Efficient-Application-Management.svg" alt="" />
-                </div>
-                <h3>
-                  Efficient Application Management
-                </h3>
-                <p>
-                  Manage and optimize your applications with features designed to track performance, allocate resources effectively, and quickly resolve issues.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="testimonial-section py-5" id="testomonial">
-        <div className="container py-5">
-          <h2 className="text-center pb-3 testo-ad" style={{"color":"#0C6983"}}>
-            Testimonial
-          </h2>
-          <p className="text-center para mb-5">
-            Discover what customers are saying about Scout
-          </p>
-          <MobileCarousel id="testimonialCarousel">
-            <div className="carousel-inner">
-              <div className="carousel-item active">
-                <div className="testimonial-card">
-                  <div className="testimonial-content">
-                    <h5 className="testimonial-nametestimonial-avatar">
-                      IT Application Analyst , NRC
-                    </h5>
-                    <p className="testimonial-text">
-                      Unique to Scout, our proprietary Reliability Path Index
-                      <sup>
-                        ©
-                      </sup>
-                      {" shows you both the real-time and historical resilience of your business services, providing you the metrics to make decisions, triage adjustments, and quality improvements over time."}
-                    </p>
-                    <div className="star-rating">
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <span style={{"color":"rgb(83, 81, 81)"}}>
-                         5/5
-                      </span>
-                      {" "}
-                    </div>
-                    <p></p>
-                  </div>
-                </div>
-              </div>
-              <div className="carousel-item">
-                <div className="testimonial-card">
-                  <div className="testimonial-content">
-                    <h5 className="testimonial-nametestimonial-avatar">
-                      IT Ops Manager-CFS
-                    </h5>
-                    <p className="testimonial-text">
-                      What initially struck me is that the formula driving RPI(c) is surprisingly simple but highly accurate. I am mad at myself for not coming up with it, but now it is our continuous improvement standard
-                    </p>
-                    <div className="star-rating">
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <span style={{"color":"rgb(83, 81, 81)"}}>
-                         5/5
-                      </span>
-                      {" "}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="carousel-item">
-                <div className="testimonial-card">
-                  <div className="testimonial-content">
-                    <h5 className="testimonial-nametestimonial-avatar">
-                      CIO - Fortune 100 Pharma
-                    </h5>
-                    <p className="testimonial-text">
-                      What initially struck me is that the formula driving RPI(c) is surprisingly simple but highly accurate. I am mad at myself for not coming up with it, but now it is our continuous improvement standard
-                    </p>
-                    <div className="star-rating">
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <i className="fas fa-star"></i>
-                      {" "}
-                      <span style={{"color":"rgb(83, 81, 81)"}}>
-                         5/5
-                      </span>
-                      {" "}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button className="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
-              <span className="visually-hidden">
-                Previous
-              </span>
-            </button>
-            {" "}
-            <button className="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
-              <span className="visually-hidden">
-                Next
-              </span>
-            </button>
-          </MobileCarousel>
-          <div className="row d-none d-md-flex" style={{"paddingTop":"50px"}}>
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="testimonial-card">
-                <div className="testimonial-content">
-                  <h5 className="testimonial-name">
-                    IT Application Analyst, National Retail Chain
-                  </h5>
-                  <p className="testimonial-text">
-                    Unique to Scout, our proprietary Reliability Path Index
-                    <sup>
-                      ©
-                    </sup>
-                    {" shows you both the real-time and historical resilience of your business services, providing you the metrics to make decisions, triage adjustments, and quality improvements over time."}
-                  </p>
-                  <p></p>
-                  <div className="star-rating">
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <span style={{"color":"rgb(83, 81, 81)"}}>
-                       5/5
-                    </span>
-                    {" "}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="testimonial-card">
-                <div className="testimonial-content">
-                  <h5 className="testimonial-name">
-                    IT Ops Manager - Canadian Financial Services
-                  </h5>
-                  <p className="testimonial-text">
-                    We switched to the RPI(c) score to improve customer experience. Within a month, we found a key issue causing 50% of our problems. A simple change improved our daily score by 5 points. Now, we’re rolling out RPI(c) to our top 5 applications.
-                  </p>
-                  <p></p>
-                  <div className="star-rating">
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <span style={{"color":"rgb(83, 81, 81)"}}>
-                       5/5
-                    </span>
-                    {" "}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="testimonial-card">
-                <div className="testimonial-content">
-                  <h5 className="testimonial-name">
-                    CIO - Fortune 100 Pharma
-                  </h5>
-                  <p className="testimonial-text">
-                    What initially struck me is that the formula driving RPI(c) is surprisingly simple but highly accurate. I am mad at myself for not coming up with it, but now it is our continuous improvement standard
-                  </p>
-                  <p></p>
-                  <div className="star-rating">
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <i className="fas fa-star"></i>
-                    {" "}
-                    <span style={{"color":"rgb(83, 81, 81)"}}>
-                       5/5
-                    </span>
-                    {" "}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <FaqSection id="FAQ" title="FAQs" items={MONITORING_FAQS} />
-      <TrialBanner title="Simplify your Network Monitoring with Scout" lead="Affordable cloud intelligence at your fingertips" demo="Book a Scout Demo" points={[]} />
-      <FeatureHighlights />
       </main>
       <SiteFooter />
-      <div className="sticky-contact-button">
-        <BookDemoButton className="sticky-button">
-          Book a Scout Demo
-        </BookDemoButton>
+      <div className="sticky-contact-button-ad">
+        <BookDemoButton className="sticky-button-ad">Book a Scout Demo<Icon name="arrow" /></BookDemoButton>
       </div>
       <BackToTop />
       <GtmNoScript />
-      <div className="modal fade" id="scrollableModal" tabIndex={-1} aria-labelledby="scrollableModalLabel" aria-hidden="true">
-        <div className="modal-dialog modal-dialog-centered modal-lg">
-          <div className="modal-content">
-            <div className="technology_form">
-              <div className="form_header text-center">
-                <img className="img-reponsive medarchLogo img-fluid mb-3" width="200" height="70" src="/Images/Scout.webp" alt="eCareMD Technologies" itemProp="logo" title="eCareMD Technologies" />
-                <p className="form_heading mb-3" style={{"color":"#0C6983","fontWeight":"700"}}>
-                  Start your 30-days free Scout trial today!
-                </p>
-                <p className="trial-note">
-                  <img src="/Images/Ad-marketing/check-circle.svg" alt="" />
-                   No credit card required  
-                  <img src="/Images/Ad-marketing/check-circle.svg" alt="" />
-                    Get up and running in under 5 minutes
-                </p>
-                <p className="form_para">
-                  Explore on your local environment or sample data
-                </p>
-              </div>
-              <HubSpotForm region="na1" portalId="46858200" formId="28c58b91-7889-4a41-80df-82256958f67e" />
-              <div className="box-logos mt-3">
-                <div className="row justify-content-center align-items-center">
-                  <div className="col-3 col-lg-2 col-xl-2 text-center">
-                    <img src="/Images/Ad-marketing/capterra-shortlist-2024.svg" className="img-fluid" alt="gdpr logo" />
-                  </div>
-                  <div className="col-3 col-lg-2 col-xl-2 text-center">
-                    <img src="/Images/Ad-marketing/capterra2.svg" className="img-fluid" alt="hippa logo" />
-                  </div>
-                </div>
-                <div className="cta-tag mt-3">
-                  <p className="copyright">
-                    ©2026, All Rights Reserved by Scout
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <RevealOnScroll auto />
+      <TrialModal formId="28c58b91-7889-4a41-80df-82256958f67e" />
+      <RevealOnScroll />
       <SiteScripts scripts={SCRIPTS.landing} />
     </>
   );

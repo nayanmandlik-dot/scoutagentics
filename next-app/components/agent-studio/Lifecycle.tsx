@@ -1,4 +1,5 @@
 import './lifecycle.css';
+import type { ReactNode } from 'react';
 import { Box, Drawing, FLOOR, at, type Look } from './iso';
 
 const SIZE = 4.4; // floor of every station
@@ -7,7 +8,7 @@ const Floor = () => <Box x={0} y={0} w={SIZE} d={SIZE} h={FLOOR} look="floor" />
 const Agent = ({ look }: { look: Look }) => <Box x={1.25} y={1.25} z={FLOOR} w={1.9} d={1.9} h={1.9} look={look} />;
 
 /** Design: an outline on a drawing grid. */
-function DesignArt() {
+export function DesignArt() {
   const line = (a: [number, number], b: [number, number]) => `M${a.map((n) => n.toFixed(1)).join(' ')}L${b.map((n) => n.toFixed(1)).join(' ')}`;
   const grid = Array.from({ length: 7 }, (_, i) => (i + 1) * 0.55)
     .map((n) => line(at(n, 0, FLOOR), at(n, SIZE, FLOOR)) + line(at(0, n, FLOOR), at(SIZE, n, FLOOR))).join('');
@@ -19,7 +20,7 @@ const BLOCKS: [number, number, number, Look][] = [
   [0, 0, 0, 'lit'], [1, 0, 0, 'dim'], [0, 1, 0, 'dim'], [1, 1, 0, 'lit'],
   [0, 0, 1, 'dim'], [1, 0, 1, 'dim'], [0, 1, 1, 'lit'], [1, 1, 1, 'ghost'],
 ];
-function BuildArt() {
+export function BuildArt() {
   const block = { w: 0.93, d: 0.93, h: 0.93 };
   return (
     <Drawing box={VIEW}>
@@ -60,27 +61,46 @@ export function GovernArt() {
   );
 }
 
-const STEPS = [
+export type LifecycleStep = { title: string; text: string; Art: () => ReactNode };
+
+const STEPS: LifecycleStep[] = [
   { title: 'Design', text: "Shape each agent's role, behavior, and reasoning on a guided canvas.", Art: DesignArt },
   { title: 'Build', text: 'Assemble agents from modular blocks and orchestrate their workflows.', Art: BuildArt },
   { title: 'Deploy', text: 'Ship to production connected to the tools and data your agents need.', Art: DeployArt },
   { title: 'Govern', text: 'Apply policy, oversight, and traceability across the entire lifecycle.', Art: GovernArt },
 ];
 
-/** Agent Studio "The full lifecycle" section: one agent moves along a line of four stations. */
-export default function Lifecycle() {
+type Props = {
+  /** Small line above the title; null leaves it out. */
+  eyebrow?: string | null;
+  title?: ReactNode; lead?: string; steps?: LifecycleStep[];
+  id?: string; titleId?: string;
+  /** Anything that belongs below the line. */
+  children?: ReactNode;
+};
+
+/** One agent moves along a line of four stations. The defaults are Agent Studio's "The full lifecycle". */
+export default function Lifecycle({
+  eyebrow = 'The full lifecycle',
+  title = <>From first build to <span>governed production.</span></>,
+  lead = 'Agent Studio takes every agent through the same governed path — so what you design is what you can trust in production.',
+  steps = STEPS,
+  id,
+  titleId = 'lifecycle-title',
+  children,
+}: Props) {
   return (
-    <section className="lc" aria-labelledby="lifecycle-title">
+    <section className="lc" id={id} aria-labelledby={titleId}>
       <div className="container">
         <div className="lc-head">
-          <p className="lc-eyebrow">The full lifecycle</p>
-          <h2 id="lifecycle-title">From first build to <span>governed production.</span></h2>
-          <p className="lc-lead">Agent Studio takes every agent through the same governed path — so what you design is what you can trust in production.</p>
+          {eyebrow && <p className="lc-eyebrow">{eyebrow}</p>}
+          <h2 id={titleId}>{title}</h2>
+          <p className="lc-lead">{lead}</p>
         </div>
         <ol className="lc-line">
-          {STEPS.map(({ title, text, Art }, i) => (
+          {steps.map(({ title, text, Art }, i) => (
             <li key={title}>
-              <div className="lc-art"><Art />{i < STEPS.length - 1 && <i className="lc-wire" />}</div>
+              <div className="lc-art"><Art />{i < steps.length - 1 && <i className="lc-wire" />}</div>
               <div className="lc-copy">
                 <p className="lc-num">0{i + 1}</p>
                 <h3>{title}</h3>
@@ -89,6 +109,7 @@ export default function Lifecycle() {
             </li>
           ))}
         </ol>
+        {children}
       </div>
     </section>
   );

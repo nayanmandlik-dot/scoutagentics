@@ -400,7 +400,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 /** Pages that exist (the live site has them) but are not on /Case-Studies.html. */
-const UNLISTED: Unlisted[] = [
+export const UNLISTED: Unlisted[] = [
   {
     title: 'Boosting Application Reliability for a SaaS Company',
     href: '/Application%20Reliability-Case-study.html',

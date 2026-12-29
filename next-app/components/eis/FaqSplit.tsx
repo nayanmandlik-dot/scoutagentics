@@ -1,7 +1,7 @@
 'use client';
 
 import './faq-split.css';
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Icon from '../ds/Icon';
 import FaqBubbles from './FaqBubbles';
 import PlayInView from './PlayInView';
@@ -21,10 +21,14 @@ const FAQS: FaqItem[] = [
 /** Space kept clear at the top of the window for the fixed menu bar. */
 const MENU = 110;
 
-type Props = { items?: FaqItem[]; title?: string; lead?: string; id?: string };
+type Props = {
+  items?: FaqItem[]; title?: string; lead?: string; id?: string;
+  /** The button (className="fsplit-more") when it should not lead to the contact page. */
+  action?: ReactNode;
+};
 
 /** The FAQ of every page (the defaults are the Event Intelligence page's): questions open one at a time beside two speech bubbles, the heading and a way to ask something else. */
-export default function FaqSplit({ items = FAQS, title = 'Everything You Need to Know', lead, id }: Props) {
+export default function FaqSplit({ items = FAQS, title = 'Everything You Need to Know', lead, id, action }: Props) {
   const [open, setOpen] = useState<number | null>(0);
   const pressed = useRef<HTMLElement | null>(null);
 
@@ -51,7 +55,7 @@ export default function FaqSplit({ items = FAQS, title = 'Everything You Need to
                 <p className="fsplit-kicker">Frequently Asked Questions</p>
                 <h2>{title}</h2>
                 {lead && <p className="fsplit-lead">{lead}</p>}
-                <a className="fsplit-more" href="/contact-us.html">Talk to an Expert<Icon name="arrow" /></a>
+                {action ?? <a className="fsplit-more" href="/contact-us.html">Talk to an Expert<Icon name="arrow" /></a>}
               </div>
             </div>
             <div className="fsplit-list" data-reveal="" style={{ '--i': 1 } as CSSProperties}>

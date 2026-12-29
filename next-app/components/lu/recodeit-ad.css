@@ -1,0 +1,377 @@
+/*
+ * RecodeIT campaign page (/lu/recodeit-cobol-modernization.html), scoped to .rcd. The page's frame is ProductAdPage; here are
+ * its own sections: the hero drawing, the capability rows, the pinned "how it works" (HowItWorks.tsx), the reasons and the
+ * use case. The second half holds the drawings' styles and motion (rl- classes), taken over from the old page.
+ */
+.rcd { --rl-header-h: 96px; }
+
+/* hero: the RecodeIT page's drawing without that hero's own spacing and background */
+.rcd .rch { display: block; min-height: 0; padding: 0; overflow: visible; }
+.rcd .rch::before { display: none; }
+.rcd .rch-cross { width: 108%; }
+
+/* capabilities: words beside a drawing, sides changing */
+.rcd :is(.rcd-cap, .rl-how, .rcd-why) :where(h2, h3, p, ol, ul, li, dl, dd, figure) { margin: 0; padding: 0; list-style: none; }
+.rcd :is(.rcd-cap, .rl-how, .rcd-why) h2 { color: #fff; text-align: left; text-wrap: balance; }
+.rcd :is(.rcd-cap, .rl-how, .rcd-why) h2 :is(em, span) { color: #38d5f5; font-style: normal; }
+.rcd .rcd-cap h2 { max-width: 760px; }
+.rcd-row { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(40px, 6.5vw, 100px); align-items: center; margin-top: 64px; }
+.rcd .rcd-row h3 { color: #fff; text-wrap: balance; }
+.rcd .rcd-row p { margin-top: 14px; color: #c6d5de; text-wrap: pretty; }
+.rcd .rcd-row .rcd-matters { margin-top: 22px; padding-left: 20px; border-left: 2px solid #38d5f5; color: #f3fafc; }
+.rcd-matters b { display: block; color: #8be9fb; font-weight: 600; }
+.rcd .rl-visual, .rcd .rl-stage { border: 1px solid rgba(190, 236, 247, 0.2); border-radius: 30px; background: linear-gradient(160deg, #11475c, #09283a 62%); box-shadow: 0 44px 80px -44px #000; }
+.rcd .rl-visual { padding: clamp(20px, 3vw, 40px) clamp(16px, 2.6vw, 36px) 22px; }
+.rcd .rl-visual svg, .rcd .rl-stage svg { display: block; width: 100%; height: auto; }
+.rcd .rl-visual figcaption { margin-top: 18px; color: #a9c0cb; font-size: 14.5px; line-height: 1.5; text-align: center; text-wrap: balance; }
+.rl-visual.is-live { --rl-ps: running; }
+.rcd .rcd-also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(32px, 6.5vw, 100px); margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(174, 214, 226, 0.2); }
+.rcd .rcd-also > p { grid-column: 1 / -1; color: #38d5f5; font-size: 17px; font-weight: 600; }
+.rcd .rcd-also h3 { color: #fff; }
+.rcd .rcd-also h3 + p { margin-top: 8px; color: #c6d5de; text-wrap: pretty; }
+
+/* how it works: four steps beside a stage; on computers the block stays in view while the page scrolls through the steps */
+.rcd .rl-how-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: 40px clamp(40px, 6.5vw, 100px); align-items: center; margin: 0; }
+.rcd .rl-how-grid > * { width: auto; max-width: none; padding: 0; }
+.rcd .rl-how-grid > :first-child { grid-column: 1 / -1; }
+.rcd .rl-how-head { max-width: 760px; }
+.rcd .rl-step { position: relative; padding: 0 0 30px 68px; cursor: pointer; }
+.rcd .rl-step:last-child { padding-bottom: 0; }
+.rcd .rl-step .rl-num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(174, 214, 226, 0.35); border-radius: 50%; background: #0b2c3b; color: #c3d6df; font-size: 16px; font-weight: 600; transition: border-color 0.4s, color 0.4s, background-color 0.4s, box-shadow 0.4s; }
+.rcd .rl-step:not(:last-child)::before, .rcd .rl-step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 52px; bottom: 8px; width: 2px; border-radius: 2px; background: rgba(174, 214, 226, 0.22); }
+.rcd .rl-step:not(:last-child)::before { z-index: 1; background: #38d5f5; transform: scaleY(0); transform-origin: top; transition: transform 0.6s ease; }
+.rcd .rl-step.is-done::before { transform: none !important; }
+.rcd .rl-step.is-done .rl-num { border-color: #38d5f5; color: #8be9fb; }
+.rcd .rl-step.is-active .rl-num { border-color: transparent; background: linear-gradient(135deg, #38d5f5, #1fb8e0); color: #04202b; box-shadow: 0 0 0 6px rgba(56, 213, 245, 0.18); }
+.rcd .rl-step h3 { padding-top: 9px; color: #c3d6df; transition: color 0.4s; }
+.rcd .rl-step.is-active h3 { color: #fff; }
+.rcd .rl-step p { max-width: 52ch; margin-top: 6px; color: #c6d5de; text-wrap: pretty; }
+.rcd .rl-stage { padding: 24px clamp(16px, 2.2vw, 32px) 20px; }
+.rl-stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; margin-bottom: 12px; }
+.rl-stage-tag { color: #8be9fb; font-size: 16px; font-weight: 600; }
+.rcd #rl-how#rl-how.is-pinned { padding-block: 0 !important; }
+.rcd .rl-how.is-pinned > .rl-wrap { position: sticky; display: flex; flex-direction: column; justify-content: center; }
+.rcd .rl-how.is-compact .rl-how-grid { row-gap: 20px; }
+.rcd .rl-how.is-compact .rl-step { padding-bottom: 14px; }
+.rcd .rl-how.is-compact .rl-stage { padding: 14px 18px 12px; }
+.rcd .rl-how.is-compact .rl-stage svg { max-height: 290px; }
+
+/* reasons and use case */
+.rcd-why-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 40px clamp(40px, 6.5vw, 100px); align-items: start; }
+.rcd .rcd-why-top > div > p { margin-top: 16px; color: #c6d5de; text-wrap: pretty; }
+.rcd .rcd-why-top dl > div { padding: 24px 0; border-top: 1px solid rgba(174, 214, 226, 0.2); }
+.rcd .rcd-why-top dl > div:first-child { padding-top: 0; border: 0; }
+.rcd .rcd-why-top dl > div:last-child { padding-bottom: 0; }
+.rcd .rcd-why-top dt { color: #fff; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.rcd .rcd-why-top dd { margin-top: 6px; color: #c6d5de; line-height: 1.65; text-wrap: pretty; }
+.rcd-case { margin-top: 72px; padding: clamp(26px, 3.6vw, 52px); border: 1px solid rgba(139, 233, 251, 0.3); border-radius: 32px; background: linear-gradient(150deg, rgba(56, 213, 245, 0.16), rgba(148, 190, 205, 0.05)); scroll-margin-top: 110px; }
+.rcd-case-top { display: grid; gap: 4px; }
+.rcd .rcd-case-top p { color: #8be9fb; font-weight: 600; }
+.rcd .rcd-case h3 { color: #fff; text-wrap: balance; }
+.rcd-case-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 60px); margin-top: 32px; }
+.rcd .rcd-case-parts h4 { margin: 0 0 8px; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.rcd .rcd-case-parts p, .rcd .rcd-case-parts li { color: #d3e2ea; font-size: 16.8px; line-height: 1.65; text-wrap: pretty; }
+.rcd .rcd-case-parts li { display: flex; gap: 11px; }
+.rcd .rcd-case-parts li + li { margin-top: 8px; }
+.rcd-case-parts li svg { flex: none; width: 20px; height: 20px; margin-top: 4px; color: #38d5f5; }
+.rcd-case-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 36px; padding-top: 30px; border-top: 1px solid rgba(174, 214, 226, 0.24); }
+.rcd .rcd-case-end p { color: #fff; font-size: 20px; font-weight: 600; line-height: 1.4; }
+
+@media (max-width: 1099px) { .rcd-case-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991px) {
+	.rcd-row, .rcd .rl-how-grid, .rcd-why-top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.rcd-row { margin-top: 56px; }
+	.rcd :is(.rl-visual, .rl-stage) { width: 100%; max-width: 680px; margin-inline: auto; }
+	.rcd .rcd-case { margin-top: 48px; }
+}
+@media (max-width: 699px) {
+	.rcd .rcd-also, .rcd-case-parts { grid-template-columns: minmax(0, 1fr); }
+	.rcd .rcd-also { margin-top: 48px; padding-top: 32px; }
+	.rcd :is(.rl-visual, .rl-stage) { border-radius: 24px; }
+	.rcd .rcd-case { border-radius: 26px; }
+	.rcd-case-end .ags-btn-primary { width: 100%; }
+}
+@media (min-width: 992px) {
+	.rcd .rcd-row:nth-child(even of .rcd-row) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); }
+	.rcd .rcd-row:nth-child(even of .rcd-row) > figure { order: -1; }
+}
+
+/* ---------- drawings ---------- */
+.rl-svg-file { fill: none; stroke: #38d5f5; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rl-svg-box {
+	fill: rgba(255, 255, 255, 0.04);
+	stroke: rgba(255, 255, 255, 0.28);
+	stroke-width: 1.2;
+}
+.rl-svg-hi {
+	fill: rgba(56, 213, 245, 0.1);
+	stroke: #38d5f5;
+	stroke-width: 1.4;
+}
+.rl-svg-line {
+	fill: none;
+	stroke: #38d5f5;
+	stroke-width: 1.6;
+}
+.rl-svg-text {
+	fill: #f3fafc;
+	font-family: var(--sc-text);
+	font-size: 16px;
+	font-weight: 600;
+}
+.rl-svg-sub {
+	fill: #c3d6df;
+	font-family: var(--sc-text);
+	font-size: 14px;
+}
+.rl-svg-bar { fill: rgba(255, 255, 255, 0.22); }
+
+.rl-stage-tag span { display: none; }
+.rl-stage[data-step="1"] .t1,
+.rl-stage[data-step="2"] .t2,
+.rl-stage[data-step="3"] .t3,
+.rl-stage[data-step="4"] .t4 { display: inline; }
+.rl-stage-dots {
+	display: flex;
+	gap: 6px;
+}
+.rl-stage-dots i {
+	width: 22px;
+	height: 3px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.2);
+	transition: background-color 0.4s ease;
+}
+.rl-stage[data-step="1"] .rl-stage-dots i:nth-child(1),
+.rl-stage[data-step="2"] .rl-stage-dots i:nth-child(2),
+.rl-stage[data-step="3"] .rl-stage-dots i:nth-child(3),
+.rl-stage[data-step="4"] .rl-stage-dots i:nth-child(4) { background: #38d5f5; }
+.rl-stage svg {
+	width: 100%;
+	height: auto;
+}
+.rl-sc {
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+.rl-stage[data-step="1"] .rl-sc1,
+.rl-stage[data-step="2"] .rl-sc2,
+.rl-stage[data-step="3"] .rl-sc3,
+.rl-stage[data-step="4"] .rl-sc4 { opacity: 1; }
+.rl-svg-t {
+	fill: #f3fafc;
+	font-family: var(--sc-text);
+	font-size: 17px;
+	font-weight: 600;
+}
+.rl-svg-t15 {
+	fill: #f3fafc;
+	font-family: var(--sc-text);
+	font-size: 15px;
+	font-weight: 600;
+}
+.rl-svg-m {
+	fill: #c3d6df;
+	font-family: var(--sc-text);
+	font-size: 14px;
+}
+.rl-svg-bar-hi { fill: rgba(56, 213, 245, 0.55); }
+.rl-svg-edge {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.3);
+	stroke-width: 1.4;
+}
+.rl-svg-node {
+	fill: #0d2a38;
+	stroke: #38d5f5;
+	stroke-width: 1.5;
+}
+.rl-svg-dot { fill: #38d5f5; }
+.rl-svg-ring {
+	fill: rgba(56, 213, 245, 0.05);
+	stroke: rgba(56, 213, 245, 0.55);
+	stroke-width: 1.4;
+	stroke-dasharray: 5 5;
+}
+.rl-pop {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.rl-grow {
+	transform-box: fill-box;
+	transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes rl-rise {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes rl-fade {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+	@keyframes rl-march {
+		to { stroke-dashoffset: -11; }
+	}
+	@keyframes rl-docbar {
+		0%,
+		16%,
+		100% { fill: rgba(255, 255, 255, 0.22); }
+		4%,
+		10% { fill: #38d5f5; }
+	}
+	@keyframes rl-dochl {
+		0%,
+		34%,
+		100% { fill: rgba(56, 213, 245, 0.1); }
+		4%,
+		24% { fill: rgba(56, 213, 245, 0.3); }
+	}
+	@keyframes rl-docexp {
+		0%,
+		36%,
+		100% { opacity: 0.45; }
+		6%,
+		28% { opacity: 1; }
+	}
+	@keyframes rl-arrive {
+		0%,
+		46%,
+		94%,
+		100% {
+			fill: rgba(255, 255, 255, 0.04);
+			stroke: rgba(255, 255, 255, 0.28);
+		}
+		52%,
+		82% {
+			fill: rgba(56, 213, 245, 0.18);
+			stroke: #38d5f5;
+		}
+	}
+
+	/* capability diagrams */
+	.rl-march {
+		stroke-dasharray: 6 5;
+		animation: rl-march 1s linear infinite;
+		animation-play-state: var(--rl-ps, paused);
+	}
+	.rl-docbar {
+		animation: rl-docbar 8s ease-in-out infinite;
+		animation-delay: calc(var(--i) * 0.28s);
+		animation-play-state: var(--rl-ps, paused);
+	}
+	.rl-dochl {
+		animation: rl-dochl 8s ease-in-out infinite;
+		animation-delay: calc(2.4s + var(--i) * 0.7s);
+		animation-play-state: var(--rl-ps, paused);
+	}
+	.rl-docexp {
+		animation: rl-docexp 8s ease-in-out infinite;
+		animation-delay: 4.6s;
+		animation-play-state: var(--rl-ps, paused);
+	}
+	.rl-forkbox {
+		animation: rl-arrive 5s ease-in-out infinite;
+		animation-play-state: var(--rl-ps, paused);
+	}
+
+	/* how it works: each scene plays when its step becomes active */
+	@keyframes rl-row {
+		from {
+			opacity: 0;
+			transform: translateX(-18px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes rl-pop-s {
+		from {
+			opacity: 0;
+			transform: scale(0.6);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes rl-draw {
+		from { stroke-dashoffset: 1; }
+		to { stroke-dashoffset: 0; }
+	}
+	@keyframes rl-growx {
+		from { transform: scaleX(0); }
+		to { transform: scaleX(1); }
+	}
+	.rl-stage[data-step="1"] .rl-sc1 .rl-row {
+		animation: rl-row 0.55s var(--sc-ease) both;
+		animation-delay: calc(var(--i) * 0.4s);
+	}
+	.rl-stage[data-step="1"] .rl-sc1 .rl-tick {
+		animation: rl-pop-s 0.4s var(--sc-ease) both;
+		animation-delay: calc(var(--i) * 0.4s + 0.55s);
+	}
+	.rl-stage[data-step="1"] .rl-sc1 .rl-late {
+		animation: rl-fade 0.6s ease both;
+		animation-delay: 2.3s;
+	}
+	.rl-stage[data-step="2"] .rl-sc2 .rl-edge {
+		stroke-dasharray: 1;
+		animation: rl-draw 0.9s ease both;
+		animation-delay: calc(0.5s + var(--i) * 0.12s);
+	}
+	.rl-stage[data-step="2"] .rl-sc2 .rl-pnode {
+		animation: rl-pop-s 0.45s var(--sc-ease) both;
+		animation-delay: calc(var(--i) * 0.1s);
+	}
+	.rl-stage[data-step="2"] .rl-sc2 .rl-late {
+		animation: rl-fade 0.6s ease both;
+		animation-delay: 2.2s;
+	}
+	.rl-stage[data-step="3"] .rl-sc3 .rl-src {
+		animation: rl-growx 0.5s ease both;
+		animation-delay: calc(var(--i) * 0.12s);
+	}
+	.rl-stage[data-step="3"] .rl-sc3 .rl-exp {
+		animation: rl-growx 0.6s ease both;
+		animation-delay: calc(1s + var(--i) * 0.22s);
+	}
+	.rl-stage[data-step="3"] .rl-sc3 .rl-chip {
+		animation: rl-rise 0.5s var(--sc-ease) both;
+		animation-delay: calc(2.3s + var(--i) * 0.22s);
+	}
+	.rl-stage[data-step="3"] .rl-sc3 .rl-late {
+		animation: rl-fade 0.6s ease both;
+		animation-delay: 3s;
+	}
+	.rl-stage[data-step="4"] .rl-sc4 .rl-ring {
+		animation: rl-pop-s 0.6s var(--sc-ease) both;
+		animation-delay: calc(var(--i) * 0.2s);
+	}
+	.rl-stage[data-step="4"] .rl-sc4 .rl-edge {
+		stroke-dasharray: 1;
+		animation: rl-draw 0.8s ease both;
+		animation-delay: calc(1.1s + var(--i) * 0.15s);
+	}
+	.rl-stage[data-step="4"] .rl-sc4 .rl-chip {
+		animation: rl-rise 0.5s var(--sc-ease) both;
+		animation-delay: calc(1.7s + var(--i) * 0.2s);
+	}
+	.rl-stage[data-step="4"] .rl-sc4 .rl-late {
+		animation: rl-fade 0.6s ease both;
+		animation-delay: 2.6s;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.rl-dot { display: none; }
+	.rl-march { stroke-dasharray: 6 5; }
+}
+@media (prefers-reduced-motion: reduce) { .rcd :is(.rl-sc, .rl-step *, .rl-step::before, .rl-stage-dots i) { transition: none; } }
