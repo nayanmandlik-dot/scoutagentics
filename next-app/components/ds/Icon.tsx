@@ -3,7 +3,7 @@ const paths = {
   up: 'M12 19V5M6 11l6-6 6 6',
   chevron: 'M6 9l6 6 6-6',
   close: 'M6 6l12 12M18 6L6 18',
-  menu: 'M4 8h16M4 16h16',
+  menu: 'M4 6h16M4 12h16M4 18h16',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
   gauge: 'M4 18a9 9 0 1 1 16 0M12 14l4-5M12 14h.01',

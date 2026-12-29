@@ -35,7 +35,7 @@ export function Hero() {
           </p>
           <p className="h-hero-trusted">Trusted by teams adopting AI across enterprises, SaaS, and cloud-first organizations.</p>
           <div className="h-hero-cta">
-            <DemoButton className="h-hero-btn h-hero-btn-primary">Schedule a Demo<Icon name="arrow" /></DemoButton>
+            <DemoButton className="h-hero-btn h-hero-btn-primary sc-hero-demo">Schedule a Demo<Icon name="arrow" /></DemoButton>
             <TrialButton className="h-hero-btn h-hero-btn-ghost">Explore the Platform</TrialButton>
           </div>
           <TrustBar />

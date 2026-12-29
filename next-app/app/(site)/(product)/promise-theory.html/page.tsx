@@ -71,7 +71,7 @@ export default function Page() {
                     Exploring how to make AI decisions trustworthy? Scout is the only agentic AI platform using Promise Theory for reliability, governance, and autonomous decision integrity. Eliminate black-box anxiety.
                   </p>
                   <div className="hero-buttons">
-                    <BookDemoLink className="btn btn-primary hero-btn-primary">
+                    <BookDemoLink className="btn btn-primary hero-btn-primary sc-hero-demo">
                       {" Book a Demo "}
                       <i className="fas fa-arrow-right ms-2" aria-hidden="true"></i>
                       {" "}

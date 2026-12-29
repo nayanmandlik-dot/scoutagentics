@@ -10,3 +10,26 @@
 /* The paragraph is longer than the reference's, so the lines fade out sooner beside it. */
 @container (min-width: 1080.1px) { .fx-promise .fx-art { --fade: 90deg, #000 61%, transparent 80%; } .fx-promise .fx-right { --fade: 270deg, #000 61%, transparent 80%; } }
 @container (min-width: 1080.1px) and (max-width: 1300px) { .fx-promise .fx-art { --fade: 90deg, #000 60%, transparent 73%; } .fx-promise .fx-right { --fade: 270deg, #000 60%, transparent 73%; } }
+
+/* Tablets and phones: the side drawings give way to label rows above and below the text (components/home/PromiseStack.tsx) */
+.fx-stack { display: none; width: 100%; height: auto; overflow: visible; justify-self: center; fill: none; stroke: #7fdcf2; stroke-linecap: round; stroke-linejoin: round; }
+.fx-stack-top { -webkit-mask: linear-gradient(180deg, #000 52%, transparent 97%); mask: linear-gradient(180deg, #000 52%, transparent 97%); }
+.fx-stack-bottom { -webkit-mask: linear-gradient(0deg, #000 52%, transparent 97%); mask: linear-gradient(0deg, #000 52%, transparent 97%); }
+.fx-stack text { fill: #f3fafc; stroke: none; font: 600 14px var(--sc-text); }
+.fx-stack-mob text { font-size: 13px; }
+.fx-stack-tab { max-width: 760px; }
+.fx-stack-mob { max-width: 440px; }
+.fx-promise .fx-lead .fx-lead-more { white-space: normal; }
+@container (max-width: 1080px) {
+	.fx-promise .fx-board { grid-template-columns: minmax(0, 1fr); }
+	.fx-promise .fx-art { display: none; }
+	.fx-promise .fx-stack-tab { display: block; }
+	.fx-promise .fx-middle { width: min(600px, 100%); padding: 0 32px; }
+}
+@container (max-width: 680px) {
+	.fx-promise .fx-stack-tab { display: none; }
+	.fx-promise .fx-stack-mob { display: block; }
+	.fx-promise .fx-middle { padding: 0 22px; }
+	.fx-promise .fx-lead-more { display: none; }
+	.fx.fx.fx-promise .fx-main { width: auto; max-width: 100%; }
+}

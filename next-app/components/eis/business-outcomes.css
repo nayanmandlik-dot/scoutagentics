@@ -45,16 +45,18 @@
 /* Tablets: two by two, sphere centres level in each row. Phones: one column. */
 @media (max-width: 1100px) {
 	.outc-play { padding: 72px 0; }
-	.outc-row { --k: 1px; grid-template-columns: 1fr 1fr; gap: 64px 28px; }
+	/* spheres scale with the screen: the largest is 290px at 1100px, about 200px at 768px, so its halo stays inside its column */
+	.outc-row { --k: min(1px, 100vw / 1100); grid-template-columns: 1fr 1fr; gap: 64px 28px; }
 	.outc-wire { display: none; }
-	.outc-item:nth-of-type(n) { display: grid; grid-template-rows: 290px auto auto; align-content: start; padding-top: 0; }
+	.outc-item:nth-of-type(n) { display: grid; grid-template-rows: calc(290 * var(--k)) auto auto; align-content: start; padding-top: 0; }
 	.outc-orb { align-self: center; margin-bottom: 0; }
 	.outc.outc .outc-item h3 { margin-top: 44px; }
 }
 @media (max-width: 680px) {
 	.outc-play { padding: 60px 0; }
 	.outc-head { flex-wrap: wrap; gap: 22px; margin-bottom: 64px; }
-	.outc-row { --k: 0.88px; grid-template-columns: minmax(0, 1fr); gap: 76px; }
+	/* below 390px the spheres shrink further so the largest, with its halo, still fits the screen */
+	.outc-row { --k: min(0.88px, 100vw / 440); grid-template-columns: minmax(0, 1fr); gap: clamp(60px, 16vw, 76px); }
 	.outc-item:nth-of-type(n) { display: block; }
 	.outc.outc h3 { font-size: 20px; }
 }

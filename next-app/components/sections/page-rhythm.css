@@ -1,0 +1,27 @@
+/*
+ * Tablet and phone spacing for the redesigned product pages: Agent Studio (#pg-agentstudio) and Mission Control
+ * (#pg-missioncontrol). Desktop (1200px and wider) keeps each section's own spacing.
+ * Side gutters: 30-40px on tablets, 20-24px on phones; Assessment (#pg-assessment) and Event Intelligence (#pg-eis)
+ * take only the gutters, as their sections already follow --sc-space in scout.css. Section padding: about 75px on a 1024px tablet, 68px at 768px,
+ * 56px on phones, never below 48px. Section heads sit 28-40px above their content.
+ * The ids outrank the older page stylesheets and the sections' doubled-class !important rules, and keep the shared
+ * sections unchanged on every other page.
+ */
+@media (max-width: 1199px) {
+	:is(#pg-agentstudio, #pg-missioncontrol, #pg-assessment, #pg-eis) { --sc-gutter: clamp(30px, 10px + 2.6vw, 40px); }
+	:is(#pg-agentstudio, #pg-missioncontrol) {
+		--pg-pad: clamp(48px, 44px + 3.2vw, 75px);
+		--pg-head: clamp(28px, 20px + 2vw, 40px);
+	}
+	:is(#pg-agentstudio, #pg-missioncontrol) :is(.bp, .ags-fix, .lc, .cc, .gc, .ac, .hcb, .hcp, .hkb) { padding-block: var(--pg-pad) !important; }
+	:is(#pg-agentstudio, #pg-missioncontrol) :is(.bp-head, .lc-head, .cc-head) { margin-bottom: var(--pg-head); }
+}
+@media (max-width: 599px) {
+	:is(#pg-agentstudio, #pg-missioncontrol, #pg-assessment, #pg-eis) { --sc-gutter: clamp(20px, 5.6vw, 24px); }
+}
+
+/* Closing banner: buttons one above the other, full width, on phones */
+@media (max-width: 479px) {
+	:is(#pg-agentstudio, #pg-missioncontrol) .hkb-acts { flex-direction: column; align-items: stretch; }
+	:is(#pg-agentstudio, #pg-missioncontrol) .hkb.hkb .hkb-acts > :is(button, a) { width: 100%; }
+}

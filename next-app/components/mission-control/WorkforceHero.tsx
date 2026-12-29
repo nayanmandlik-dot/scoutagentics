@@ -19,7 +19,7 @@ export default function WorkforceHero() {
             Mission Control is the operational hub for your entire AI. It provides a live organizational view of every AI agent, showing how agents are structured across teams, departments, and business functions, and how they collaborate to support your organization. From a single dashboard, maintain complete visibility into your growing AI workforce — and simply click any agent to begin chatting.
           </p>
           <div className="wh-cta">
-            <BookDemoButton type="button" className="wh-act wh-act-main" title="Book a 30-min Call">Schedule a Demo<Icon name="arrow" /></BookDemoButton>
+            <BookDemoButton type="button" className="wh-act wh-act-main sc-hero-demo" title="Book a 30-min Call">Schedule a Demo<Icon name="arrow" /></BookDemoButton>
             <button type="button" className="wh-act wh-act-ghost" title="Start your 7-Day Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">Explore the Platform</button>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { OneDashboard, SeeYourWorkforce, WorkforceInsights } from '../../../../c
 import WorkforceHero from '../../../../components/mission-control/WorkforceHero';
 import '../../../../components/mission-control/mission-control.css';
 import '../../../../components/agent-studio/fix-story.css';
+import '../../../../components/sections/page-rhythm.css';
 import ContactModal from '../../../../components/modals/ContactModal';
 import SiteFooter from '../../../../components/site/SiteFooter';
 import { SCRIPTS } from '../../../../lib/site-scripts';

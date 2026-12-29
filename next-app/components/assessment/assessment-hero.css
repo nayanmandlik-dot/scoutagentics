@@ -36,20 +36,41 @@
 @media (max-width: 1199px) { .as-grid { gap: 40px; } }
 @media (max-width: 991px) {
 	.pg .as-hero { padding: 116px 0 56px; }
-	.as-grid { grid-template-columns: minmax(0, 1fr); }
+	.as-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 24px + 2vw, 40px); }
 	.pg .as-hero .as-lead { max-width: none; }
 	.as-logos li { height: 92px; }
 	.pg .as-logos ul { gap: 14px; }
 	.pg .as-logos img { height: 70px; }
+	.pg .assessment-content .assessment-info-card { padding: clamp(24px, 12px + 2.6vw, 36px); }
+}
+/* Tablets: the Why Assess card is full width here, so its three points sit side by side
+   (dividers turn vertical) instead of leaving a tall card with empty sides. */
+@media (min-width: 600px) and (max-width: 991px) {
+	.pg .assessment-content .why-assess-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+	.pg .assessment-content .why-assess-card h2 { grid-column: 1 / -1; }
+	.pg .assessment-content .why-assess-item { margin: 0; padding: 0 clamp(14px, 2vw, 24px); border-bottom: 0; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+	.pg .assessment-content .why-assess-item:first-of-type { padding-left: 0; border-left: 0; }
+	.pg .assessment-content .why-assess-item:last-child { padding-right: 0; }
 }
 @media (max-width: 599px) {
 	.as-form { padding: 26px 18px 18px; border-radius: 20px; }
 	.pg .as-hero .as-lead { font-size: 18px; }
-	.pg .as-hero .as-pill { font-size: 14px; }
+	/* the pill stays on one line down to 320px */
+	.pg .as-hero .as-pill { padding: 7px 14px; font-size: clamp(12px, 3.75vw, 14px); }
+	.as-points li { gap: 14px; }
+	.as-points i { width: 42px; height: 42px; }
+	.as-points svg { width: 21px; height: 21px; }
 	.pg .as-logos { padding: 28px 0 0; }
 	.pg .as-logos ul { gap: 8px; }
 	.as-logos li { height: 56px; padding: 4px; border-radius: 10px; }
 	.pg .as-logos img { height: 48px; }
-	.pg .assessment-content .assessment-info-card { padding: 26px 20px; }
 	.pg .assessment-content .assessment-info-card p { font-size: 16px; }
+}
+/* Narrow phones: five badges in one row would be under 65px each and unreadable, so they
+   sit three over two, centred, each about 100px wide */
+@media (max-width: 479px) {
+	.pg .as-logos ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+	.as-logos li { grid-column: span 2; height: 68px; padding: 6px; }
+	.as-logos li:nth-child(4) { grid-column: 2 / span 2; }
+	.pg .as-logos img { height: 56px; }
 }

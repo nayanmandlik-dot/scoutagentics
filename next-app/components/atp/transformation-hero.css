@@ -28,8 +28,12 @@
 .tf-cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .tf .tf-act { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border: 0; border-radius: 50px; font: 600 16px/1.2 var(--sc-text); cursor: pointer; transition: background .2s, box-shadow .2s, border-color .2s; }
 .tf-act .sc-icon { width: 17px; height: 17px; }
-.tf .tf-act-main { color: #fff; background: linear-gradient(120deg, #0f97f2, #06b9d9); box-shadow: 0 6px 26px rgba(14, 165, 233, .42); }
-.tf .tf-act-main:hover { background: linear-gradient(120deg, #2aa8f8, #18c9e4); box-shadow: 0 8px 32px rgba(14, 165, 233, .6); }
+/* the main button matches the homepage hero's "Schedule a Demo" (.h-hero-btn-primary in home.css): same cyan, size and responsive steps */
+.tf .tf-act-main { justify-content: center; gap: 8px; min-width: 216px; min-height: 52px; padding: 14px 28px; border-radius: 99px; color: #04202b; background: linear-gradient(135deg, #38d5f5, #1fb8e0); box-shadow: 0 10px 28px -10px rgba(56, 213, 245, .55); }
+.tf .tf-act-main:hover { background: linear-gradient(135deg, #5ce0fa, #2cc4ea); box-shadow: 0 14px 34px -10px rgba(56, 213, 245, .75); }
+.tf .tf-act-main .sc-icon { width: 18px; height: 18px; transition: transform .3s var(--sc-ease); }
+.tf .tf-act-main:hover .sc-icon { transform: translateX(4px); }
+@media (max-width: 999px) { .tf .tf-act-main { min-width: 184px; padding-inline: 20px; font-size: 15px; } }
 .tf .tf-act-ghost { color: #f1f7fa; background: transparent; border: 1.5px solid rgba(190, 215, 228, .55); }
 .tf .tf-act-ghost:hover { color: #fff; background: rgba(255, 255, 255, .08); border-color: #fff; }
 .tf-act:focus-visible { outline: 3px solid #8be9fb; outline-offset: 3px; }
@@ -90,6 +94,7 @@
 @media (max-width: 599px) {
 	.tf .tf-text { font-size: 17px; }
 	.tf .tf-act { width: 100%; justify-content: center; }
+	.tf .tf-act-main { font-size: 16px; }
 	.pg .tf .tf-tag { gap: 6px; padding: 3px 9px; font-size: 12px; } .tf-tag i { width: 7px; height: 7px; }
 	/* the names line up with the edges of the text */
 	.pg .tf .tf-item .tf-tag { left: 0; translate: 0 -50%; } .pg .tf .tf-item:nth-of-type(even) .tf-tag { left: auto; right: 0; }

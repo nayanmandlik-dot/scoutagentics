@@ -101,7 +101,7 @@ export default function Page() {
                   </strong>
                 </p>
                 <div className="hc-hero-buttons">
-                  <BookDemoButton type="button" className="btn hc-btn-primary" title="Book a 30-min Call">
+                  <BookDemoButton type="button" className="btn hc-btn-primary sc-hero-demo" title="Book a 30-min Call">
                     {"Schedule a Healthcare AI Demo "}
                     <i className="fas fa-arrow-right" aria-hidden="true"></i>
                   </BookDemoButton>

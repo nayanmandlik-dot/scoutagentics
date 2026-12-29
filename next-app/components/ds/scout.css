@@ -144,6 +144,7 @@ body:has(.sc) { margin: 0; background: #071823; }
 .sc-nav button[aria-expanded="true"] > .sc-icon { transform: rotate(180deg); }
 .sc-bar-end { display: flex; align-items: center; gap: 4px; }
 .sc .sc-burger { display: none; }
+.sc .sc-burger .sc-icon { width: 24px; height: 24px; stroke-width: 2.5; }
 .sc-mega {
 	--menu-box: linear-gradient(150deg, rgba(148, 190, 205, 0.09), rgba(148, 190, 205, 0.03));
 	--menu-edge: rgba(174, 214, 226, 0.17);
@@ -262,7 +263,7 @@ body:has(.sc-sheet[open], .sc-dialog[open]) { overflow: hidden; }
 @media (max-width: 1199px) { :root { --sc-gutter: 24px; } }
 @media (max-width: 599px) { :root { --sc-gutter: 16px; } }
 @media (max-width: 1023px) {
-	.sc-nav, .sc .sc-bar-end .sc-btn-text { display: none; }
+	.sc-nav, .sc .sc-bar-end .sc-btn-text, .sc .sc-bar-end .sc-btn-primary { display: none; }
 	.sc-bar-end { margin-left: auto; }
 	.sc .sc-burger { display: grid; }
 }
@@ -271,9 +272,10 @@ body:has(.sc-sheet[open], .sc-dialog[open]) { overflow: hidden; }
 	.sc-lead { font-size: 17px; }
 	.sc-header { top: 10px; }
 	.sc-bar { min-height: 60px; padding-left: 18px; }
-	.sc .sc-bar-end .sc-btn-primary { display: none; }
 	.sc-mobile-cta { display: block; position: fixed; z-index: 70; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8, 32, 45, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 -8px 24px -12px rgba(18, 37, 47, 0.3); }
 	.sc-mobile-cta .sc-btn { width: 100%; }
+	/* the sticky bar carries the demo button on phones, so the hero's own one steps aside */
+	.sc:has(.sc-mobile-cta) .sc-hero-demo { display: none; }
 	.sc .sc-totop { bottom: 88px; right: 16px; }
 	body:has(.sc-mobile-cta) { padding-bottom: 70px; background: #1b3346; }
 }

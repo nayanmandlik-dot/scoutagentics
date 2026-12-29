@@ -1,0 +1,26 @@
+/*
+ * Event Intelligence page (#pg-eis): tablet and phone fixes for the hero and "The Problem" cards, which still use the
+ * older markup styled in public/site/css/featurescss/eis.css and media1.css. Desktop (1200px and wider) is unchanged.
+ * Side gutters come from components/sections/page-rhythm.css and section padding from --sc-space in scout.css.
+ * The id outranks the older stylesheets without !important.
+ */
+
+/* Hero: a little less space between the centred words and the Event Correlation card once they stack */
+@media (max-width: 991.98px) {
+	#pg-eis .eis-hero-left { margin-bottom: clamp(32px, 20px + 3vw, 48px); }
+}
+/* Large phones and small tablets: both hero buttons fit side by side, so they stack only below 576px */
+@media (min-width: 576px) and (max-width: 767.98px) {
+	#pg-eis .eis-hero-buttons { flex-direction: row; justify-content: center; align-items: center; }
+	#pg-eis .eis-hero-buttons > .btn { width: auto; }
+}
+
+/* The Problem: the heading sat 88-128px above the cards (its own margin, the cards' margin and the row gap added up).
+   Now 36-48px, in line with the other section heads. Cards go two by two from 576px (col-sm-6 in page.tsx). */
+@media (max-width: 1199.98px) {
+	#pg-eis .eis-problem-header { margin-bottom: clamp(12px, 4px + 2vw, 24px); }
+	#pg-eis .eis-problem-cards { margin-top: 0; }
+}
+@media (max-width: 767.98px) {
+	#pg-eis .eis-problem-card { margin-bottom: 0; } /* the row's gap already separates the cards */
+}

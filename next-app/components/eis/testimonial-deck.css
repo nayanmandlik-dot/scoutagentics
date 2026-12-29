@@ -46,7 +46,7 @@
 	.tdeck-cards { --lean: 19px; padding: 10px 34px 34px 0; }
 	.tdeck.tdeck .tdeck-card { min-height: 430px; padding: 28px; border-radius: 30px; }
 	.tdeck-mark { height: 58px; font-size: 150px; }
-	.tdeck.tdeck blockquote { font-size: 25px; }
+	.tdeck.tdeck blockquote { font-size: clamp(20px, 5.6vw, 25px); } /* 20px at 320px, where the card's text column is under 200px */
 }
 @media (prefers-reduced-motion: reduce) {
 	.tdeck.tdeck .tdeck-card, .tdeck-card > * { transition: none; }

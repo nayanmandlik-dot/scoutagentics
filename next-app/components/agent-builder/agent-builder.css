@@ -82,12 +82,19 @@
 .ab .ab-generate:active { transform: scale(0.98); }
 .ab .ab-generate svg { width: calc(10.5 * var(--u)); height: calc(10.5 * var(--u)); }
 
-/* Phones: full-size text in one column instead of a shrunken screen */
-@container (max-width: 440px) {
+/* Phones and small tablets: full-size text in one column instead of a shrunken screen.
+   520px is below the narrowest desktop column (536px at 1200px), so desktop always keeps the screen. */
+@container (max-width: 520px) {
 	.ab .ab-panel { --u: 1.4px; border-radius: 22px; }
 	.ab .ab-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 	.ab .ab-panel .ab-field { margin-top: 0; }
-	.ab .ab-tools { display: none; }
+	/* A compact form, as in the phone design: the tabs become a strip under the title, and only the first four fields show */
+	.ab .ab-upgrade, .ab .ab-cancel, .ab .ab-steps, .ab .ab-tools > svg, .ab .ab-grid > .ab-field:nth-child(n + 5) { display: none; }
+	.ab .ab-bar { flex-wrap: wrap; gap: 10px; height: auto; }
+	.ab .ab-tools { flex: 1 0 100%; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(169, 208, 225, 0.32); }
+	.ab .ab-tab, .ab .ab-tab + .ab-tab { flex: 1; justify-content: center; margin: 0; padding: 0 6px; }
+	.ab .ab-tab-on { border-radius: 7px; }
+	.ab .ab-body { margin-top: 14px; }
 	.ab .ab-input { height: 48px; font-size: 16px; }
 	.ab .ab-panel .ab-option { height: auto; min-height: 96px; }
 	.ab .ab-panel .ab-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
