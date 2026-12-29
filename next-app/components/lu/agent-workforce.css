@@ -1,0 +1,128 @@
+/*
+ * Product campaign pages (ProductAdPage: Agent Studio, Mission Control, RecodeIT). The sections bring their own styles;
+ * here is only what these pages add: the header, menu and mobile bar of LuHeader and StickyCta in the site's look, the
+ * rows below shared sections, the lead form section and the footer. Everything is scoped to .awf.
+ */
+.awf {
+	/* colours used by the animated drawings */
+	--mc-bg: #071823; --mc-muted: #a4b6c4; --mc-body: #dce8ee; --mc-cyan: #38d5f5; --mc-cyan-hi: #a6effc;
+}
+
+/* header: the same glass bar as the site's own */
+.awf .mc-header { position: fixed; z-index: 100; inset: 14px 0 auto; }
+.awf .mc-header > .container { width: min(var(--sc-width), 100% - 2 * var(--sc-gutter)); max-width: none; margin-inline: auto; padding: 0; }
+.awf .mc-header-bar { display: flex; align-items: center; gap: 20px; min-height: 68px; padding: 8px 12px 8px 24px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 35px; background: rgba(8, 32, 45, 0.93); box-shadow: var(--sc-shadow); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.awf .mc-logo { width: auto; height: 40px; }
+.awf .mc-nav { display: flex; gap: 4px; margin-inline: auto; }
+.awf .mc-nav-link { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 99px; color: var(--sc-ink); font-size: 16px; font-weight: 500; transition: background-color 0.2s; }
+.awf .mc-nav-link:hover { background: var(--sc-tint); }
+
+.awf .mc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--sc-btn-h); padding: var(--sc-btn-pad); border: 0; background: linear-gradient(135deg, #38d5f5, #1fb8e0); color: #04202b; font: 600 var(--sc-btn-font)/1.375 var(--sc-text); white-space: nowrap; box-shadow: 0 10px 22px -10px rgba(12, 105, 131, 0.7); transition: filter 0.25s, box-shadow 0.25s; }
+.awf .mc-btn:hover { filter: brightness(1.08); box-shadow: 0 14px 26px -10px rgba(12, 105, 131, 0.85); }
+.awf .mc-btn:focus-visible { outline: 3px solid #8be9fb; outline-offset: 3px; }
+.awf :is(.mc-btn, .ags-btn-primary) svg { flex: none; width: 18px; height: 18px; }
+
+/* small screens: the menu slides in from the right */
+.awf :is(.mc-burger, .mc-offcanvas-close) { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; }
+.awf .mc-burger { display: none; }
+.awf :is(.mc-burger, .mc-offcanvas-close)::before, .awf :is(.mc-burger, .mc-offcanvas-close)::after { content: ""; position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: #f3fafc; }
+.awf .mc-burger::before { top: 15px; box-shadow: 0 6px #f3fafc; }
+.awf .mc-burger::after { top: 27px; }
+.awf .mc-offcanvas-close::before { top: 21px; rotate: 45deg; }
+.awf .mc-offcanvas-close::after { top: 21px; rotate: -45deg; }
+.awf .mc-offcanvas-backdrop { position: fixed; z-index: 190; inset: 0; background: rgba(3, 12, 18, 0.7); }
+.awf .mc-offcanvas { position: fixed; z-index: 200; inset: 0 0 0 auto; width: min(420px, 100%); padding: 18px 20px 24px; overflow-y: auto; background: #0b2433; visibility: hidden; transform: translateX(100%); transition: transform 0.35s var(--sc-ease), visibility 0s 0.35s; }
+.awf .mc-offcanvas.is-open { visibility: visible; transform: none; transition-delay: 0s; }
+.awf .mc-offcanvas:focus { outline: none; }
+.awf .mc-offcanvas-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.awf .mc-offcanvas-body { gap: 8px; }
+.awf .mc-offcanvas-link { display: flex; align-items: center; min-height: 60px; padding: 8px 18px; border: 1px solid rgba(174, 214, 226, 0.17); border-radius: 16px; background: linear-gradient(150deg, rgba(148, 190, 205, 0.09), rgba(148, 190, 205, 0.03)); color: var(--sc-ink); font-size: 17px; font-weight: 600; }
+.awf .mc-offcanvas-body .mc-btn { margin-top: 16px; min-height: 52px; }
+.mc-no-scroll:has(.awf) { overflow: hidden; }
+
+/* a menu link stops with the section's heading near the header, not a whole padding below it */
+.awf main > div > section { scroll-margin-top: -40px; }
+
+/* hero: the three points are full sentences here, so they stand below each other */
+.awf .ags-hero-points { flex-direction: column; align-items: flex-start; gap: 12px; }
+.awf .ags-btn-primary { white-space: nowrap; }
+
+/* below the four questions */
+.awf .awf-bridge { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 64px; padding: 32px 40px; border: 1px solid var(--sc-edge); border-radius: 28px; background: var(--sc-surface); }
+.awf .awf-bridge strong { display: block; color: var(--sc-ink); font: 600 24px/1.35 var(--sc-display); letter-spacing: -0.018em; text-wrap: balance; }
+.awf .awf-bridge strong + p { margin-top: 6px; color: var(--sc-body); }
+
+/* capabilities: each card holds two short entries */
+.awf .aw-art.aw-art svg { aspect-ratio: 320 / 120; }
+.awf .ags-fix-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 14px 0 0; }
+.awf .ags-fix-card dt { color: var(--sc-ink); font-size: 17px; font-weight: 600; line-height: 1.5; }
+.awf .ags-fix-card dd { margin: 4px 0 0; color: #c3d6df; font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+
+/* the FAQ button is a real button here, not a link */
+.awf button.fsplit-more { border: 0; }
+
+/* below the agent builder */
+.awf .cc.cc .cc-steps li:last-child { border-color: rgba(139, 233, 251, 0.4); background: rgba(8, 30, 42, 0.85); color: var(--sc-ink); }
+.awf .awf-after { display: grid; justify-items: center; gap: 14px; margin-top: 52px; text-align: center; }
+.awf .awf-after p { max-width: 60ch; margin-bottom: 8px; color: var(--sc-ink); text-wrap: balance; }
+.awf .awf-after > span { color: var(--sc-body); font-size: 15px; }
+
+/* Mission Control: the text beside the Agent Chat screen */
+.awf .awf-agents { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.awf .awf-agents li { padding: 8px 18px; border: 1px solid rgba(139, 233, 251, 0.4); border-radius: 50px; background: rgba(56, 213, 245, 0.1); color: #d6f8ff; font-size: 16px; font-weight: 600; }
+.awf .awf-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; color: var(--sc-body); font-size: 15px; }
+/* the circle of agents: beside the text it is smaller than on the Mission Control page, so narrow ones show names only */
+.awf .wh-org { color: #b9cdd6; }
+@container (max-width: 620px) {
+	.awf .wh-org li span { display: none; }
+	.awf .wh-lead { translate: -50% -56px; }
+	.awf .wh-lead img { width: 104px; height: 104px; }
+}
+
+/* closing section: the assessment page's text and form card, with the heading at the size of the other sections */
+.awf .awf-contact .as-grid { align-items: center; }
+.awf .awf-contact .as-copy { gap: 0; }
+.awf .awf-contact :is(h2, h3, p, ol) { margin: 0; padding: 0; }
+.awf .awf-contact h2 { color: #fff; text-align: left; text-wrap: balance; }
+.awf .awf-contact h2 span { color: #38d5f5; }
+.awf .awf-contact .as-lead { max-width: 50ch; margin-top: 18px; color: #dce8ee; }
+.awf .awf-contact ol { margin-top: 32px; }
+.awf .awf-contact .as-points i { font-style: normal; font-weight: 600; }
+.awf .awf-contact .as-form h3 { color: #fff; }
+.awf .awf-contact .as-form > p { margin: 6px 0 22px; color: #c3d6df; }
+
+.awf .awf-foot { padding: 40px var(--sc-gutter); border-top: 1px solid rgba(148, 163, 184, 0.26); background: linear-gradient(135deg, #12252f 0%, #1b3346 100%); color: #c6d5de; font-size: 15px; text-align: center; }
+.awf .awf-foot img { width: auto; height: 40px; margin: 0 auto 14px; }
+
+.awf .mc-sticky { display: none; position: fixed; z-index: 90; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8, 32, 45, 0.94); box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.5); visibility: hidden; transform: translateY(110%); transition: transform 0.25s ease, visibility 0s 0.25s; }
+.awf .mc-sticky.is-on { visibility: visible; transform: none; transition-delay: 0s; }
+.awf .mc-sticky .mc-btn { width: 100%; }
+
+@media (max-width: 991px) {
+	.awf .mc-nav { display: none; }
+	.awf .mc-header .mc-btn { margin-left: auto; }
+	.awf .mc-burger { display: block; }
+	.awf .mc-sticky { display: block; }
+	.awf .awf-bridge { margin-top: 44px; }
+	.awf .awf-foot { padding-bottom: 104px; }
+}
+@media (max-width: 767px) {
+	.awf .awf-bridge { flex-direction: column; align-items: flex-start; padding: 26px 24px; border-radius: 24px; }
+	.awf .awf-bridge strong { font-size: 21px; }
+}
+@media (max-width: 599px) {
+	.awf .mc-header { top: 10px; }
+	.awf .mc-header-bar { min-height: 60px; padding-left: 18px; }
+	.awf .mc-header .mc-btn { display: none; }
+	.awf .mc-burger { margin-left: auto; }
+	.awf .ags-fix-card dl { grid-template-columns: minmax(0, 1fr); }
+	/* the builder preview keeps to its first fields: in full it is two screens long and looks like the lead form */
+	.awf .ab-grid > .ab-field:nth-child(n + 4) { display: none; }
+	.awf .awf-foot { padding-bottom: 40px; } /* the page already keeps space for the bar at this size */
+}
+@media (prefers-reduced-motion: reduce) { .awf :is(.mc-offcanvas, .mc-sticky) { transition: none; } }
+
+/* Tablets: the shared cards put the drawing beside the words (fix-story.css); here the words are a list, so place it under the title. */
+@media (min-width: 600px) and (max-width: 991px) {
+	.ags-story.ags-story .mc-pillar.mc-pillar dl { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
+}

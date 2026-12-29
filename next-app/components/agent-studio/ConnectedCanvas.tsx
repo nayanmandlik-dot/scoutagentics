@@ -1,4 +1,5 @@
 import './connected-canvas.css';
+import type { ReactNode } from 'react';
 import { DeployArt } from './Lifecycle';
 
 const STEPS = ['Name your agent', 'Describe what it should do', 'Pick a model and tone', 'Connect your tools', 'Hit generate'];
@@ -22,28 +23,44 @@ function Wires({ rows, out = false }: { rows: number; out?: boolean }) {
   );
 }
 
-/** Agent Studio "Design & Build" section: five simple steps flow into one agent, which flows out to four features. */
-export default function ConnectedCanvas() {
+type Props = {
+  /** Small line above the title; null leaves it out. */
+  eyebrow?: string | null;
+  title?: ReactNode; lead?: string; steps?: string[]; features?: { title: string; text: string }[];
+  id?: string; titleId?: string;
+  /** Anything that belongs below the picture. */
+  children?: ReactNode;
+};
+
+/** Simple steps flow into one agent, which flows out to its features. The defaults are Agent Studio's "Design & Build". */
+export default function ConnectedCanvas({
+  eyebrow = 'Design & Build',
+  title = <>If you can fill out a form, <span>you can build an agent.</span></>,
+  lead = "Agent Studio's low-code builder guides you the whole way: name your agent, describe what it should do, pick a model and tone, connect your tools, and hit generate. No blank page and no engineering degree — just a few simple steps from idea to a working agent.",
+  steps = STEPS,
+  features = FEATURES,
+  id,
+  titleId = 'design-build-title',
+  children,
+}: Props) {
   return (
-    <section className="cc" aria-labelledby="design-build-title">
+    <section className="cc" id={id} aria-labelledby={titleId}>
       <div className="container">
         <div className="cc-head">
-          <p className="cc-eyebrow">Design &amp; Build</p>
-          <h2 id="design-build-title">If you can fill out a form, <span>you can build an agent.</span></h2>
-          <p className="cc-lead">
-            Agent Studio&apos;s low-code builder guides you the whole way: name your agent, describe what it should do, pick a model and tone, connect your
-            tools, and hit generate. No blank page and no engineering degree — just a few simple steps from idea to a working agent.
-          </p>
+          {eyebrow && <p className="cc-eyebrow">{eyebrow}</p>}
+          <h2 id={titleId}>{title}</h2>
+          <p className="cc-lead">{lead}</p>
         </div>
         <div className="cc-canvas">
-          <ol className="cc-steps">{STEPS.map((step) => <li key={step}>{step}</li>)}</ol>
-          <Wires rows={STEPS.length} />
+          <ol className="cc-steps">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <Wires rows={steps.length} />
           <div className="cc-hub"><DeployArt /></div>
-          <Wires rows={FEATURES.length} out />
+          <Wires rows={features.length} out />
           <div className="cc-features">
-            {FEATURES.map(({ title, text }) => <div key={title} className="cc-feature"><h3>{title}</h3><p>{text}</p></div>)}
+            {features.map(({ title, text }) => <div key={title} className="cc-feature"><h3>{title}</h3><p>{text}</p></div>)}
           </div>
         </div>
+        {children}
       </div>
     </section>
   );

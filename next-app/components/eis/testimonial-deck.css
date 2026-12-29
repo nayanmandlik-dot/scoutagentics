@@ -24,6 +24,9 @@
 .tdeck.tdeck blockquote { color: #fff; font-size: clamp(26px, 2.45vw, 35px); font-weight: 500; line-height: 1.28; letter-spacing: -0.03em; text-wrap: pretty; }
 .tdeck-card figcaption { display: flex; align-items: center; gap: 16px; margin-top: auto; color: #cbd5e1; font: 400 15.5px/1.45 var(--sc-text); }
 .tdeck-card figcaption b { display: block; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.tdeck.tdeck [data-long] blockquote { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.42; letter-spacing: -0.02em; }
+.tdeck-photo { flex: none; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.tdeck-given { display: flex; gap: 4px; margin-left: auto; color: #38d5f5; font-size: 15px; }
 .tdeck-initials { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2bb7d8, #0c6983 55%, #08394a); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 14px 22px -10px #000; color: #fff; font-size: 16px; font-weight: 600; }
 
 .tdeck-arrows { display: flex; gap: 12px; }
@@ -47,6 +50,9 @@
 	.tdeck.tdeck .tdeck-card { min-height: 430px; padding: 28px; border-radius: 30px; }
 	.tdeck-mark { height: 58px; font-size: 150px; }
 	.tdeck.tdeck blockquote { font-size: clamp(20px, 5.6vw, 25px); } /* 20px at 320px, where the card's text column is under 200px */
+	.tdeck.tdeck [data-long] blockquote { font-size: 19px; }
+	.tdeck-card figcaption:has(.tdeck-given) { flex-wrap: wrap; }
+	.tdeck-given { width: 100%; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.tdeck.tdeck .tdeck-card, .tdeck-card > * { transition: none; }

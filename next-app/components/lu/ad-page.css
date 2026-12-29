@@ -1,0 +1,120 @@
+/*
+ * Advert landing pages in the site's dark design (first used on /lu/ai-observability.html). Backgrounds, text sizes and the
+ * space above and below each section come from scout.css; here is only what these pages add.
+ */
+/* header */
+.sc .adh-link { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 99px; color: var(--sc-ink); font-size: 16px; font-weight: 500; transition: background-color 0.2s; }
+.sc .adh-link:hover { background: var(--sc-tint); }
+.adh .sc-bar-end { gap: 8px; }
+.adh .sc-sheet { color: var(--sc-body); }
+@media (max-width: 599px) { .sc .adh .adh-trial { min-height: 40px; padding: 8px 14px; } }
+@media (max-width: 379px) { .sc .adh .adh-trial { display: none; } }
+
+/* a menu link stops with the section's heading near the header, not a whole padding below it */
+.adp > div > section { scroll-margin-top: -40px; }
+
+/* first section */
+.adp .ags-hero-headline > span { display: block; }
+.adp .ags-hero-points { flex-direction: column; align-items: flex-start; gap: 12px; }
+.adp .ags-hero-copy { padding-right: 24px; }
+.adp :is(.ags-btn-primary, .ags-btn-secondary) { white-space: nowrap; }
+.adp .ags-btn-primary svg, .sticky-button-ad svg { width: 18px; height: 18px; }
+.adp .adp-note { margin: 16px 0 0; color: #a9c0cb; font-size: 15px !important; }
+.adp-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 26px; }
+.adp-trust img { width: auto; height: 46px; }
+.adp-trust > div { display: grid; gap: 2px; color: #dce8ee; font-size: 15px; line-height: 1.4; }
+.adp-trust b { color: #fff; font-weight: 600; }
+.adp-stars { width: max-content; background: linear-gradient(90deg, #ffc24d calc(var(--score) * 20%), rgba(190, 226, 236, 0.3) 0); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 19px; line-height: 1; letter-spacing: 2px; }
+
+/* heading with the links to the five features */
+.adp-intro { text-align: center; }
+.adp :is(.adp-intro, .adp-why, .fst, .adp-clients) :is(h2, h3, p, ul, li) { margin: 0; padding: 0; }
+.adp :is(.adp-intro, .adp-why, .fst) h2 { color: #fff; text-wrap: balance; }
+.adp :is(.adp-intro, .adp-why) h2 span { color: #38d5f5; }
+.adp .adp-intro p { max-width: 74ch; margin: 16px auto 0; color: #c6d5de; text-wrap: balance; }
+.adp-intro nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin-top: 44px; }
+.adp-intro nav a { display: grid; flex: 1 1 0; justify-items: center; gap: 14px; max-width: 220px; padding: 14px 6px; border-radius: 22px; color: #f3fafc; font-size: 17px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color 0.25s; }
+.adp-intro nav a:hover { background: rgba(56, 213, 245, 0.08); }
+.adp-intro nav a:focus-visible { outline: 3px solid #8be9fb; outline-offset: 2px; }
+.adp :is(.adp-intro nav, .adp-why) i, .fst-icon { display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid rgba(139, 233, 251, 0.45); border-radius: 50%; background: linear-gradient(145deg, rgba(56, 213, 245, 0.42), rgba(12, 105, 131, 0.55)); color: #fff; }
+.adp :is(.adp-intro nav, .adp-why) i svg, .fst-icon svg { width: 27px; height: 27px; }
+.adp-intro nav i { transition: translate 0.35s var(--sc-ease), box-shadow 0.35s; }
+.adp-intro nav a:hover i { translate: 0 -4px; box-shadow: 0 14px 26px -10px rgba(56, 213, 245, 0.7); }
+
+/* one feature: words and four points beside a product screen */
+.fst { overflow: clip; }
+.fst-in { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(44px, 6.5vw, 100px); align-items: center; }
+.fst-icon { width: 52px; height: 52px; margin-bottom: 20px; }
+.fst-icon svg { width: 24px; height: 24px; }
+.adp .fst .fst-lead { margin-top: 12px; color: #c6d5de; text-wrap: pretty; }
+.fst-list { margin-top: 26px; }
+.fst-item { position: relative; padding-left: 24px; border-left: 2px solid rgba(174, 214, 226, 0.2); transition: border-color 0.3s; }
+.fst-item[data-on] { border-color: #38d5f5; }
+.fst-item button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 58px; padding: 12px 0; border: 0; background: none; color: #dce8ee; font: inherit; text-align: left; transition: color 0.25s; }
+.fst-item button:hover, .fst-item[data-on] button { color: #fff; }
+.fst-item button:focus-visible { outline: 3px solid #8be9fb; outline-offset: 2px; border-radius: 8px; }
+.fst-item button svg { color: #8be9fb; transition: rotate 0.35s var(--sc-ease); }
+.fst-item[data-on] button svg { rotate: 180deg; }
+.fst-text { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s var(--sc-ease), visibility 0s 0.4s; }
+.fst-text > div { min-height: 0; overflow: hidden; }
+[data-on] > .fst-text { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.adp .fst .fst-text p { padding: 0 34px 18px 0; color: #c6d5de; text-wrap: pretty; }
+@media (min-width: 1024px) {
+	.fst[data-flip] .fst-in { grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); }
+	.fst[data-flip] .fst-art { order: -1; }
+	/* keeps the picture still while the points open and close */
+	.fst-words { min-height: 520px; }
+}
+
+/* why Scout: six open entries */
+.adp .adp-why .sc-wrap > p { margin-top: 14px; color: #c6d5de; }
+.adp .adp-why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px clamp(32px, 5vw, 76px); margin-top: 52px; list-style: none; }
+.adp .adp-why i { width: 54px; height: 54px; margin-bottom: 18px; }
+.adp .adp-why h3 { color: #fff; }
+.adp .adp-why li p { margin-top: 8px; color: #c6d5de; text-wrap: pretty; }
+
+/* client quotes */
+.adp .adp-clients { margin-top: 20px; }
+.adp .adp-clients h3 { color: #38d5f5; text-wrap: balance; }
+.adp .tdeck .adp-clients h3 + p { margin-top: 14px; color: #c6d5de; font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+
+/* thin row above the footer */
+.adp .adp-quick { padding: 34px 0; border-top: 1px solid rgba(148, 163, 184, 0.2); }
+.adp .adp-quick ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px; margin-block: 0; padding: 0; list-style: none; }
+.adp .adp-quick li { display: flex; align-items: center; gap: 12px; color: #f3fafc; font-size: 17px; font-weight: 600; }
+.adp-quick svg { width: 26px; height: 26px; color: #38d5f5; }
+@media (max-width: 899px) { .adp .adp-quick ul { grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 48px; } }
+@media (max-width: 479px) { .adp .adp-quick ul { gap: 18px 22px; } .adp .adp-quick li { gap: 9px; font-size: 15px; } }
+
+/* the button bar at the bottom of phones: dark, as on the Agent Studio advert page */
+body:has(.adp) .sticky-contact-button-ad { background: rgba(8, 32, 45, 0.94) !important; box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.5) !important; }
+body:has(.adp) .sticky-button-ad { background: linear-gradient(135deg, #38d5f5, #1fb8e0) !important; color: #04202b !important; }
+
+/* footer */
+.adf.adf { padding-top: 64px; }
+.adf-form { min-width: 0; }
+.adf .adf-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 44px; }
+.adf address { display: grid; gap: 4px; margin: 0; font-style: normal; }
+.adf address b { margin-right: 6px; color: #fff; font-weight: 600; }
+.adf .adf-copy { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--sf-line); text-align: center; }
+
+@media (max-width: 1023px) {
+	.fst-in { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.fst-art { max-width: 720px; width: 100%; margin-inline: auto; }
+	.adp .adp-why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; }
+}
+@media (max-width: 991px) { .adp .ags-hero-copy { padding-right: calc(var(--bs-gutter-x) * 0.5); } }
+@media (max-width: 699px) {
+	.adp-intro nav { display: grid; justify-content: stretch; gap: 4px; margin-top: 28px; }
+	.adp-intro nav a { grid-template-columns: auto 1fr; justify-items: start; align-items: center; max-width: none; padding: 8px 0; text-align: left; }
+	.adp .adp-intro nav i { width: 46px; height: 46px; }
+	.adp .adp-intro nav i svg { width: 21px; height: 21px; }
+	.adp .adp-why ul { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 36px; }
+	.adp .adp-why li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; }
+	.adp .adp-why li i { grid-row: span 2; width: 48px; height: 48px; }
+	.adp-trust { gap: 14px 32px; }
+	.adp-trust::before { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: -14px; } /* badges on one row, ratings on the next */
+	.adp-trust > div { order: 2; }
+	.adf .adf-main { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .fst-text, .fst-item button svg, .adp-intro nav i { transition: none; } }

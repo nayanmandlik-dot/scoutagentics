@@ -212,6 +212,18 @@ export async function allSlugs() {
   return out;
 }
 
+/** Every post's title and address, newest first, for the site map page. */
+export async function allPostLinks() {
+  const out: { title: string; href: string }[] = [];
+  for (let page = 1; ; page++) {
+    const res = await wp<{ slug: string; title: { rendered: string } }[]>('posts', { per_page: 100, page, _fields: 'slug,title' });
+    if (!res) break;
+    out.push(...res.data.map((p) => ({ title: plain(p.title.rendered), href: postUrl(p.slug) })));
+    if (page >= res.pages) break;
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ SEO from Rank Math */
 
 export type HeadTags = { title?: string; description?: string };

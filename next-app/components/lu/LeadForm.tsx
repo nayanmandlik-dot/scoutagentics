@@ -9,10 +9,12 @@ type Props = {
   target: string;
   /** Data-layer events: the first keystroke in the form, and a successful submission. */
   events: { start: string; submit: string };
+  /** Styles for the form's frame, on pages in the site's own design. Without it the form keeps HubSpot's look. */
+  cssRequired?: string;
 };
 
-/** The /lu/ demo request form (HubSpot portal 46858200), with HubSpot's own button style as on the original pages. */
-export default function LeadForm({ target, events }: Props) {
+/** The /lu/ demo request form (HubSpot portal 46858200), with HubSpot's own button style unless cssRequired changes it. */
+export default function LeadForm({ target, events, cssRequired }: Props) {
   const started = useRef(false);
   return (
     <HubSpotForm
@@ -21,6 +23,7 @@ export default function LeadForm({ target, events }: Props) {
       region="na1"
       target={`#${target}`}
       roundButtons={false}
+      {...(cssRequired && { cssRequired })}
       onFormReady={(form) => form.addEventListener('input', () => {
         if (started.current) return;
         started.current = true;

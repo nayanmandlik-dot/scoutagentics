@@ -3,6 +3,7 @@
 import './agent-builder.css';
 import { useId, type FormEvent, type ReactNode } from 'react';
 import { openBooking } from '../ds/booking';
+import { track } from '../lu/track';
 import * as icons from './icons';
 
 function Field({ label, htmlFor, required = false, children }: { label: string; htmlFor: string; required?: boolean; children: ReactNode }) {
@@ -56,10 +57,16 @@ function Toolbar() {
 /**
  * The Agent Builder screen from Agent Studio, built in code instead of a screenshot. Visitors can fill
  * it in; nothing is sent. "Generate" opens the demo booking popup and "Cancel" clears the form.
+ *
+ * `cta` is for campaign pages: the click event their booking buttons send to the data layer.
  */
-export default function AgentBuilder() {
+export default function AgentBuilder({ cta }: { cta?: { event: string; where: string } }) {
   const id = useId();
-  const submit = (e: FormEvent) => { e.preventDefault(); openBooking(); };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (cta) track(cta.event, { cta_location: cta.where });
+    openBooking();
+  };
   return (
     <div className="ab">
       <form className="ab-panel" aria-label="Agent Builder preview" onSubmit={submit}>

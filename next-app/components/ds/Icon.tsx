@@ -28,6 +28,12 @@ const paths = {
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   shuffle: 'M3 7h4l9 10h5M3 17h4l2.5-2.8M13.5 9.8L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3',
   alert: 'M12 4L2.5 20h19zM12 10v4M12 17h.01',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
+  mail: 'M3 6h18v13H3zM3 7l9 7 9-7',
+  chat: 'M4 5h16v11H10l-5 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01',
+  phone: 'M7 2.5h10v19H7zM11 18.5h2',
+  server: 'M4 4h16v7H4zM4 13h16v7H4zM7.5 7.5h.01M7.5 16.5h.01M11 7.5h6M11 16.5h6',
+  plus: 'M12 5v14M5 12h14',
   unlock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-2',
 } as const;
 
