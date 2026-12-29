@@ -3,6 +3,8 @@ import '../../../../components/ds/scout.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
 import AgentBuilder from '../../../../components/agent-builder/AgentBuilder';
 import '../../../../components/agent-studio/fix-story.css';
+import '../../../../components/agent-studio/agentstudio-responsive.css';
+import '../../../../components/sections/page-rhythm.css';
 import BuildProblem from '../../../../components/agent-studio/BuildProblem';
 import ConnectedCanvas from '../../../../components/agent-studio/ConnectedCanvas';
 import ControlCheck from '../../../../components/agent-studio/ControlCheck';
@@ -143,7 +145,7 @@ export default function Page() {
                   </li>
                 </ul>
                 <div className="ags-hero-buttons">
-                  <BookDemoButton type="button" className="btn ags-btn-primary" title="Book a 30-min Call">
+                  <BookDemoButton type="button" className="btn ags-btn-primary sc-hero-demo" title="Book a 30-min Call">
                     {"Schedule a Demo "}
                     <i className="fas fa-arrow-right" aria-hidden="true"></i>
                   </BookDemoButton>

@@ -25,26 +25,36 @@
 .cc-wires path { fill: none; stroke: #2b7288; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .cc-wires .cc-pulse { stroke: #8be9fb; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.12 2; stroke-dashoffset: 1.15; }
 
-/* Tablets and phones: steps, agent, features, joined by short lines */
+/*
+ * Tablets and phones: the agent on top with the curves running in from both sides of the screen, then the steps
+ * (numbered, joined by a line, the last one lit) beside the features on tablets, below each other on phones.
+ * Columns: two halves split by the hub, so the hub sits in the middle and the steps and features share the width:
+ * [1fr][hub/2][hub/2][1fr]. The markup is the desktop one; only the placement changes.
+ */
 @container (max-width: 1080px) {
-	.cc-canvas { --join: 44px; grid-template-columns: minmax(0, 1fr); justify-items: center; }
-	.cc-wires { display: none; }
-	.cc-steps { display: flex; flex-wrap: wrap; justify-content: center; }
-	.cc.cc .cc-steps li { min-height: 56px; }
-	.cc-hub { width: 300px; margin: var(--join) 0; }
-	.cc-hub::before, .cc-hub::after { content: ""; position: absolute; left: calc(50% - 1.5px); width: 3px; height: calc(var(--join) - 2px); background: #38d5f5; }
-	.cc-hub::before { bottom: 100%; }
-	.cc-hub::after { top: 100%; }
-	.cc-features { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+	.cc-canvas { --hub: 240px; --gap: 24px; grid-template-columns: minmax(0, 1fr) repeat(2, calc((var(--hub) - var(--gap)) / 2)) minmax(0, 1fr); column-gap: var(--gap); row-gap: 40px; align-items: start; }
+	.cc-wires { grid-row: 1; width: calc(100% + var(--sc-gutter)); height: var(--hub); }
+	.cc-wires:nth-of-type(1) { grid-column: 1; margin-left: calc(-1 * var(--sc-gutter)); -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+	.cc-wires:nth-of-type(2) { grid-column: 4; margin-right: calc(-1 * var(--sc-gutter)); -webkit-mask: linear-gradient(270deg, transparent, #000 45%); mask: linear-gradient(270deg, transparent, #000 45%); }
+	.cc-hub { grid-area: 1 / 2 / 2 / 4; justify-self: center; width: var(--hub); padding: 16%; }
+
+	.cc.cc .cc-steps { position: relative; grid-area: 2 / 1 / 3 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; align-self: stretch; counter-reset: cc-step; }
+	.cc-steps::before { content: ""; position: absolute; top: 24px; bottom: 24px; left: calc(50% - 1px); width: 2px; background: linear-gradient(180deg, #1b7f99, #38d5f5); }
+	.cc.cc .cc-steps li { position: relative; z-index: 1; min-height: 48px; padding: 10px 18px; border-radius: 14px; background: #0b2a39; font-size: 16px; counter-increment: cc-step; }
+	.cc.cc .cc-steps li::before { content: counter(cc-step) "."; margin-right: 6px; }
+	.cc-features { grid-area: 2 / 3 / 3 / 5; gap: 12px; }
+	.cc-feature { padding: 14px 18px; border-radius: 16px; }
 }
 @container (max-width: 680px) {
-	.cc .cc-head { margin-bottom: 28px; text-align: left; }
+	.cc .cc-head { margin-bottom: 28px; }
 	.cc.cc .cc-lead { margin-top: 14px; font-size: 16.8px; }
-	.cc-canvas { --join: 34px; }
-	.cc-steps { display: grid; gap: 10px; width: 100%; }
-	.cc-hub { width: 240px; }
-	.cc-features { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-	.cc-feature { padding: 20px 22px; }
+	.cc-canvas { --hub: 160px; --gap: 16px; row-gap: 28px; }
+	.cc.cc .cc-steps { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; gap: 12px; }
+	.cc-features { grid-area: 3 / 1 / 4 / -1; grid-auto-rows: auto; }
+	/* small labels above the two lists; the line joins the steps one gap at a time */
+	.cc-steps::before, .cc-features::before { content: "Builder steps"; content: "Builder steps" / ""; position: static; width: auto; height: auto; margin-bottom: -2px; background: none; color: #8fb0be; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; }
+	.cc-features::before { content: "Capabilities"; content: "Capabilities" / ""; }
+	.cc.cc .cc-steps li:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: calc(50% - 1px); width: 2px; height: 12px; background: #2b8aa6; }
 }
 @media (max-width: 767px) { .cc.cc { padding: 64px 0 !important; } }
 @media (prefers-reduced-motion: no-preference) {

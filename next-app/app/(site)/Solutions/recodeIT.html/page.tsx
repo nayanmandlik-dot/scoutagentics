@@ -100,7 +100,7 @@ export default function Page() {
                 </li>
               </ul>
               <div className="rch-btns">
-                <BookDemoButton type="button" className="rch-btn rch-btn-primary" title="Book a 30-min Call">
+                <BookDemoButton type="button" className="rch-btn rch-btn-primary sc-hero-demo" title="Book a 30-min Call">
                   Schedule a Demo
                   <svg className="rch-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </BookDemoButton>

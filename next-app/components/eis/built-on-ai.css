@@ -43,6 +43,29 @@
 @keyframes bo-run { to { stroke-dashoffset: -100; } }
 @keyframes bo-ring { 50% { transform: scale(1.1); } }
 
+/* Computers: the whole section fits in one screen (about 800px tall at 1440px wide and up).
+   Each row is only as tall as its own cards instead of all three matching the longest, the middle column is
+   narrower so the words run in longer lines, and the spacing is tighter. The lines still meet every card
+   inside its height. The section's padding follows the screen height, never more than --sc-space. */
+@media (min-width: 1181px) {
+	.bo.bo.bo.bo:is(section, #sc-space) { padding-block: clamp(40px, 6svh, var(--sc-space)) !important; }
+	.bo-head { margin-bottom: clamp(20px, 3.5svh, 40px); }
+	.bo.bo .bo-badge { margin-bottom: 12px; }
+	.bo.bo .bo-lead { margin-top: 8px; }
+	.bo-map { grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr); grid-template-rows: repeat(3, auto); row-gap: 12px; }
+	.bo-reason { gap: 16px; padding: 20px 24px; }
+	.bo-icon { width: 44px; height: 44px; font-size: 18px; }
+	.bo.bo .bo-reason p { margin-top: 6px; } /* type sizes come from the site-wide scale in scout.css */
+	.bo-orb { scale: 0.82; } /* with its rings, 262px: inside the narrower middle column */
+}
+/* Shorter computer screens (under 820px tall): a little tighter again */
+@media (min-width: 1181px) and (max-height: 820px) {
+	.bo.bo .bo-badge { margin-bottom: 10px; padding-block: 7px; }
+	.bo-head { margin-bottom: 20px; }
+	.bo-map { row-gap: 10px; }
+	.bo-reason { padding: 16px 22px; }
+}
+
 /* Smaller screens: the logo on top, the reasons in two columns, then one */
 @media (max-width: 1180px) {
 	.bo-play { padding: 72px 0; }

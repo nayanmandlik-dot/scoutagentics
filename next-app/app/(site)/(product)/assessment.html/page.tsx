@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import '../../../../components/ds/scout.css';
+import '../../../../components/sections/page-rhythm.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
 import { AssessmentHero, AssessmentLogos } from '../../../../components/assessment/AssessmentHero';
 import SiteHeader from '../../../../components/ds/SiteHeader';

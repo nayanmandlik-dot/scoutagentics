@@ -121,3 +121,8 @@
 	.awf .awf-foot { padding-bottom: 40px; } /* the page already keeps space for the bar at this size */
 }
 @media (prefers-reduced-motion: reduce) { .awf :is(.mc-offcanvas, .mc-sticky) { transition: none; } }
+
+/* Tablets: the shared cards put the drawing beside the words (fix-story.css); here the words are a list, so place it under the title. */
+@media (min-width: 600px) and (max-width: 991px) {
+	.ags-story.ags-story .mc-pillar.mc-pillar dl { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
+}

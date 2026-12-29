@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import '../../../../components/ds/scout.css';
+import '../../../../components/sections/page-rhythm.css';
+import '../../../../components/eis/eis-responsive.css';
 import { RevealOnScroll } from '../../../../components/ds/Motion';
 import BuiltOnAi from '../../../../components/eis/BuiltOnAi';
 import BusinessOutcomes from '../../../../components/eis/BusinessOutcomes';
@@ -17,7 +19,7 @@ import VideoModal from '../../../../components/interactive/VideoModal';
 import BackToTop from '../../../../components/interactive/BackToTop';
 import GtmNoScript from '../../../../components/runtime/GtmNoScript';
 import SiteScripts from '../../../../components/runtime/SiteScripts';
-import { BookDemoLink } from '../../../../components/ds/BookDemo';
+import { BookDemoButton, BookDemoLink } from '../../../../components/ds/BookDemo';
 import BlogCards from '../../../../components/sections/BlogCards';
 import LiveProof from '../../../../components/sections/LiveProof';
 import { CASES } from '../../../../data/proof-stories';
@@ -66,7 +68,7 @@ export default function Page() {
                   Event Intelligence System (EIS) correlates, analyzes, and prioritizes millions of infrastructure events in real time—eliminating noise and surfacing only what truly impacts your business.
                 </p>
                 <div className="eis-hero-buttons">
-                  <BookDemoLink className="btn eis-btn-primary">
+                  <BookDemoLink className="btn eis-btn-primary sc-hero-demo">
                     {" Book a Demo "}
                     <i className="fas fa-arrow-right ms-2" aria-hidden="true"></i>
                     {" "}
@@ -168,7 +170,7 @@ export default function Page() {
               </p>
             </div>
             <div className="row g-4 eis-problem-cards">
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-3 col-sm-6">
                 <div className="eis-problem-card">
                   <div className="eis-problem-card-icon">
                     <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
@@ -181,7 +183,7 @@ export default function Page() {
                   </p>
                 </div>
               </div>
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-3 col-sm-6">
                 <div className="eis-problem-card">
                   <div className="eis-problem-card-icon">
                     <i className="fas fa-layer-group" aria-hidden="true"></i>
@@ -194,7 +196,7 @@ export default function Page() {
                   </p>
                 </div>
               </div>
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-3 col-sm-6">
                 <div className="eis-problem-card">
                   <div className="eis-problem-card-icon">
                     <i className="fas fa-clock" aria-hidden="true"></i>
@@ -207,7 +209,7 @@ export default function Page() {
                   </p>
                 </div>
               </div>
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-3 col-sm-6">
                 <div className="eis-problem-card">
                   <div className="eis-problem-card-icon">
                     <i className="fas fa-bullseye" aria-hidden="true"></i>
@@ -246,6 +248,11 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What makes Scout different from other monitoring platforms?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Scout combines AI-powered predictive insights with comprehensive infrastructure observability in one unified platform. Instead of juggling multiple monitoring tools, you get unified logs, metrics, traces, and the Reliability Intelligence Index (RI²) in a single dashboard. Our AI doesn't just alert you—it predicts issues before they happen and recommends fixes.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does Scout intelligence work?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Scout uses advanced machine learning algorithms to analyze patterns in your infrastructure data. It learns from historical incidents, identifies anomalies, and predicts potential issues before they impact your services. The AI continuously improves its accuracy by learning from your environment's unique characteristics.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I get started with Scout\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Getting started is simple. Schedule a free RI² assessment with our team, and we'll analyze your infrastructure in just 5 minutes. No credit card required. Our team will guide you through the setup process and help you integrate Scout with your existing tools.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Do I need to replace my existing monitoring tools?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Scout integrates seamlessly with your existing monitoring tools. We support integrations with popular platforms like Prometheus, Grafana, Datadog, New Relic, and more. You can use Scout alongside your current tools or gradually migrate as you see the value.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much can I actually save with Scout\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Our customers typically see significant cost savings through reduced downtime, faster incident resolution, and optimized infrastructure. Many customers report saving $1-2M annually by preventing major incidents and reducing false alerts. The exact savings depend on your infrastructure size and current monitoring costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data secure?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Absolutely. Security is our top priority. Scout uses enterprise-grade encryption for data in transit and at rest. We're SOC 2 Type II certified and comply with GDPR, HIPAA, and other major compliance standards. Your data is never shared with third parties, and you maintain full control over your information.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can I use Scout for compliance and SLA reporting?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, Scout provides comprehensive compliance and SLA reporting features. Our platform generates detailed reports for uptime, performance metrics, and incident tracking that meet the requirements of major compliance frameworks. The Reliability Intelligence Index (RI²) gives you a single metric to track service reliability across all your infrastructure.\"\n      }\n    }\n  ]\n}\n" }} />
       </main>
       <SiteFooter />
+      <div className="sticky-contact-button">
+        <BookDemoButton className="sticky-button">
+          Book a Demo
+        </BookDemoButton>
+      </div>
       <VideoModal title="View Platform Overview" />
       <BackToTop startHidden />
       <GtmNoScript />

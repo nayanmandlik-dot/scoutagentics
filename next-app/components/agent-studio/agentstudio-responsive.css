@@ -1,0 +1,62 @@
+/*
+ * Agent Studio page (/feature/agentstudio.html): tablet and phone fixes only. Desktop (1200px and wider) is untouched,
+ * apart from the trust strip between 1200px and 1365px, where its widest label no longer fits.
+ * The spacing system shared with Mission Control is in components/sections/page-rhythm.css, and the tablet layout of
+ * "The fix" cards in fix-story.css.
+ * Everything is scoped to #pg-agentstudio, so the shared sections keep their look on the other pages that use them;
+ * the id also outranks the older page stylesheets and the sections' doubled-class !important rules.
+ */
+
+/* ---------- Hero ----------
+   Below 992px the words and the Agent Builder stack: the words left-aligned at full width, then the builder across
+   the column. From 992px to 1199px they stay side by side, and the builder (its compact phone form, see
+   agent-builder.css) is tightened so it is about as tall as the words beside it (around 570px).
+   The headline is set a little larger than the site-wide scale gives on these screens. */
+@media (max-width: 1199px) {
+	#pg-agentstudio .ags-hero-copy { padding-right: 0; }
+	#pg-agentstudio .ags-hero .ags-hero-headline { font-size: clamp(28px, 20px + 2.2vw, 38px) !important; }
+}
+@media (max-width: 991px) {
+	#pg-agentstudio .ags-hero .row { --bs-gutter-x: 0; --bs-gutter-y: clamp(36px, 28px + 2vw, 48px); }
+	#pg-agentstudio .ags-hero-visual { max-width: 880px; margin-inline: auto; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+	/* no wider than 500px, so the builder always uses its one-column form here, against the right edge */
+	#pg-agentstudio .ags-hero-visual .ab { max-width: 500px; margin-left: auto; }
+	#pg-agentstudio .ab .ab-panel { --u: 1.2px; }
+	#pg-agentstudio .ab .ab-header { height: 44px; }
+	#pg-agentstudio .ab .ab-grid { gap: 10px; }
+	#pg-agentstudio .ab .ab-input { height: 36px; font-size: 14px; }
+	#pg-agentstudio .ab textarea.ab-input { height: 56px; padding-block: 8px; resize: none; }
+	#pg-agentstudio .ab .ab-panel .ab-option { min-height: 56px; padding: 9px 10px; }
+	#pg-agentstudio .ab .ab-option strong { margin-bottom: 3px; }
+	#pg-agentstudio .ab .ab-foot { margin-top: 12px; padding-top: 10px; }
+	#pg-agentstudio .ab .ab-generate { height: 40px; font-size: 14px; }
+}
+/* Phones: the eyebrow badge stays on one line; its text scales with the screen (15px at 430px, about 13px at 390px, 10.5px at 320px) */
+@media (max-width: 599px) {
+	#pg-agentstudio .ags-hero-badge { gap: 8px; max-width: 100%; padding: 7px 14px; }
+	#pg-agentstudio .ags-hero-badge .ags-badge-text { font-size: clamp(10.5px, 0.5px + 3.2vw, 15px) !important; white-space: nowrap; }
+	/* The headline in two lines: "From idea to governed agent -" sized to fit the column, the coloured part below it */
+	#pg-agentstudio .ags-hero .ags-hero-headline { font-size: clamp(19px, 6vw, 32px) !important; }
+	#pg-agentstudio .ags-hero-headline .ags-hero-accent { display: block; }
+}
+
+/* ---------- Trust strip ----------
+   Four cells in a row only where "AWS Qualified Software" fits on one line; two by two on tablets
+   and wide phones; one per row below 576px. */
+@media (min-width: 1200px) and (max-width: 1365px) {
+	#pg-agentstudio .ags-trust-card { gap: 12px; padding-inline: 22px; }
+}
+@media (min-width: 576px) and (max-width: 1199px) {
+	#pg-agentstudio .ags-trust-container { flex-wrap: wrap; }
+	#pg-agentstudio .ags-trust-card { flex: 0 0 50%; max-width: 50%; justify-content: flex-start; padding: 20px 22px; border-bottom: 0; }
+	#pg-agentstudio .ags-trust-card:nth-child(odd)::after { display: block; }
+	#pg-agentstudio .ags-trust-card:nth-child(even)::after { display: none; }
+	#pg-agentstudio .ags-trust-card:nth-child(-n + 2) { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+}
+
+/* ---------- Lifecycle: on the narrowest phones the drawings give the words more room ---------- */
+@media (max-width: 420px) {
+	#pg-agentstudio .lc.lc .lc-line li { grid-template-columns: clamp(92px, 30%, 124px) minmax(0, 1fr); gap: 14px; }
+}

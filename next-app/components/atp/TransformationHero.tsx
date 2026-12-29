@@ -133,7 +133,7 @@ export default function TransformationHero({ children }: { children: ReactNode }
             <p className="tf-text">Your AI transformation starts with finding the right opportunity. Scout helps organizations discover where AI will create the greatest impact, build trusted AI agents, and govern them with confidence — all from one agentic platform.</p>
             <ul className="tf-points">{POINTS.map(([a, b]) => <li key={a}><span aria-hidden="true"><Icon name="check" /></span><p>{a} <br />{b}</p></li>)}</ul>
             <div className="tf-cta">
-              <BookDemoButton type="button" className="tf-act tf-act-main" title="Book a Free Assessment">Book a Free Assessment<Icon name="arrow" /></BookDemoButton>
+              <BookDemoButton type="button" className="tf-act tf-act-main sc-hero-demo" title="Book a Free Assessment">Book a Free Assessment<Icon name="arrow" /></BookDemoButton>
               <button type="button" className="tf-act tf-act-ghost" title="Start your 7-Day Free Trial" data-bs-toggle="modal" data-bs-target="#scrollableModal">Explore the Platform</button>
             </div>
           </div>

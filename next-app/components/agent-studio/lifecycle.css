@@ -27,7 +27,7 @@
 	.lc.lc .lc-line li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; }
 	.lc-copy { margin: 0; padding: 0; text-align: left; }
 	.lc-wire { z-index: -1; top: 78%; left: 50%; width: 3px; height: 42%; margin: 0 0 0 -1.5px; background: linear-gradient(180deg, #1b7f99, #38d5f5); }
-	.lc-wire::after { display: none; }
+	.lc-wire::after { top: 0; left: -4.5px; } /* the glowing dot now runs down the line */
 }
 @container (max-width: 680px) {
 	.lc .lc-head { margin-bottom: 28px; text-align: left; }
@@ -42,4 +42,9 @@
 	.lc-wire::after { animation: lc-travel 3.2s linear infinite; }
 	@keyframes lc-drop { to { transform: translateY(22px); } }
 	@keyframes lc-travel { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 12px); opacity: 0; } }
+}
+/* Tablets and phones: the same glowing dot, travelling down the vertical line instead of across */
+@media (prefers-reduced-motion: no-preference) {
+	@container (max-width: 1050px) { .lc-wire::after { animation-name: lc-travel-down; } }
+	@keyframes lc-travel-down { from { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { top: calc(100% - 12px); opacity: 0; } }
 }

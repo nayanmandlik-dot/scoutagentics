@@ -63,16 +63,41 @@
 }
 
 @media (min-width: 1200px) and (max-width: 1365px) { .wh-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.08fr); gap: 28px; } }
+/* Below desktop the circle keeps its shape at every width. Names, roles and the Director
+   scale with the circle (cqw) so neighbours never touch; at 700px wide every value equals the desktop size. */
 @media (max-width: 1199px) {
 	.wh-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; }
+	.wh-org :is(.wh-lead, li > div) { font-size: max(10px, 1.93cqw); }
+	.wh-org strong { font-size: max(11px, 2.15cqw); }
+	.wh-org li > div { width: max(72px, 18.3cqw); }
+	.wh-lead { width: 24cqw; translate: -50% -8.85cqw; }
+	.wh-lead img { width: 17.7cqw; height: 17.7cqw; margin-bottom: 1.1cqw; }
 }
-@media (max-width: 699px) {
-	/* The circle becomes a grid of portraits, as on the homepage */
-	.wh-org { container-type: normal; aspect-ratio: auto; }
-	.wh-org::before, .wh-org::after, .wh-org li > i { display: none; }
-	.wh-org li { --face: 66px; }
-	.wh-lead, .wh-org li { position: static; translate: none; width: auto; }
-	.wh-org li > div { position: relative; left: auto; top: auto; translate: none; width: auto; }
-	.wh-org ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; margin-top: 32px; }
+/* Laptops and landscape tablets: the circle stays beside the words, smaller */
+@media (min-width: 900px) and (max-width: 1199px) {
+	.wh-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); }
 }
-@media (max-width: 599px) { .wh .wh-act { width: 100%; justify-content: center; } }
+/* Portrait tablets and phones: the words centred above the circle */
+@media (max-width: 899px) {
+	.wh-grid { gap: clamp(28px, 16px + 3vw, 44px); }
+	.wh-copy { text-align: center; }
+	.pg .wh.wh h2, .wh .wh-text { margin-inline: auto; }
+	.pg .wh.wh h2 span { display: inline; }
+	.wh-cta { justify-content: center; }
+	.wh-org { max-width: 600px; }
+}
+/* Phones: the headline in three lines, buttons full width, and only names around the circle */
+@media (max-width: 599px) {
+	.pg .wh.wh h2 span { display: block; }
+	.wh .wh-text { margin-bottom: 24px; }
+	.wh-cta { flex-direction: column; gap: 12px; }
+	.wh .wh-act { width: 100%; justify-content: center; }
+	.wh-org li { --face: min(48px, 12.5cqw); }
+	.wh-org li > div { width: 22cqw; }
+	.wh-org li > div > span { display: none; }
+	.wh-org li strong { font-size: max(9.5px, 2.9cqw); }
+	.wh-lead { width: 32cqw; translate: -50% -10cqw; }
+	.wh-lead img { width: 20cqw; height: 20cqw; }
+	.wh-lead strong { font-size: max(11px, 3.4cqw); }
+	.wh-lead span { font-size: max(9.5px, 2.9cqw); }
+}

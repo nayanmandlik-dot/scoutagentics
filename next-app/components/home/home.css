@@ -133,22 +133,33 @@
 @media (max-width: 1420px) {
 	.h-risks li { gap: 7px; height: 40px; padding: 0 13px 0 11px; font-size: 14.5px; }
 }
+/* Tablets: centred text, then the chart with the risks climbing it in steps; each one ends on the adoption line.
+   --y is the row, --x where the line crosses that row, --w the label's width so it never runs off the left edge. */
 @media (max-width: 1279px) {
 	.h-gap { aspect-ratio: auto; }
-	.h-gap-copy { width: auto; }
-	.h-gap-copy .sc-lead { max-width: 720px; }
-	.h-gap-play { position: static; height: auto; }
-	.h-gap-chart { position: relative; height: 300px; margin-top: 28px; }
-	.h-gap-chart b + b { top: auto; bottom: 0; }
-	.h-risks { display: flex; flex-wrap: wrap; gap: 12px; }
-	.sc .h-risks { margin-top: 28px; }
-	.h-risks li:nth-child(n) { position: static; height: 46px; padding: 0 18px 0 14px; gap: 10px; font-size: 16px; }
+	.h-gap-copy { width: auto; max-width: 760px; margin-inline: auto; text-align: center; }
+	.h-gap-copy h2 { text-wrap: balance; }
+	.h-gap-copy .sc-lead { max-width: 680px; margin-inline: auto; text-wrap: pretty; }
+	.h-gap-play { position: relative; height: 400px; margin-top: 32px; }
+	.h-risks li:nth-child(n) { top: var(--y); right: min(100% - var(--x), 100% - var(--w)); left: auto; }
+	.h-risks li:nth-child(1) { --y: 20%; --x: 90.4%; --w: 254px; }
+	.h-risks li:nth-child(4) { --y: 32.5%; --x: 79.9%; --w: 270px; }
+	.h-risks li:nth-child(3) { --y: 45%; --x: 68.6%; --w: 302px; }
+	.h-risks li:nth-child(2) { --y: 57.5%; --x: 56.3%; --w: 266px; }
+	.h-risks li:nth-child(5) { --y: 70%; --x: 41.5%; --w: 288px; }
+	.sc .h-risk-foot { text-align: center; }
 }
+/* Phones: text, a small chart, then the risks as a list */
 @media (max-width: 599px) {
-	.sc .h-risk-foot { font-size: 19px; }
-	.h-gap-chart { height: 210px; }
-	.h-risks { display: grid; gap: 10px; }
-	.h-risks li:nth-child(n) { height: auto; min-height: 52px; padding: 10px 16px; white-space: normal; }
+	.h-gap-copy, .sc .h-risk-foot { text-align: left; }
+	.h-gap-copy .sc-lead { margin-inline: 0; }
+	.h-gap-play { position: static; height: auto; margin-top: 0; }
+	.h-gap-chart { position: relative; height: 210px; margin-top: 28px; }
+	.h-gap-chart b + b { top: auto; bottom: 0; }
+	.h-risks { display: grid; gap: 8px; }
+	.sc .h-risks { margin-top: 24px; }
+	.h-risks li:nth-child(n) { position: static; height: auto; min-height: 44px; padding: 8px 14px; white-space: normal; }
+	.sc .h-risk-foot { margin-top: 28px; font-size: 19px; }
 }
 
 /* products: Agent Studio and Event Intelligence System */
